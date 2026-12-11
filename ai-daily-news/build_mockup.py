@@ -61,14 +61,14 @@ def build_email(brief, src):
         f'<a href="{e(href)}" target="_blank" style="color:{color};text-decoration:none;font-weight:bold;">{label}</a>')
     sep = f'<span style="color:#C9D0DE;">&nbsp;|&nbsp;</span>'
 
-    top5 = []
-    for i, s in enumerate(brief["stories"]):
-        last = i == len(brief["stories"]) - 1
-        bb = "" if last else f"border-bottom:1px solid {TINT};"
-        top5.append(
-            f'<tr><td width="30" style="color:{accent(i)};font-weight:bold;padding:7px 0;{bb}">{s["no"]}</td>'
-            f'<td style="padding:7px 0;{bb}"><a href="{e(viewer_href(brief, i + 2))}" target="_blank" style="color:{TEXT};text-decoration:none;font-weight:bold;">{e(s["title"])}</a></td>'
-            f'<td align="right" style="padding:7px 0;{bb}font-size:12px;color:{FAINT};white-space:nowrap;">{e(s["category"])}</td></tr>')
+    more = []
+    for k, s_ in enumerate(rest):
+        i = k + 1
+        bb = "" if k == len(rest) - 1 else f"border-bottom:1px solid {TINT};"
+        more.append(
+            f'<tr><td width="34" style="color:{accent(i)};font-weight:bold;padding:12px 0;{bb}">{s_["no"]}</td>'
+            f'<td style="padding:12px 0;{bb}"><a href="{e(viewer_href(brief, i + 2))}" target="_blank" style="color:{NAVY};text-decoration:none;font-size:16px;font-weight:bold;">{e(s_["title"])}</a></td>'
+            f'<td align="right" style="padding:12px 0 12px 12px;{bb}font-size:12px;color:{FAINT};white-space:nowrap;">{e(s_["category"])}&nbsp;&nbsp;<span style="color:{BLUE};">↗</span></td></tr>')
 
     metrics = []
     for j, (big, small) in enumerate(top["metrics"]):
@@ -81,28 +81,6 @@ def build_email(brief, src):
 
     uses = "<br>".join(f"· {e(u)}" for u in top.get("use_cases", []))
 
-    def grid_cell(i, s):
-        kw = " · ".join(e(m[0]) for m in s["metrics"])
-        return (
-            f'<td width="336" valign="top" style="border:1px solid {LINE};border-radius:8px;padding:18px;">'
-            f'<div style="font-size:12px;font-weight:bold;color:{accent(i)};">{s["no"]} · {e(s["category"])}</div>'
-            f'<div style="font-size:17px;font-weight:bold;line-height:1.45;color:{NAVY};padding-top:6px;">{e(s["title"])}</div>'
-            f'<div style="font-size:12px;font-weight:bold;color:{VIOLET};padding-top:8px;letter-spacing:0.5px;">{kw}</div>'
-            f'<div style="font-size:14px;line-height:1.7;color:{MUTED};padding-top:6px;">{e(s["summary"])}</div>'
-            f'<div style="font-size:12px;line-height:1.6;color:{FAINT};padding-top:6px;">※ {e(s["note"])}</div>'
-            f'<div style="font-size:13px;padding-top:10px;">{link(viewer_href(brief, i + 2), "카드로 자세히 보기 →", BLUE)}'
-            f'&nbsp;&nbsp;{link(brief["curation_url"], "원문 →", FAINT)}</div></td>')
-
-    rows = []
-    for k in range(0, len(rest), 2):
-        pair = rest[k:k + 2]
-        cells = [grid_cell(k + 1 + n, s) for n, s in enumerate(pair)]
-        if len(cells) == 1:
-            cells.append('<td width="336"></td>')
-        if k:
-            rows.append('<tr><td colspan="3" height="16" style="font-size:0;line-height:0;">&nbsp;</td></tr>')
-        rows.append(f'<tr>{cells[0]}<td width="16"></td>{cells[1]}</tr>')
-
     titles = " · ".join(s["sources"][-1] for s in brief["stories"])
     page = f"""<!DOCTYPE html>
 <html lang="ko">
@@ -110,7 +88,7 @@ def build_email(brief, src):
 <meta charset="utf-8">
 <title>DAILY AI BRIEF {e(brief["date_label"])}</title>
 </head>
-<!-- 메일 본문 시안 (PC 웹메일 전용, 폭 760px). table + 인라인 스타일만 사용. 이미지는 TOP 기사 일러스트 1장. -->
+<!-- 메일 본문 시안 (PC 웹메일 전용, 폭 760px). table + 인라인 스타일만 사용. TOP 기사만 상세, 나머지는 제목 링크(카드 뷰어). 이미지는 TOP 기사 일러스트 1장. -->
 <body style="margin:0;padding:0;background:#E9EDF5;">
 <span style="display:none;max-height:0;overflow:hidden;opacity:0;">{e(top["title"])} 외 {len(rest)}건 · {e(titles)}</span>
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="background:#E9EDF5;">
@@ -125,14 +103,7 @@ def build_email(brief, src):
     <div style="font-size:15px;color:#C9D3EA;padding-top:12px;">오늘의 핵심 AI 뉴스 <b style="color:#FFFFFF;">{len(brief["stories"])}건</b> · 읽는 데 약 3분</div>
   </td></tr>
 
-  <tr><td style="padding:26px 36px 6px 36px;">
-    <div style="font-size:12px;font-weight:bold;color:{BLUE};letter-spacing:1px;padding-bottom:8px;">TODAY'S TOP 5</div>
-    <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="font-size:15px;line-height:1.5;">
-      {"".join(top5)}
-    </table>
-  </td></tr>
-
-  <tr><td style="padding:26px 36px 0 36px;">
+  <tr><td style="padding:30px 36px 0 36px;">
     <table role="presentation" cellpadding="0" cellspacing="0" border="0"><tr>
       <td style="background:{BLUE};color:#FFFFFF;font-size:12px;font-weight:bold;padding:5px 12px;border-radius:12px;">TOP STORY · {e(top["category"])}</td>
     </tr></table>
@@ -158,10 +129,11 @@ def build_email(brief, src):
   </td></tr>
 
   <tr><td style="padding:0 36px 8px 36px;">
-    <div style="font-size:12px;font-weight:bold;color:{BLUE};letter-spacing:1px;border-top:1px solid {LINE};padding:22px 0 12px 0;">MORE NEWS</div>
+    <div style="font-size:12px;font-weight:bold;color:{BLUE};letter-spacing:1px;border-top:1px solid {LINE};padding:22px 0 4px 0;">MORE NEWS</div>
     <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">
-      {"".join(rows)}
+      {"".join(more)}
     </table>
+    <div style="font-size:12px;color:{FAINT};padding-top:8px;">제목을 누르면 새 창에서 카드뉴스가 열립니다.</div>
   </td></tr>
 
   <tr><td align="center" style="padding:24px 36px 32px 36px;">
