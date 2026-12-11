@@ -1,0 +1,64 @@
+{
+  "date": "2026-12-11",
+  "date_label": "2026.12.11 FRI",
+  "date_ko": "2026.12.11 (금)",
+  "curation_url": "https://blog.nextworks.dev/daily/2026-12-11",
+  "cover": {
+    "card": "card-01.png",
+    "title": "오늘의 주요 AI 뉴스 TOP 5"
+  },
+  "stories": [
+    {
+      "no": "01",
+      "category": "AI PRODUCT",
+      "title": "구글, 최대 8시간 음성 전사 AI 출시",
+      "highlight": "최대 8시간",
+      "card": "card-02.png",
+      "metrics": [["8시간", "최대 녹음 길이"], ["93개", "녹음용 지원 언어"], ["$0.19", "시간당 예상 비용"]],
+      "summary": "구글이 녹음 파일용 Gemini Transcribe 1과 실시간 음성 인식용 Gemini Transcribe Live 1을 출시했다. 한국어를 지원하며, 회의록 작성과 인터뷰 기록, 고객 상담 자동화 등에 활용할 수 있다.",
+      "use_cases": ["회의록 작성", "인터뷰 기록", "고객 상담 자동화"],
+      "note": "화자 구분 기능은 최대 15분 분량의 녹음에 한해 지원",
+      "sources": ["Nextworks", "Google"]
+    },
+    {
+      "no": "02",
+      "category": "AI PRODUCT",
+      "title": "클로드, 동료가 만든 AI 업무 도구를 검색하고 재사용한다",
+      "card": "card-03.png",
+      "metrics": [["SEARCH", "업무 도구 검색"], ["SHARE", "조직 내 공유"], ["REMIX", "복사 및 맞춤 수정"]],
+      "summary": "앤트로픽이 AI 업무 도구를 검색하고 재사용할 수 있는 Explore 기능을 베타 공개했다. 조직 내 동료가 만든 대시보드와 계산기 등을 찾아 자신의 업무에 맞게 수정할 수 있다.",
+      "note": "기존 접근 권한 유지 및 사본 생성 시 저장 데이터 포함 가능",
+      "sources": ["Nextworks", "Anthropic"]
+    },
+    {
+      "no": "03",
+      "category": "AI PRODUCT",
+      "title": "그라파나, 시스템 운영과 AI 업무 평가 특화 모델 공개",
+      "card": "card-04.png",
+      "metrics": [["O11y-1", "시스템 운영 분석"], ["Gavel-1", "AI 업무 결과 평가"], ["SELF-HOSTING", "자체 인프라 운영"]],
+      "summary": "그라파나 랩스가 시스템 장애 분석과 AI 에이전트의 업무 평가에 특화된 모델을 공개했다. 일부 모델은 자체 인프라에서 실행할 수 있어 외부 API로 업무 데이터를 전송하지 않는 환경을 구축할 수 있다.",
+      "note": "일부 모델만 자체 운영 가능하며 실제 업무 성능은 별도 검증 필요",
+      "sources": ["Nextworks", "Grafana Labs"]
+    },
+    {
+      "no": "04",
+      "category": "AI RESEARCH",
+      "title": "그림부터 영상·음성까지, 코드로 생성하는 Qwen-SVG",
+      "card": "card-05.png",
+      "metrics": [["IMAGE", "이미지·텍스트"], ["MOTION", "영상·애니메이션"], ["AUDIO", "음성·소리"]],
+      "summary": "큐웬 이미지 연구팀이 그림과 움직임, 소리를 코드 형태로 생성하는 Qwen-SVG의 기술 보고서를 공개했다. 완성된 파일을 직접 출력하는 기존 방식과 달리, 콘텐츠를 구현하는 코드를 생성해 새로운 제작 가능성을 제시했다.",
+      "note": "초기 연구 단계로 모델 가중치 및 상용 API는 공개되지 않음",
+      "sources": ["Nextworks", "Qwen Image Team"]
+    },
+    {
+      "no": "05",
+      "category": "AI SCIENCE",
+      "title": "구글 딥마인드, AI로 세포 신호 전달의 비밀을 푼다",
+      "card": "card-06.png",
+      "metrics": [["1.5억+", "신호 전달 예측 데이터"], ["6종", "연구 대상 생물"], ["AI", "단백질 신호 관계 예측"]],
+      "summary": "구글 딥마인드가 세포 내 단백질의 신호 전달 관계를 예측하는 AlphaFold Kinome을 발표했다. 인간을 포함한 6종 생물의 1억 5,000만 건 이상 예측 데이터를 공개해 질병 분석과 신약 개발 연구에 새로운 가능성을 제시했다.",
+      "note": "실험 검증이 필요한 AI 예측 데이터이며 비상업적 연구 목적으로 제공",
+      "sources": ["Nextworks", "Google DeepMind"]
+    }
+  ]
+}
