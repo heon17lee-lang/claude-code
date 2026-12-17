@@ -710,7 +710,7 @@ td.c,th.c{text-align:center}
 /* =========================================================
    모바일 · 반납 흐름 (차량 공유 앱식 패턴 · 특정 서비스 디자인 아님)
 ========================================================= */
-.mnav{grid-template-columns:repeat(4,1fr)}
+.mnav{grid-template-columns:repeat(5,1fr)}
 .mapp.flow .mnav{display:none}
 .mapp.camon .mhead{display:none}
 .mapp.camon .mview{padding:0;background:#000;overflow:hidden}
@@ -893,6 +893,156 @@ td.c,th.c{text-align:center}
 .shot.park .carb .tl.r{right:.22em}
 .shot.park .carb .plt{position:absolute;left:50%;transform:translateX(-50%);bottom:.5em;width:1.5em;height:.42em;background:#F2F4F7;border-radius:.08em}
 
+/* ===================== 차량 예약 (모바일) ===================== */
+.bkalert{margin-bottom:12px}
+.bkcars{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.bkcars button{background:#fff;border:1.5px solid var(--line);border-radius:16px;padding:11px 8px 10px;display:flex;flex-direction:column;align-items:center;gap:2px;text-align:center}
+.bkcars button .ci{width:34px;height:34px;border-radius:10px;display:grid;place-items:center;margin-bottom:4px}
+.bkcars button b{font-size:13px;font-weight:800}
+.bkcars button small{font-size:11px;color:var(--muted)}
+.bkcars button em{font-style:normal;font-size:10.5px;font-weight:700;color:var(--ok-t);background:var(--ok-s);border-radius:6px;padding:1px 6px;margin-top:5px}
+.bkcars button em.full{color:var(--danger-t);background:var(--danger-s)}
+.bkcars button.on{border-color:var(--primary);background:var(--primary-s);box-shadow:0 0 0 3px rgba(62,91,242,.10)}
+.mlabel .live{display:inline-flex;align-items:center;gap:5px;font-size:11px;font-weight:700;color:var(--ok-t)}
+.mlabel .live i,.chip .dot.live{width:7px;height:7px;border-radius:50%;background:var(--ok);animation:livep 1.6s ease-out infinite}
+@keyframes livep{0%{box-shadow:0 0 0 0 rgba(18,183,106,.5)}100%{box-shadow:0 0 0 7px rgba(18,183,106,0)}}
+.tl{background:#fff;border:1px solid var(--line);border-radius:16px;padding:11px 12px 6px}
+.tl+.tl{margin-top:8px}
+.tlh{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:8px}
+.tlh b{font-size:13px;font-weight:800}
+.tlh span{font-size:11px;color:var(--muted);font-weight:600}
+.trk{position:relative;height:46px;border-radius:10px;background:#F6FEF9 repeating-linear-gradient(90deg,transparent 0,transparent calc(100%/24 - 1px),#E3F2EA calc(100%/24 - 1px),#E3F2EA calc(100%/24));border:1px solid #D1EFDF;cursor:pointer;overflow:hidden}
+.trk i{position:absolute;top:0;bottom:0;font-style:normal}
+.trk i.past{background:repeating-linear-gradient(135deg,#F2F4F7 0 5px,#E8EBF0 5px 10px);border-right:1px solid #D0D5DD}
+.trk i.bz{top:3px;bottom:3px;background:#E4E7EC;border:1px solid #CDD2DA;border-radius:7px;display:flex;flex-direction:column;justify-content:center;padding:0 5px;overflow:hidden;color:#475467}
+.trk i.bz.mine{background:#DCE3FF;border-color:#B4C2FF;color:var(--primary-t)}
+.trk i.bz b{font-size:10px;font-weight:800;white-space:nowrap;line-height:1.2}
+.trk i.bz span{font-size:9.5px;white-space:nowrap;line-height:1.2;opacity:.85}
+.trk i.bz.flash{animation:bzflash 1.1s ease-in-out 2}
+@keyframes bzflash{0%,100%{background:#E4E7EC}50%{background:#FECDCA;border-color:#F97066}}
+.trk i.sl{top:3px;bottom:3px;background:var(--primary);border-radius:7px;color:#fff;display:flex;flex-direction:column;justify-content:center;padding:0 6px;overflow:hidden;box-shadow:0 2px 8px rgba(62,91,242,.35)}
+.trk i.sl.half{background:repeating-linear-gradient(135deg,var(--primary) 0 4px,#5B74F5 4px 8px)}
+.trk i.sl b{font-size:10px;font-weight:800;white-space:nowrap;line-height:1.2}
+.trk i.sl span{font-size:9.5px;white-space:nowrap;line-height:1.2;opacity:.9}
+.trk i.now{width:2px;margin-left:-1px;background:var(--danger)}
+.tks{position:relative;height:16px;margin-top:3px}
+.tks span{position:absolute;transform:translateX(-50%);font-size:10px;color:var(--faint);font-weight:600}
+.tks span:first-child{transform:none}.tks span:last-child{transform:translateX(-100%)}
+.tll{display:flex;flex-wrap:wrap;gap:4px 12px;margin-top:8px;font-size:11px;color:var(--muted);font-weight:600;align-items:center}
+.tll span{display:inline-flex;align-items:center;gap:5px}
+.tll i{width:12px;height:10px;border-radius:3px;display:inline-block}
+.tll i.bz{background:#E4E7EC;border:1px solid #CDD2DA}
+.tll i.past{background:repeating-linear-gradient(135deg,#F2F4F7 0 3px,#E0E4EA 3px 6px)}
+.tll i.sl{background:var(--primary)}
+.tll i.ok{background:#fff;border:1px solid var(--line)}
+.bkf{background:#fff;border:1px solid var(--line);border-radius:16px;padding:6px 14px 12px}
+.bkr{display:flex;align-items:center;gap:8px;padding:9px 0;border-bottom:1px solid var(--line2)}
+.bkr.col{flex-direction:column;align-items:stretch;gap:7px;border-bottom:0;padding-bottom:4px}
+.bkr .bl{width:62px;flex:none;font-size:12.5px;font-weight:800;color:var(--text2)}
+.dsel{flex:1;height:42px;border:1px solid #D0D5DD;border-radius:10px;background:#fff;display:flex;align-items:center;gap:5px;padding:0 10px;font-size:14px;font-weight:700;font-variant-numeric:tabular-nums;min-width:0}
+.dsel .v{white-space:nowrap}
+.dsel small{font-size:11px;color:var(--muted);font-weight:700}
+.dsel svg{margin-left:auto;color:var(--muted)}
+.dsel.t{flex:none;width:92px}
+.dsel.ph .v{color:#B0B7C3}
+.dsel:active{background:var(--soft)}
+.bki{height:44px;border:1px solid #D0D5DD;border-radius:10px;padding:0 12px;font-size:14px;font-weight:600;outline:none;background:#fff}
+.bki:focus{border-color:var(--primary);box-shadow:0 0 0 3px rgba(62,91,242,.15)}
+.bki::placeholder{color:#B0B7C3;font-weight:500}
+.bkst{display:flex;align-items:center;gap:6px;margin-top:10px;font-size:12px;font-weight:700;color:var(--muted);background:var(--soft);border-radius:9px;padding:8px 10px}
+.bkst.ok{color:var(--ok-t);background:var(--ok-s)}
+.bkst.bad{color:var(--danger-t);background:var(--danger-s)}
+.shs{font-size:12px;color:var(--muted);margin:0 0 12px;padding-top:1px;font-weight:600}
+.dopts{display:flex;flex-direction:column;gap:6px}
+.dopt{display:flex;align-items:center;gap:8px;height:48px;padding:0 14px;border:1px solid var(--line);border-radius:12px;background:#fff;text-align:left}
+.dopt b{font-size:14.5px;font-weight:800;font-variant-numeric:tabular-nums}
+.dopt span{font-size:12px;color:var(--muted);font-weight:700;width:52px}
+.dopt em{font-style:normal;font-size:11.5px;font-weight:700;color:var(--ok-t);margin-left:auto}
+.dopt svg{color:var(--primary)}
+.dopt.on{border-color:var(--primary);background:var(--primary-s)}
+.dopt[disabled]{background:var(--soft);cursor:not-allowed}
+.dopt[disabled] b,.dopt[disabled] span{color:#B0B7C3}
+.dopt[disabled] em{color:var(--danger-t)}
+.tchips.bk button{height:48px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;font-variant-numeric:tabular-nums;font-size:14px}
+.tchips.bk button small{font-size:10px;font-weight:700}
+.tchips.bk button[disabled]{opacity:1;cursor:not-allowed}
+.tchips.bk button.busy{background:#F2F4F7;border-color:#E4E7EC;color:#98A2B3;text-decoration:line-through}
+.tchips.bk button.busy small{text-decoration:none;color:var(--danger-t)}
+.tchips.bk button.past{background:repeating-linear-gradient(135deg,#F9FAFB 0 5px,#F2F4F7 5px 10px);color:#C0C6D0}
+.tchips.bk button.flash{animation:tflash 1.1s ease-in-out 2}
+@keyframes tflash{50%{background:#FECDCA;border-color:#F97066}}
+.gwf{border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.gwf .gh{display:flex;align-items:center;gap:6px;background:var(--soft);padding:9px 12px;font-size:12.5px;font-weight:800;border-bottom:1px solid var(--line)}
+.gwf .gh small{margin-left:auto;font-size:11px;color:var(--muted);font-weight:600}
+.gwf .gr{display:flex;align-items:center;padding:10px 12px;border-bottom:1px solid var(--line2);font-size:13px}
+.gwf .gr:last-child{border-bottom:0}
+.gwf .gr span{width:72px;flex:none;color:var(--muted);font-weight:700;font-size:12px}
+.gwf .gr b{font-weight:700;display:flex;gap:6px;flex-wrap:wrap}
+.gwf .gr em{font-style:normal;border:1px solid #D0D5DD;border-radius:7px;padding:2px 8px;font-variant-numeric:tabular-nums;background:#fff}
+.bkcta{width:100%;margin-top:8px;display:flex;align-items:center;gap:12px;background:#fff;border:1px solid var(--line);border-radius:16px;padding:12px 14px;text-align:left}
+.bkcta .ic{width:40px;height:40px;border-radius:12px;background:var(--primary-s);color:var(--primary);display:grid;place-items:center;flex:none}
+.bkcta .tx{flex:1;min-width:0}
+.bkcta b{display:block;font-size:14px;font-weight:800}
+.bkcta small{display:block;font-size:12px;color:var(--muted);margin-top:2px}
+.bkcta>svg{color:var(--faint)}
+.bkt{background:#fff;border:1px solid var(--line);border-radius:20px;padding:14px 16px;margin-top:4px}
+.bkt-h{display:flex;align-items:center;gap:12px;padding-bottom:12px;border-bottom:1px dashed var(--line)}
+.bkt-h .carill{width:84px;height:auto;flex:none}
+.bkt-h b{display:block;font-size:16px;font-weight:800}
+.bkt-h span{font-size:12px;color:var(--muted)}
+.bkt-r{display:flex;align-items:center;gap:8px;padding:14px 0 10px}
+.bkt-r>div:not(.ar){flex:1}
+.bkt-r span{display:block;font-size:11px;color:var(--muted);font-weight:700}
+.bkt-r b{display:block;font-size:14px;font-weight:800;font-variant-numeric:tabular-nums;margin-top:3px}
+.bkt-r em{display:block;font-style:normal;font-size:22px;font-weight:800;color:var(--primary-t);font-variant-numeric:tabular-nums;letter-spacing:-.02em}
+.bkt-r .ar{color:var(--faint)}
+.bkt-p{display:flex;gap:10px;font-size:13px;padding:10px 12px;background:var(--soft);border-radius:10px}
+.bkt-p span{color:var(--muted);font-weight:700;font-size:12px;flex:none}
+.bkt-p b{font-weight:700}
+.bkt-s{display:flex;flex-direction:column;gap:8px;margin-top:12px}
+.bkt-s>div{display:flex;gap:8px;align-items:flex-start;font-size:12.5px}
+.bkt-s>div.ok svg{color:var(--ok)}
+.bkt-s>div.wait svg{color:var(--warn)}
+.bkt-s b{display:block;font-weight:700}
+.bkt-s small{display:block;font-size:11.5px;color:var(--muted)}
+.m-guide .gl i.lv{background:var(--ok);font-size:9px}
+
+/* ===================== 예약 현황 (웹) ===================== */
+.dchips{display:flex;gap:6px;margin-top:4px;flex-wrap:wrap}
+.dchips button{width:64px;padding:7px 0 6px;border-radius:12px;border:1px solid var(--line);background:#fff;display:flex;flex-direction:column;align-items:center;gap:1px}
+.dchips button span{font-size:11px;color:var(--muted);font-weight:700}
+.dchips button b{font-size:17px;font-weight:800}
+.dchips button em{font-style:normal;font-size:10.5px;color:var(--muted);font-weight:600}
+.dchips button.we span{color:var(--danger-t)}
+.dchips button.on{border-color:var(--primary);background:var(--primary-s)}
+.dchips button.on b{color:var(--primary-t)}
+.glg{display:flex;gap:14px;font-size:11.5px;color:var(--muted);font-weight:600;flex-wrap:wrap}
+.glg span{display:inline-flex;align-items:center;gap:6px}
+.glg i{width:14px;height:10px;border-radius:3px;display:inline-block}
+.glg i.gw{background:#EAECF0;border:1px solid #D0D5DD}
+.glg i.app{background:var(--primary-s);border:1px solid #B4C2FF}
+.glg i.app.wait{background:#FFF8EB;border:1.5px dashed var(--warn)}
+.gantt{display:flex;flex-direction:column;gap:8px}
+.gantt .gr{display:flex;align-items:center;gap:12px}
+.gantt .gl{width:150px;flex:none}
+.gantt .gt{flex:1;position:relative;height:54px;border-radius:12px;background:#FCFCFD repeating-linear-gradient(90deg,transparent 0,transparent calc(100%/12 - 1px),#EEF0F4 calc(100%/12 - 1px),#EEF0F4 calc(100%/12));border:1px solid var(--line)}
+.gantt .gh .gt{height:16px;background:none;border:0}
+.gantt .gh .gt span{position:absolute;transform:translateX(-50%);font-size:11px;color:var(--faint);font-weight:600}
+.gantt .gh .gt span:first-child{transform:none}.gantt .gh .gt span:last-child{transform:translateX(-100%)}
+.gantt .gt i{position:absolute;top:0;bottom:0;font-style:normal}
+.gantt .gt i.past{background:repeating-linear-gradient(135deg,rgba(242,244,247,.9) 0 6px,rgba(232,235,240,.9) 6px 12px);border-radius:12px 0 0 12px}
+.gantt .gt i.gb{top:5px;bottom:5px;border-radius:9px;padding:5px 8px;overflow:hidden;cursor:pointer;background:#EAECF0;border:1px solid #D0D5DD;color:#344054;display:flex;flex-direction:column;justify-content:center}
+.gantt .gt i.gb.app{background:var(--primary-s);border-color:#B4C2FF;color:var(--primary-t)}
+.gantt .gt i.gb.wait{background:#FFF8EB;border:1.5px dashed var(--warn);color:var(--warn-t)}
+.gantt .gt i.gb.on{box-shadow:0 0 0 3px rgba(62,91,242,.25)}
+.gantt .gt i.gb b{font-size:12px;font-weight:800;white-space:nowrap;display:flex;gap:5px;align-items:center}
+.gantt .gt i.gb b em{font-style:normal;font-size:10px;font-weight:700;background:rgba(255,255,255,.8);border-radius:5px;padding:0 5px}
+.gantt .gt i.gb span{font-size:11px;white-space:nowrap;opacity:.85;margin-top:1px}
+.gantt .gt i.now{width:2px;margin-left:-1px;background:var(--danger);z-index:2}
+.gantt .gt i.now span{position:absolute;top:-17px;left:50%;transform:translateX(-50%);font-size:10px;font-weight:800;color:#fff;background:var(--danger);border-radius:5px;padding:0 4px}
+.gantt .gr:nth-child(2) .gt i.now span{display:block}
+.gantt .gr:not(:nth-child(2)) .gt i.now span{display:none}
+
 </style>
 </head>
 <body class="mode-web">
@@ -924,8 +1074,8 @@ td.c,th.c{text-align:center}
   <section class="mobile-stage">
     <div class="m-guide">
       <span class="chip dark">운행자 모바일 화면</span>
-      <h3 style="margin-top:12px">차량 공유 앱처럼<br/>찍고, 고르고, 반납</h3>
-      <p>운행자는 반납할 때 화면 안내대로 계기판·주차 위치 사진을 찍고, 층·구역·번호는 직접 고릅니다. 누계·주유는 사진에서 읽어 채우고 운행자가 확인합니다. 앱 설치나 로그인 화면은 없습니다 (모바일 웹).</p>
+      <h3 style="margin-top:12px">차량 공유 앱처럼<br/>예약하고, 찍고, 반납</h3>
+      <p>운행자는 빈 시간만 골라 예약하고(그룹웨어와 같은 항목), 반납할 때 화면 안내대로 계기판·주차 위치 사진을 찍고 층·구역·번호는 직접 고릅니다. 누계·주유는 사진에서 읽어 채우고 운행자가 확인합니다. 앱 설치는 없습니다 (모바일 웹).</p>
       <div class="gl" id="mguide"></div>
     </div>
     <div class="pwrap" id="pwrap">
@@ -949,8 +1099,8 @@ td.c,th.c{text-align:center}
     </div>
     <div class="m-guide">
       <span class="chip info">실시간 연동</span>
-      <h3 style="margin-top:12px">반납하면<br/>담당자 화면에 바로 반영</h3>
-      <p>운행자가 반납을 마치면 정산 담당자 웹 화면의 검토 대기 목록, 차량 주차 위치, 활동 로그가 함께 바뀝니다. 다음 예약자는 반납 위치와 사진을 같은 화면에서 봅니다.</p>
+      <h3 style="margin-top:12px">예약 · 반납하면<br/>담당자 화면에 바로 반영</h3>
+      <p>예약은 다른 운행자 화면과 담당자 예약 현황에 바로 반영되어 같은 시간을 고를 수 없습니다. 운행자가 반납을 마치면 정산 담당자 웹 화면의 검토 대기 목록, 차량 주차 위치, 활동 로그가 함께 바뀝니다. 다음 예약자는 반납 위치와 사진을 같은 화면에서 봅니다.</p>
       <div class="gl" id="mguide2"></div>
     </div>
   </section>
@@ -1023,6 +1173,7 @@ const IC={
  bulb:'<path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5"/><path d="M9 18h6"/><path d="M10 22h4"/>',
  key:'<path d="M2.586 17.414A2 2 0 0 0 2 18.828V21a1 1 0 0 0 1 1h3a1 1 0 0 0 1-1v-1a1 1 0 0 1 1-1h1a1 1 0 0 0 1-1v-1a1 1 0 0 1 1-1h.172a2 2 0 0 0 1.414-.586l.814-.814a6.5 6.5 0 1 0-4-4z"/><circle cx="16.5" cy="7.5" r=".5"/>',
  del:'<path d="M10 5a2 2 0 0 0-1.344.519l-6.328 5.74a1 1 0 0 0 0 1.481l6.328 5.741A2 2 0 0 0 10 19h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2z"/><path d="m12 9 6 6"/><path d="m18 9-6 6"/>',
+ chevd:'<path d="m6 9 6 6 6-6"/>',
 };
 const ic=(n,c='')=>`<svg class="i ${c}" viewBox="0 0 24 24">${IC[n]||''}</svg>`;
 
@@ -1105,14 +1256,55 @@ const MAIL0=[
   {id:'m1',ic:'checkc',c:'ok',t:'12/4 셀토스 운행일지 등록 완료',s:'그룹웨어 운행일지에 등록됐어요',w:'12/7 09:40'},
 ];
 
+/* ---------- 차량 예약 (가상) · 그룹웨어 차량 예약과 같은 항목 ----------
+   이용 시작 · 종료 = 날짜(0000-00-00) + 시간(00:00, 08:00~20:00 · 30분 단위), 사용목적(텍스트). 다른 항목 없음 */
+const BK_OPEN='08:00',BK_CLOSE='20:00';
+const BK_DAYS=[15,16,17,18,19,20,21,22,23,24,25,26,27,28];
+const ymd=d=>`2026-12-${String(d).padStart(2,'0')}`;
+const toM=hm=>{const p=hm.split(':').map(Number);return p[0]*60+p[1];};
+const hmOf=m=>String(Math.floor(m/60)).padStart(2,'0')+':'+String(m%60).padStart(2,'0');
+const absT=(d,hm)=>d*1440+toM(hm);
+const BK_TIMES=(()=>{const a=[];for(let m=toM(BK_OPEN);m<=toM(BK_CLOSE);m+=30)a.push(hmOf(m));return a;})();
+/* [차량, 시작일, 시작시간, 종료일, 종료시간, 예약자, 사용목적, 경로(gw=그룹웨어에서 직접 · app=이 앱), 그룹웨어 반영, 예약 시각] */
+const BK0=[
+  ['S',15,'09:00',15,'13:30',ME,'대외 협의','gw'],
+  ['A',15,'08:30',15,'12:00','김OO 매니저','행사 지원','gw'],
+  ['A',15,'13:30',15,'17:00','윤OO 매니저','협력사 미팅','gw'],
+  ['B',15,'09:30',15,'12:30','박OO 팀장','임직원 수송','gw'],
+  ['B',15,'14:30',15,'18:00','서OO 매니저','물품 운반','gw'],
+  ['S',16,'09:30',16,'12:00','이OO 매니저','협력사 미팅','gw'],
+  ['S',16,'14:00',16,'16:30','정OO 센터장','대외 협의','gw'],
+  ['A',16,'08:30',16,'12:00','김OO 매니저','외부 교육 인솔','gw'],
+  ['A',16,'13:00',16,'17:30','윤OO 매니저','협력사 미팅','gw'],
+  ['B',16,'09:00',16,'15:30','박OO 팀장','물품 운반','gw'],
+  ['S',17,'10:00',17,'15:00','최OO 실장','고객사 방문','app','done','12/14 16:20'],
+  ['A',17,'08:30',17,'16:00','김OO 매니저','행사 지원','gw'],
+  ['B',17,'09:00',17,'12:00','서OO 매니저','임직원 수송','gw'],
+  ['B',17,'13:30',17,'17:00','박OO 팀장','협력사 미팅','app','wait','12/15 10:12'],
+  ['S',18,'15:00',18,'17:30','정OO 센터장','대외 협의','app','done','12/14 09:05'],
+  ['A',18,'08:30',18,'17:30','윤OO 매니저','외부 교육 인솔','gw'],
+  ['B',18,'09:00',18,'16:00','박OO 팀장','물품 운반','gw'],
+  ['S',21,'09:00',21,'12:00','최OO 실장','협력사 미팅','gw'],
+  ['A',21,'08:30',21,'16:00','김OO 매니저','행사 지원','gw'],
+  ['B',21,'09:00',21,'15:30','박OO 팀장','임직원 수송','gw'],
+  ['S',22,'13:00',22,'17:00',ME,'현장 점검','app','done','12/11 17:40'],
+  ['A',22,'08:30',23,'18:00','김OO 매니저','워크숍 지원 (1박)','gw'],
+  ['B',22,'09:00',22,'12:00','서OO 매니저','물품 운반','gw'],
+  ['B',23,'13:00',23,'17:30','박OO 팀장','고객사 방문','gw'],
+  ['S',24,'10:00',24,'15:00','이OO 매니저','고객사 방문','gw'],
+  ['A',24,'08:30',24,'12:00','윤OO 매니저','협력사 미팅','gw'],
+];
+function genBk(){return BK0.map((x,i)=>({id:'K'+(i+1),car:x[0],sd:x[1],st:x[2],ed:x[3],et:x[4],user:x[5],purpose:x[6],src:x[7],gw:x[8]||'done',at:x[9]||''}));}
+
 let S;
 function fresh(){
   return {
-    trips:genTrips(),act:JSON.parse(JSON.stringify(ACT0)),noti:JSON.parse(JSON.stringify(NOTI0)),
+    trips:genTrips(),bk:genBk(),bkN:0,act:JSON.parse(JSON.stringify(ACT0)),noti:JSON.parse(JSON.stringify(NOTI0)),
     clock:'13:42',contacts:1,checked:false,unresN:0,
-    w:{view:'dash',drawer:null,f:'all',car:'all',q:'',onlyUnres:false,exSel:null,regSel:null,copied:{}},
+    w:{view:'dash',drawer:null,f:'all',car:'all',q:'',onlyUnres:false,exSel:null,regSel:null,copied:{},bkDay:16,bkSel:null},
     m:{tab:'home',step:'check',ctx:{type:'res',id:'S15'},chk:[0,0,0,0],shots:{dash:0,park:0,receipt:0},ci:0,cst:'live',loc:{lot:LOT,floor:null,zone:null,num:''},odo:null,only:null,started:false,fuelOn:true,purpose:'대외 협의',dest:'OO시청',via:'없음',
-       unres:{t:null,dest:null,purpose:null},mails:JSON.parse(JSON.stringify(MAIL0)),lastId:null,mode:null},
+       unres:{t:null,dest:null,purpose:null},mails:JSON.parse(JSON.stringify(MAIL0)),lastId:null,mode:null,
+       bk:{car:'S',sd:16,st:null,ed:16,et:null,purpose:'',step:'form',lastId:null,alert:null,flash:null,sheet:null}},
     mode:'web',
   };
 }
@@ -1167,13 +1359,13 @@ function shotEmpty(i,l){return `<div class="shot empty"><div>${ic(i==='receipt'?
 ========================================================= */
 const WNAV=[
   {g:'개요',items:[['dash','dash','대시보드']]},
-  {g:'운행 처리',items:[['review','ucheck','운행 검토'],['except','alert','미접수 · 예외'],['cars','car','차량 · 주차 현황']]},
+  {g:'운행 처리',items:[['book','calendar','예약 현황'],['review','ucheck','운행 검토'],['except','alert','미접수 · 예외'],['cars','car','차량 · 주차 현황']]},
   {g:'등록 · 운영',items:[['reg','copy','그룹웨어 등록'],['noti','workflow','알림 · 워크플로']]},
 ];
-const WTITLE={dash:'대시보드',review:'운행 검토',except:'미접수 · 예외',cars:'차량 · 주차 현황',reg:'그룹웨어 등록',noti:'알림 · 워크플로'};
+const WTITLE={dash:'대시보드',book:'예약 현황',review:'운행 검토',except:'미접수 · 예외',cars:'차량 · 주차 현황',reg:'그룹웨어 등록',noti:'알림 · 워크플로'};
 function wSide(){
   const c=counts();
-  const cnt={review:[c.review,''],except:[c.exc,'warn'],reg:[c.done,'info']};
+  const cnt={book:[bkPend().length,'info'],review:[c.review,''],except:[c.exc,'warn'],reg:[c.done,'info']};
   return `<div class="wlogo"><div class="mk car">${ic('car')}</div><div><b>업무차량 운행일지</b><span>GA센터 1팀 · 검토 콘솔</span></div></div>
   ${WNAV.map(g=>`<div class="wnav-t">${g.g}</div><div class="wnav">${g.items.map(([k,i,l])=>`<button class="${S.w.view===k?'on':''}" data-act="wv" data-v="${k}">${ic(i)}${l}${cnt[k]?`<span class="cnt ${cnt[k][0]?cnt[k][1]:'zero'}">${cnt[k][0]}</span>`:''}</button>`).join('')}</div>`).join('')}
   <div class="wside-foot">
@@ -1239,7 +1431,7 @@ function vehCard(car){
   return `<div class="card vcard"><div class="vh"><span class="ic" style="background:${c.bg};color:${c.fg}">${ic(c.icon)}</span><div><b>${c.name} <span style="display:inline;color:var(--muted);font-weight:600;font-size:13px">${c.plate}</span></b><span>${c.fuel} · ${c.use}</span></div><span class="chip ${s.st[1]}"><span class="dot"></span>${s.st[0]}</span></div>
     ${loc}
     <div class="vmeta"><div><span>최근 누계</span><b class="num">${fmt(lt.end)}</b></div><div><span>이번 달 운행</span><b class="num">${m.n}건</b></div><div><span>주행</span><b class="num">${fmt(m.km)}km</b></div><div><span>주유</span><b class="num">${m.fuel}회</b></div></div>
-    <div class="vnext">${ic('calendar','s')}다음 예약 <b>${c.next}</b></div></div>`;
+    <div class="vnext">${ic('calendar','s')}다음 예약 <b>${nextOf(car)}</b></div></div>`;
 }
 function autoSplit(){
   const n=counts().total*8;
@@ -1307,7 +1499,7 @@ function cmpRows(t){
   R.push(['주차 위치',`${t.lot||LOT} ${t.floor} ${t.spot||'(번호 없음)'}`,'운행자 선택 · 입력 (층 · 구역 · 번호) · 사진은 공유 · 대조용',t.flags.includes('loc')?warn(`사진 기둥 ${t.pspot}과 다름`):t.floor?ok('층 포함 기재'):warn('층 없음')]);
   if(t.fuel){const mis=t.fuel.type!==CARS[t.car].fuel;R.push(['주유',`12/${t.fuel.d} ${t.fuel.hh}:${t.fuel.mm} · ${won(t.fuel.amt)}원`,`영수증 · ${t.fuel.type} ${t.fuel.lit}L · 승인 ${t.fuel.appr}`,mis?warn(`유종 다름 (차량 ${CARS[t.car].fuel})`):ok('유종 일치 · 승인번호 중복 없음')]);}
   else R.push(['주유','주유 없음','운행자 선택 (영수증 없음)',ok('해당 없음')]);
-  R.push(['사용목적 · 목적지',`${t.purpose} · ${t.dest}`,t.reserved?'그룹웨어 예약 + 운행자 확인':'운행자 입력 (예약 없음)',t.reserved?ok('예약 일치'):warn('BR-23 예약 없음')]);
+  R.push(['사용목적 · 목적지',`${t.purpose} · ${t.dest}`,t.reserved?'예약 사용목적(텍스트) → 운행자 확인 · 목적지는 운행자 선택':'운행자 입력 (예약 없음)',t.reserved?ok('예약 일치'):warn('BR-23 예약 없음')]);
   return `<table class="cmp"><thead><tr><th>항목</th><th>값</th><th>근거</th><th>검증</th></tr></thead><tbody>${R.map(r=>`<tr><td style="color:var(--muted);font-weight:600;white-space:nowrap">${r[0]}</td><td style="font-weight:700">${r[1]}</td><td style="color:var(--muted)">${r[2]}</td><td style="white-space:nowrap">${r[3]}</td></tr>`).join('')}</tbody></table>`;
 }
 function flagNotes(t){
@@ -1467,7 +1659,7 @@ function vNoti(){
    차량 공유 앱의 반납 흐름처럼: 반납 전 확인 → 가이드 촬영 → 반납 위치 선택 → 반납
    주차 위치(층 · 구역 · 번호)는 운행자가 직접 고르거나 입력한다. 사진은 증빙 · 공유 · 대조용.
 ========================================================= */
-const MTABS=[['home','home','홈'],['trips','list','내 운행'],['park','pin','주차 위치'],['mail','bell','알림']];
+const MTABS=[['home','home','홈'],['book','calendar','예약'],['trips','list','내 운행'],['park','pin','주차 위치'],['mail','bell','알림']];
 const FSTEPS=['check','cam','loc','info'];
 const KIND={
   dash:{l:'계기판',hint:'누계(ODO) 숫자가 프레임 안에 들어오게'},
@@ -1517,7 +1709,7 @@ function mHead(){
     const title=S.m.step==='done'?'반납 완료':S.m.only?'보완하기':'반납하기';
     return `${S.m.step==='done'?'':`<button class="back" data-act="fback" aria-label="뒤로">${ic('back')}</button>`}<div class="ht" style="flex:1;min-width:0"><b>${title}</b><span>${sub}</span></div><button class="icon-btn" data-act="fclose" style="border-radius:12px" aria-label="닫기">${ic('x')}</button>`;
   }
-  const T={home:['업무차량',`${ME} · 12월 15일 (화)`],trips:['내 운행',`12월 · ${mine().length}건`],park:['주차 위치','다음 예약자도 같은 화면을 봐요'],mail:['알림','회사 메일로도 같은 내용이 가요']}[S.m.tab]||['업무차량',''];
+  const T={home:['업무차량',`${ME} · 12월 15일 (화)`],book:['차량 예약','빈 시간만 고를 수 있어요 · 그룹웨어와 같은 항목'],trips:['내 운행',`12월 · ${mine().length}건`],park:['주차 위치','다음 예약자도 같은 화면을 봐요'],mail:['알림','회사 메일로도 같은 내용이 가요']}[S.m.tab]||['업무차량',''];
   return `<div class="ht"><b>${T[0]}</b><span>${T[1]}</span></div><button class="icon-btn" data-act="mtab" data-v="mail" style="border-radius:12px" aria-label="알림">${ic('bell')}${unread()?`<span class="badge">${unread()}</span>`:''}</button>`;
 }
 function mNav(){const pend=['none','fix'].includes(trip('S15').status)?1:0;
@@ -1552,6 +1744,7 @@ function mHome(){
   return `<div class="msec" style="margin-top:2px">이용 중인 차량</div>${rentCard()}
   <div class="msec">반납은 이렇게 <small>약 1분</small></div>
   <div class="howto"><div><i>${ic('checkc')}</i><b>확인</b><span>소지품 · 등 · 문</span></div><div><i>${ic('camera')}</i><b>사진</b><span>계기판 · 주차 위치</span></div><div><i>${ic('parking')}</i><b>위치 선택</b><span>층 · 구역 · 번호</span></div><div><i>${ic('key')}</i><b>반납</b><span>다음 예약자 공유</span></div></div>
+  ${homeBook()}
   <div class="msec">최근 이용 <a data-act="mtab" data-v="trips">전체</a></div>
   ${my.map(t=>`<div class="mrow ${t.status==='none'?'flag':''}" data-act="mtrip" data-v="${t.id}"><div class="d"><b>${t.d}</b><span>${dow(t.d)}</span></div><div class="m"><b>${CARS[t.car].name} · ${t.dest}</b><span>${t.t1}~${t.t2}${t.floor?` · ${t.floor} ${t.spot||''}`:''}${t.reserved?'':' · 예약 없음'}</span></div><div class="a"><span class="chip ${STAT[t.status][1]}">${STAT[t.status][0]}</span></div></div>`).join('')}
   <div class="mcard" style="display:flex;align-items:center;gap:12px;cursor:pointer;margin-top:12px" data-act="unresOpen"><span style="width:40px;height:40px;border-radius:12px;background:#FFF1F3;color:#C01048;display:grid;place-items:center;flex:none">${ic('clock')}</span><div style="flex:1"><b style="font-size:14px">예약 없이 이용했어요</b><div class="muted" style="font-size:12px;margin-top:2px">시작 시각(30분 단위)과 목적지만 알려 주세요</div></div>${ic('chev')}</div>`;
@@ -1617,10 +1810,10 @@ function mInfo(){
     <div class="tr"><span>${ic('gauge','s')}도착누계</span><b class="num">${fmt(end)} km</b><button data-act="odoEdit">고치기</button></div>
     <div class="tr"><span>${ic('parking','s')}반납 위치</span><b>${L.lot} ${L.floor||''}${spotOf(L)?' · '+spotOf(L):''}</b><button data-act="fgo" data-v="loc">변경</button></div>
     <div class="tr"><span>${ic('fuel','s')}주유</span><b>${S.m.fuelOn?`${won(d.fuel.amt)}원 · ${d.fuel.hh}:${d.fuel.mm}`:'없음'}</b>${S.m.fuelOn?`<button data-act="camRe" data-v="receipt">다시 찍기</button>`:''}</div></div>
-  <div class="mlabel">사용목적 <small>${isRes?'예약에서 불러옴':'입력한 값'}</small></div>
+  <div class="mlabel">사용목적 <small>${isRes?'예약 사용 목적에서 추천':'입력한 값'}</small></div>
   <div class="ochips">${PURS.map((p,i)=>`<button class="${pur===p?'on':''}" data-act="purpose" data-v="${p}">${p}${i===0?'<small>'+(isRes?'예약':'입력')+'</small>':''}</button>`).join('')}</div>
-  <div class="mlabel">목적지</div>
-  <div class="ochips">${DSTS.map((p,i)=>`<button class="${dst===p?'on':''}" data-act="dest" data-v="${p}">${p}${i===0?'<small>'+(isRes?'예약':'입력')+'</small>':''}</button>`).join('')}${DSTS.includes(dst)?'':`<button class="on" data-act="dest" data-v="직접 입력">${dst}</button>`}</div>
+  <div class="mlabel">목적지 <small>${isRes?'예약에는 없는 항목 · 1탭 선택':'입력한 값'}</small></div>
+  <div class="ochips">${DSTS.map((p,i)=>`<button class="${dst===p?'on':''}" data-act="dest" data-v="${p}">${p}${i===0?'<small>'+(isRes?'최근':'입력')+'</small>':''}</button>`).join('')}${DSTS.includes(dst)?'':`<button class="on" data-act="dest" data-v="직접 입력">${dst}</button>`}</div>
   <div class="mlabel">경유지 <small>선택</small></div>
   <div class="ochips">${['없음','추가'].map(p=>`<button class="${(S.m.via===p)||(p==='추가'&&S.m.via!=='없음')?'on':''}" data-act="via" data-v="${p}">${p==='추가'&&S.m.via!=='없음'?S.m.via:p}</button>`).join('')}</div>
   <div class="mfoot"><button class="btn pri lg block" data-act="retConfirm">${ic('key','s')}반납하기</button></div>`;
@@ -1629,7 +1822,7 @@ function confirmSheet(){
   const d=intakeData(),t=ctxTrip(),L=S.m.loc,end=endOdo();
   return `<div class="grab"></div><div class="sh-h"><b>반납할까요?</b><button class="icon-btn" data-act="closeSheet" style="width:32px;height:32px" aria-label="닫기">${ic('x','s')}</button></div>
   <div class="sh-b"><div class="msum"><div><span>이용</span><b>${t?`${t.t1}~${t.t2}`:`${S.m.unres.t}~${S.clock} · 예약 없음`}</b></div><div><span>주행</span><b class="num">${end-d.start}km (${fmt(d.start)} → ${fmt(end)})</b></div><div><span>반납 위치</span><b>${L.lot} ${L.floor||''} ${spotOf(L)||''}</b></div><div><span>주유</span><b>${S.m.fuelOn?won(d.fuel.amt)+'원':'없음'}</b></div><div><span>사용목적 · 목적지</span><b>${S.m.purpose} · ${S.m.dest}</b></div></div>
-  <p class="muted" style="font-size:12.5px;line-height:1.55;margin-top:12px">반납하면 다음 예약자(${CARS.S.next})에게 위치와 사진이 공유되고, 담당자 검토로 넘어가요.</p>
+  <p class="muted" style="font-size:12.5px;line-height:1.55;margin-top:12px">반납하면 다음 예약자(${nextOf('S')})에게 위치와 사진이 공유되고, 담당자 검토로 넘어가요.</p>
   <div style="display:grid;grid-template-columns:1fr 2fr;gap:8px;margin-top:14px"><button class="btn lg" data-act="closeSheet">취소</button><button class="btn pri lg" data-act="submit">${ic('key','s')}반납하기</button></div></div>`;
 }
 function mDone(){
@@ -1641,7 +1834,7 @@ function mDone(){
     <div class="rc-r"><span>주유</span><b>${lt.fuel?won(lt.fuel.amt)+'원':'없음'}</b></div>
     <div class="rc-r"><span>사용목적 · 목적지</span><b>${lt.purpose} · ${lt.dest}</b></div>
     <div class="rc-ph">${shotDash(lt.end)}${shotPillar(lt.pspot||lt.spot)}${lt.fuel?shotRcpt(lt.fuel):''}</div></div>
-  <div class="share">${shotPillar(lt.pspot||lt.spot)}<div><b>다음 예약자에게 공유됨</b><span>${CARS.S.next}<br/>반납 위치 ${lt.floor||''} ${lt.spot||''} · 주차 위치 사진</span></div></div>
+  <div class="share">${shotPillar(lt.pspot||lt.spot)}<div><b>다음 예약자에게 공유됨</b><span>${nextOf('S')}<br/>반납 위치 ${lt.floor||''} ${lt.spot||''} · 주차 위치 사진</span></div></div>
   <div class="mfoot" style="display:grid;gap:8px"><button class="btn pri lg block" data-act="mtab" data-v="home">확인</button><button class="btn block" data-act="unresOpen">${ic('clock','s')}예약 없이 이용한 운행 추가</button></div>`;
 }
 
@@ -1655,7 +1848,7 @@ function mPark(){
   const card=car=>{const c=CARS[car],s=carState(car),lt=s.last;const isMine=car==='S';
     return `<div class="mpark ${isMine?'mine':''}"><div class="top"><span class="ic" style="width:36px;height:36px;border-radius:10px;background:${c.bg};color:${c.fg};display:grid;place-items:center">${ic(c.icon)}</span><div><b>${c.name} ${c.plate}</b><span>${c.fuel}${isMine?' · 내가 마지막으로 이용':''}</span></div><span class="chip ${s.st[1]}">${s.st[0]}</span></div>
     <div class="body">${s.loc?shotPillar(s.loc.pspot||s.loc.spot):shotEmpty('pillar',car==='A'?'운행 중':'반납 전')}<div class="loc"><small>${s.loc?(s.loc.lot||LOT):LOT}</small><strong>${s.loc?`${s.loc.floor} · ${s.loc.spot||'번호 없음'}`:car==='A'?'운행 중':'반납 대기'}</strong><em>${s.loc?`${dl(s.loc.d)} ${s.loc.t2} 반납 · ${s.loc.user}`:car==='A'?'17:00 반납 예정':'반납하면 위치가 표시돼요'}</em></div></div>
-    <div class="foot">${ic('calendar','s')}다음 예약 <b style="margin-left:2px">${c.next}</b></div></div>`;};
+    <div class="foot">${ic('calendar','s')}다음 예약 <b style="margin-left:2px">${nextOf(car)}</b></div></div>`;};
   return `<div class="note info" style="margin-bottom:12px">${ic('parking')}<div>반납할 때 고른 층 · 구역 · 번호와 주차 위치 사진을 다음 예약자에게 그대로 보여줘요. 차를 찾느라 연락할 일이 없어요.</div></div>${['S','A','B'].map(card).join('')}`;
 }
 function mMail(){
@@ -1675,7 +1868,7 @@ function mSheetUnres(){
     <div class="sh-b"><div class="note warn">${ic('alert')}<div>이 차량에 아직 반납하지 않은 <b>내 예약(오늘 ${s15.t1}~${s15.t2})</b>이 있어요. 누계가 순서대로 이어지도록 예약 반납부터 해 주세요 (BR-15).</div></div>
     <button class="btn pri block lg" style="margin-top:14px" data-act="startReturn">${ic('key','s')}예약 반납부터 하기</button></div>`;
   const times=[];for(let h=8;h<=16;h++){times.push(String(h).padStart(2,'0')+':00');times.push(String(h).padStart(2,'0')+':30');}
-  const okT=x=>x>='14:00'&&x<='16:00';
+  const okT=x=>x>='14:00'&&x<='16:00'&&!bkLive('S').some(b=>bS(b)<=absT(15,x)&&absT(15,x)<bE(b));
   return `<div class="grab"></div><div class="sh-h"><b>예약 없이 이용</b><button class="icon-btn" data-act="closeSheet" style="width:32px;height:32px" aria-label="닫기">${ic('x','s')}</button></div>
   <div class="sh-b"><p class="muted" style="font-size:12.5px;line-height:1.55;margin-bottom:4px">시연 상황: 같은 날 오후, 예약 없이 셀토스를 다시 쓰고 16:40에 반납해요. 담당자 화면에는 '예약 없음'으로 표시돼요.</p>
   <div class="mlabel">시작 시각 <small>30분 단위 · 예약 운행 시간은 선택 불가</small></div>
@@ -1698,12 +1891,267 @@ function mSheetMail(id){
   ${m.act?`<button class="btn pri block lg" style="margin-top:14px" data-act="${m.act}">${m.actL}</button>`:''}</div>`;
 }
 /* =========================================================
+   차량 예약 — 모바일(운행자) · 웹(예약 현황)
+   그룹웨어 차량 예약과 같은 항목만: 이용 시작(날짜 · 시간) · 이용 종료(날짜 · 시간) · 사용목적(텍스트)
+   이미 예약된 시간 · 지난 시간은 고를 수 없다. 다른 사람의 예약은 바로(실시간) 반영된다.
+========================================================= */
+const bkLive=car=>S.bk.filter(b=>b.car===car&&!b.cancel);
+const bS=b=>absT(b.sd,b.st),bE=b=>absT(b.ed,b.et);
+const nowT=()=>absT(15,S.clock);
+const ceil30=m=>Math.ceil(m/30)*30;
+const dLabel=d=>`${ymd(d)} (${dow(d)})`;
+const durTxt=min=>{const h=Math.floor(min/60),m=min%60;return `${h?h+'시간':''}${h&&m?' ':''}${m?m+'분':''}`;};
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const bkPend=()=>S.bk.filter(b=>b.src==='app'&&(b.gw==='wait'||b.gw==='cancelWait')).sort((a,b)=>bS(a)-bS(b));
+function nextOf(car){const b=bkLive(car).filter(b=>bS(b)>=nowT()).sort((a,b)=>bS(a)-bS(b))[0];return b?`${b.sd===15?'오늘':dl(b.sd)} ${b.st} ${b.user}`:'없음';}
+const myBk=()=>S.bk.filter(b=>b.user===ME&&!b.cancel&&bE(b)>nowT()).sort((a,b)=>bS(a)-bS(b));
+
+/* 시간 옵션 상태 — 그룹웨어와 같은 08:00~20:00 · 30분 목록에서 고를 수 없는 칸만 막는다 */
+function startState(car,d,hm){
+  const t=absT(d,hm);
+  if(hm===BK_CLOSE)return {ok:false,why:'—'};
+  if(t<ceil30(nowT()))return {ok:false,why:'지남',past:true};
+  const b=bkLive(car).find(b=>bS(b)<=t&&t<bE(b));
+  if(b)return {ok:false,why:b.user===ME?'내 예약':'예약됨',b};
+  return {ok:true};
+}
+function endState(car,d,hm,s){
+  const t=absT(d,hm);
+  if(hm===BK_OPEN)return {ok:false,why:'—'};
+  if(s!=null&&t<=s)return {ok:false,why:t===s?'시작':'시작 전'};
+  if(t<=ceil30(nowT()))return {ok:false,why:'지남',past:true};
+  const L=bkLive(car);
+  const inB=L.find(b=>bS(b)<t&&t<=bE(b));if(inB)return {ok:false,why:inB.user===ME?'내 예약':'예약됨',b:inB};
+  if(s!=null){const ov=L.find(b=>bS(b)<t&&bE(b)>s);if(ov)return {ok:false,why:'겹침',b:ov};}
+  return {ok:true};
+}
+function dayInfo(car,d){
+  const w0=absT(d,BK_OPEN),w1=absT(d,BK_CLOSE);
+  const L=bkLive(car).filter(b=>bS(b)<w1&&bE(b)>w0);
+  const free=BK_TIMES.filter(hm=>startState(car,d,hm).ok);
+  return {n:L.length,free:free.length,first:free[0]};
+}
+function bkFixEnd(){
+  const k=S.m.bk;if(k.ed<k.sd)k.ed=k.sd;
+  if(k.et){const s=k.st?absT(k.sd,k.st):null;if(!endState(k.car,k.ed,k.et,s).ok)k.et=null;}
+}
+function bkCheck(){
+  const k=S.m.bk;
+  if(k.st==null)return {ok:false,msg:'이용 시작 시간을 골라 주세요'};
+  if(k.et==null)return {ok:false,msg:'이용 종료 시간을 골라 주세요'};
+  const s=absT(k.sd,k.st),e=absT(k.ed,k.et);
+  if(e<=s)return {ok:false,msg:'종료가 시작보다 늦어야 해요',bad:true};
+  if(s<ceil30(nowT()))return {ok:false,msg:'지난 시간은 예약할 수 없어요',bad:true};
+  const ov=bkLive(k.car).find(b=>bS(b)<e&&bE(b)>s);
+  if(ov)return {ok:false,msg:`다른 예약(${ov.sd!==k.sd?ov.sd+'일 ':''}${ov.st}~${ov.et})과 겹쳐요`,bad:true};
+  const dur=e-s,nd=k.ed-k.sd;const dt=`${nd?`${nd}박 ${nd+1}일 · `:''}총 ${durTxt(dur)}`;
+  if(!k.purpose.trim())return {ok:false,msg:`${dt} · 사용 목적을 적어 주세요`,dur,dt};
+  return {ok:true,dur,dt};
+}
+
+/* ---------- 모바일 ---------- */
+function tlDay(car,d){
+  const k=S.m.bk,w0=absT(d,BK_OPEN),W=720,nt=nowT();
+  const pos=(a,b)=>{const l=Math.max(0,a-w0),r=Math.min(W,b-w0);return r>l?`left:${(l/W*100).toFixed(3)}%;width:${((r-l)/W*100).toFixed(3)}%`:null;};
+  let h='';
+  if(nt>w0){const p=pos(w0,Math.min(nt,w0+W));if(p)h+=`<i class="past" style="${p}"></i>`;}
+  bkLive(car).forEach(b=>{const p=pos(bS(b),bE(b));if(!p)return;const a=Math.max(bS(b),w0),z=Math.min(bE(b),w0+W);
+    h+=`<i class="bz ${b.user===ME?'mine':''} ${k.flash===b.id?'flash':''}" style="${p}"><b>${b.user===ME?'내 예약':'예약됨'}</b><span>${hmOf(a%1440)}~${hmOf(z%1440)}</span></i>`;});
+  if(k.st!=null){const s=absT(k.sd,k.st),e=k.et!=null?absT(k.ed,k.et):s+30;const p=pos(s,e);
+    if(p)h+=`<i class="sl ${k.et==null?'half':''}" style="${p}"><b>${k.et==null?'시작':'내 선택'}</b>${k.et!=null?`<span>${hmOf(Math.max(s,w0)%1440)}~${hmOf(Math.min(e,w0+W)%1440)}</span>`:''}</i>`;}
+  if(nt>w0&&nt<w0+W)h+=`<i class="now" style="left:${((nt-w0)/W*100).toFixed(3)}%"></i>`;
+  const di=dayInfo(car,d);
+  return `<div class="tl"><div class="tlh"><b>${dLabel(d)}${d===15?' · 오늘':''}</b><span>${di.free?`예약 ${di.n}건 · 빈 시간 ${di.free/2}시간`:'빈 시간 없음'}</span></div>
+  <div class="trk" data-act="tlTap" data-v="${d}" aria-label="${dLabel(d)} 예약 현황 · 칸을 눌러 시작과 종료를 고를 수 있어요">${h}</div>
+  <div class="tks">${[8,10,12,14,16,18,20].map(x=>`<span style="left:${((x-8)/12*100).toFixed(3)}%">${String(x).padStart(2,'0')}</span>`).join('')}</div></div>`;
+}
+const bkRow=b=>`<div class="mrow" data-act="bkOpen" data-v="${b.id}"><div class="d"><b>${b.sd}</b><span>${dow(b.sd)}</span></div><div class="m"><b>${CARS[b.car].name} · ${esc(b.purpose)}</b><span>${b.st} ~ ${b.ed!==b.sd?`${b.ed}일 `:''}${b.et}</span></div><div class="a"><span class="chip ${b.gw==='done'?'ok':'warn'}">${b.gw==='done'?'그룹웨어 반영':'반영 대기'}</span></div></div>`;
+function homeBook(){
+  const nx=myBk()[0];
+  return `<div class="msec">내 예약 <a data-act="mtab" data-v="book">전체</a></div>${nx?bkRow(nx):''}
+  <button class="bkcta" data-act="mtab" data-v="book"><span class="ic">${ic('calendar')}</span><span class="tx"><b>차량 예약하기</b><small>빈 시간만 골라져요 · 날짜 · 시간 · 사용 목적만</small></span>${ic('chev')}</button>`;
+}
+function mBook(){
+  const k=S.m.bk;if(k.step==='done'&&S.bk.find(b=>b.id===k.lastId))return mBookDone();
+  const chk=bkCheck();const days=[];for(let d=k.sd;d<=Math.min(k.ed,k.sd+2);d++)days.push(d);
+  const my=myBk();
+  return `${k.alert?`<div class="note warn bkalert">${ic('alert')}<div>${k.alert}</div></div>`:''}
+  <div class="bkcars">${['S','A','B'].map(x=>{const C=CARS[x],di=dayInfo(x,k.sd);return `<button class="${k.car===x?'on':''}" data-act="bkCar" data-v="${x}"><span class="ci" style="background:${C.bg};color:${C.fg}">${ic(C.icon)}</span><b>${C.name}</b><small>${C.plate}</small><em class="${di.free?'':'full'}">${di.free?(di.n?`예약 ${di.n}건`:'종일 비어 있음'):'예약 마감'}</em></button>`;}).join('')}</div>
+  <div class="mlabel">예약 현황 <span class="live"><i></i>실시간 · ${S.clock} 기준</span></div>
+  ${days.map(d=>tlDay(k.car,d)).join('')}
+  <div class="tll"><span><i class="bz"></i>예약됨</span><span><i class="past"></i>지난 시간</span><span><i class="sl"></i>내 선택</span><span class="muted" style="margin-left:auto">칸을 눌러도 골라져요</span></div>
+  <div class="mlabel">예약 정보 <small>그룹웨어 차량 예약과 같은 항목</small></div>
+  <div class="bkf">
+    <div class="bkr"><span class="bl">이용 시작</span><button class="dsel" data-act="bkSheet" data-v="sd"><span class="v">${ymd(k.sd)}</span><small>${dow(k.sd)}</small>${ic('chevd','s')}</button><button class="dsel t ${k.st?'':'ph'}" data-act="bkSheet" data-v="st"><span class="v">${k.st||'00:00'}</span>${ic('chevd','s')}</button></div>
+    <div class="bkr"><span class="bl">이용 종료</span><button class="dsel" data-act="bkSheet" data-v="ed"><span class="v">${ymd(k.ed)}</span><small>${dow(k.ed)}</small>${ic('chevd','s')}</button><button class="dsel t ${k.et?'':'ph'}" data-act="bkSheet" data-v="et"><span class="v">${k.et||'00:00'}</span>${ic('chevd','s')}</button></div>
+    <div class="bkr col"><label class="bl" for="bkPurpose">사용 목적</label><input id="bkPurpose" class="bki" maxlength="40" placeholder="예) 협력사 미팅 (OO시청)" value="${esc(k.purpose)}" autocomplete="off"/></div>
+    <div class="bkst ${chk.ok?'ok':chk.bad?'bad':''}" id="bkst">${bkStHTML(chk)}</div>
+  </div>
+  <div class="note info" style="margin-top:12px">${ic('info')}<div>다른 정보는 입력하지 않아요. 예약하면 같은 값이 그룹웨어 차량 예약에도 등록돼요.</div></div>
+  ${my.length?`<div class="msec">내 예약 <small>${my.length}건</small></div>${my.map(bkRow).join('')}`:''}
+  <div class="mfoot"><button class="btn pri lg block" id="bkGo" data-act="bkConfirm" ${chk.ok?'':'disabled'}>${ic('calendar','s')}예약하기</button></div>`;
+}
+function bkStHTML(chk){return `${ic(chk.ok?'checkc':chk.bad?'alert':'info','s')}<span>${chk.ok?`${chk.dt} · 예약할 수 있어요`:chk.msg}</span>`;}
+function updBk(){const chk=bkCheck();const st=document.getElementById('bkst'),go=document.getElementById('bkGo');
+  if(st){st.className='bkst '+(chk.ok?'ok':chk.bad?'bad':'');st.innerHTML=bkStHTML(chk);}if(go)go.disabled=!chk.ok;}
+const shHead=t=>`<div class="grab"></div><div class="sh-h"><b>${t}</b><button class="icon-btn" data-act="closeSheet" style="width:32px;height:32px" aria-label="닫기">${ic('x','s')}</button></div>`;
+function bkDateSheet(w){
+  const k=S.m.bk,isS=w==='sd',s=k.st?absT(k.sd,k.st):null;
+  const L=BK_DAYS.filter(d=>isS||d>=k.sd);const cur=isS?k.sd:k.ed;
+  return shHead(isS?'이용 시작 날짜':'이용 종료 날짜')+`<div class="sh-b"><p class="shs">${CARS[k.car].name} ${CARS[k.car].plate} · 0000-00-00 형식</p><div class="dopts">${L.map(d=>{
+    let ok,t;
+    if(isS){const di=dayInfo(k.car,d);ok=di.free>0;t=ok?(d===15?`${di.first}부터 가능`:di.n?`예약 ${di.n}건 · 빈 시간 있음`:'종일 비어 있음'):'예약 마감';}
+    else{ok=BK_TIMES.some(hm=>endState(k.car,d,hm,s).ok);t=ok?(d===k.sd?'같은 날 반납':`${d-k.sd}박 ${d-k.sd+1}일`):'다른 예약과 겹쳐요';}
+    return `<button class="dopt ${cur===d?'on':''}" data-act="bkPick" data-v="${w}|${d}" ${ok?'':'disabled'}><b>${ymd(d)}</b><span>${dow(d)}${d===15?' · 오늘':''}</span><em>${t}</em>${cur===d?ic('check','s'):''}</button>`;}).join('')}</div></div>`;
+}
+function bkTimeSheet(w){
+  const k=S.m.bk,isS=w==='st',d=isS?k.sd:k.ed,s=k.st!=null?absT(k.sd,k.st):null,cur=isS?k.st:k.et;
+  const opts=BK_TIMES.map(hm=>Object.assign({hm},isS?startState(k.car,d,hm):endState(k.car,d,hm,s)));
+  return shHead(isS?'이용 시작 시간':'이용 종료 시간')+`<div class="sh-b"><p class="shs">${dLabel(d)} · ${CARS[k.car].name} · 08:00~20:00 · 30분 단위${!isS&&k.st?` · 시작 ${k.sd!==d?ymd(k.sd)+' ':''}${k.st}`:''}</p>
+  <div class="tchips bk">${opts.map(o=>`<button class="${cur===o.hm?'on':''} ${o.ok?'':o.past?'past':'busy'} ${k.flash&&o.b&&o.b.id===k.flash?'flash':''}" data-act="bkPick" data-v="${w}|${o.hm}" ${o.ok?'':'disabled'}>${o.hm}${o.ok?'':`<small>${o.why}</small>`}</button>`).join('')}</div>
+  <div class="tll" style="margin-top:12px"><span><i class="ok"></i>고를 수 있음</span><span><i class="bz"></i>예약됨 · 겹침</span><span><i class="past"></i>지난 시간</span></div></div>`;
+}
+function openBk(w){S.m.bk.sheet=w;openSheet(w==='sd'||w==='ed'?bkDateSheet(w):bkTimeSheet(w));}
+function bkConfirmSheet(){
+  const k=S.m.bk,c=CARS[k.car],chk=bkCheck();
+  return shHead('이대로 예약할까요?')+`<div class="sh-b">
+  <div class="gwf"><div class="gh">${ic('calendar','s')}차량 예약<small>그룹웨어와 같은 항목 · 형식</small></div>
+    <div class="gr"><span>차량</span><b>${c.name} ${c.plate}</b></div>
+    <div class="gr"><span>이용 시작</span><b><em>${ymd(k.sd)}</em><em>${k.st}</em></b></div>
+    <div class="gr"><span>이용 종료</span><b><em>${ymd(k.ed)}</em><em>${k.et}</em></b></div>
+    <div class="gr"><span>사용 목적</span><b>${esc(k.purpose.trim())}</b></div></div>
+  <p class="muted" style="font-size:12.5px;line-height:1.55;margin-top:12px">${chk.dt||''} · 예약하면 이 시간은 다른 사람이 고를 수 없어요. 그룹웨어 차량 예약에도 같은 값으로 등록돼요.</p>
+  <div style="display:grid;grid-template-columns:1fr 2fr;gap:8px;margin-top:14px"><button class="btn lg" data-act="closeSheet">취소</button><button class="btn pri lg" data-act="bkSubmit">${ic('calendar','s')}예약하기</button></div></div>`;
+}
+function bkSubmit(){
+  const k=S.m.bk;const chk=bkCheck();
+  if(!chk.ok){openSheet(shHead('방금 다른 예약이 들어왔어요')+`<div class="sh-b"><div class="note warn">${ic('alert')}<div>${chk.msg}. 예약 현황을 새로 불러왔어요. 시간을 다시 골라 주세요.</div></div><button class="btn pri block lg" style="margin-top:14px" data-act="closeSheet">시간 다시 고르기</button></div>`);rerenderKeepScroll();return;}
+  const steps=['실시간 겹침 확인 (예약 DB)','시간대 확정 · 다른 사람 선택 막기','그룹웨어 차량 예약 반영 요청','예약 확인 메일 (회사 메일)'];
+  openSheet(`<div class="grab"></div><div class="sh-h"><b>예약 중</b></div><div class="sh-b"><div class="mprog" id="mprog">${steps.map(s=>`<div><span class="ck">${ic('check','s')}</span>${s}</div>`).join('')}</div></div>`);
+  document.querySelectorAll('#mprog div').forEach((el,i)=>setTimeout(()=>el.classList.add('on'),250+i*330));
+  setTimeout(()=>{
+    const c2=bkCheck();if(!c2.ok){bkSubmit();return;}
+    S.bkN++;const b={id:'KN'+S.bkN,car:k.car,sd:k.sd,st:k.st,ed:k.ed,et:k.et,user:ME,purpose:k.purpose.trim(),src:'app',gw:'wait',at:'12/15 '+S.clock};
+    S.bk.push(b);
+    log('calendar','db',`앱 예약 · ${CARS[b.car].name} ${ymd(b.sd)} ${b.st}~${b.ed!==b.sd?ymd(b.ed)+' ':''}${b.et} · ${ME} · 그룹웨어 반영 대기`);
+    mmail({ic:'calendar',c:'db',t:`[업무차량] ${CARS[b.car].name} 예약 완료`,s:`${ymd(b.sd)} ${b.st} ~ ${ymd(b.ed)} ${b.et} · ${b.purpose}`,unread:false});
+    k.lastId=b.id;k.step='done';k.alert=null;closeSheet();rerenderKeepScroll();document.getElementById('mview').scrollTop=0;
+    toast('예약했습니다 · 담당자 예약 현황에 바로 반영됐습니다');
+  },250+steps.length*330+150);
+}
+function mBookDone(){
+  const b=S.bk.find(x=>x.id===S.m.bk.lastId),c=CARS[b.car];
+  const st=[[1,'시간대 확정','이 시간은 이제 다른 사람이 고를 수 없어요'],[b.gw==='done'?1:0,b.gw==='done'?'그룹웨어 차량 예약 반영 완료':'그룹웨어 차량 예약 반영 대기','반영되면 메일로 알려 드려요'],[1,'예약 확인 메일','회사 메일로 보냈어요']];
+  return `<div class="mdone"><div class="big">${ic('check','l')}</div><h2>예약됐어요</h2><p>이용하는 날 차량 QR이나 홈에서 바로 시작하고,<br/>반납도 이 화면에서 해요.</p></div>
+  <div class="bkt"><div class="bkt-h">${carSvg(c.fg==='#0E7066'?'#14A394':c.fg)}<div><b>${c.name}</b><span>${c.plate} · ${c.fuel} · ${LOT}</span></div></div>
+    <div class="bkt-r"><div><span>이용 시작</span><b>${ymd(b.sd)}</b><em>${b.st}</em></div><div class="ar">${ic('arrow')}</div><div><span>이용 종료</span><b>${ymd(b.ed)}</b><em>${b.et}</em></div></div>
+    <div class="bkt-p"><span>사용 목적</span><b>${esc(b.purpose)}</b></div>
+    <div class="bkt-s">${st.map(x=>`<div class="${x[0]?'ok':'wait'}">${ic(x[0]?'checkc':'hourglass','s')}<span><b>${x[1]}</b><small>${x[2]}</small></span></div>`).join('')}</div></div>
+  <div class="mfoot" style="display:grid;gap:8px"><button class="btn pri lg block" data-act="bkAgain">확인</button></div>`;
+}
+function bkDetailSheet(id){
+  const b=S.bk.find(x=>x.id===id),c=CARS[b.car];
+  return shHead(`${c.name} · 내 예약`)+`<div class="sh-b"><div class="msum"><div><span>차량</span><b>${c.name} ${c.plate}</b></div><div><span>이용 시작</span><b class="num">${ymd(b.sd)} ${b.st}</b></div><div><span>이용 종료</span><b class="num">${ymd(b.ed)} ${b.et}</b></div><div><span>사용 목적</span><b>${esc(b.purpose)}</b></div><div><span>그룹웨어</span><b>${b.gw==='done'?'반영 완료':'반영 대기'}</b></div></div>
+  <button class="btn block lg" style="margin-top:14px;color:var(--danger-t)" data-act="bkCancel" data-v="${b.id}">예약 취소</button>
+  <p class="muted" style="font-size:12px;line-height:1.5;margin-top:10px">취소하면 이 시간은 바로 다른 사람이 고를 수 있어요. 그룹웨어 예약도 같은 경로로 취소돼요.</p></div>`;
+}
+/* 시연: 다른 사람이 같은 차량을 방금 예약 (실시간 반영) */
+const LIVE_USERS=['이OO 매니저','정OO 센터장','최OO 실장'];
+function liveBook(){
+  const k=S.m.bk,car=k.car;let s,e;
+  if(k.st!=null){s=absT(k.sd,k.st);e=k.et!=null?Math.min(absT(k.ed,k.et),s+120):s+60;}
+  else{const d=k.sd;const f=BK_TIMES.find(hm=>toM(hm)+90<=toM(BK_CLOSE)&&startState(car,d,hm).ok&&endState(car,d,hmOf(toM(hm)+90),absT(d,hm)).ok);
+    if(!f){toast('이 날은 빈 시간이 없어요 · 다른 날짜로 시연해 보세요');return;}s=absT(d,f);e=s+90;}
+  const d0=Math.floor(s/1440);if(Math.floor(e/1440)!==d0||e%1440>toM(BK_CLOSE))e=d0*1440+toM(BK_CLOSE);
+  S.bkN++;const u=LIVE_USERS[(S.bkN-1)%LIVE_USERS.length];
+  const b={id:'KN'+S.bkN,car,sd:d0,st:hmOf(s%1440),ed:d0,et:hmOf(e%1440),user:u,purpose:'협력사 미팅',src:'app',gw:'wait',at:'12/15 '+S.clock};
+  S.bk.push(b);k.flash=b.id;setTimeout(()=>{if(S.m.bk.flash===b.id)S.m.bk.flash=null;},2400);
+  log('calendar','db',`앱 예약 · ${CARS[car].name} ${ymd(b.sd)} ${b.st}~${b.et} · ${u} · 실시간 반영`);
+  const had=k.st!=null;
+  if(had){if(!startState(car,k.sd,k.st).ok){k.st=null;k.et=null;}else bkFixEnd();}
+  if(had&&(k.st==null||k.et==null)){k.alert=`방금 다른 사람이 <b>${ymd(b.sd)} ${b.st}~${b.et}</b>를 예약했어요. 고른 시간과 겹쳐 비웠어요 — 다시 골라 주세요.`;}
+  else toast(`실시간 · 방금 ${b.sd}일 ${b.st}~${b.et} 예약이 들어왔어요 · 그 시간은 이제 고를 수 없어요`);
+  rerenderKeepScroll();
+  const sh=document.getElementById('sheet');if(sh.classList.contains('show')&&S.m.bk.sheet)openBk(S.m.bk.sheet);
+}
+
+/* ---------- 웹: 예약 현황 ---------- */
+function bkHelperFields(b){const c=CARS[b.car];
+  return [['차량','',`${c.name} ${c.plate}`],['이용 시작 · 날짜','0000-00-00',ymd(b.sd)],['이용 시작 · 시간','00:00',b.st],['이용 종료 · 날짜','0000-00-00',ymd(b.ed)],['이용 종료 · 시간','00:00',b.et],['사용목적','텍스트',b.purpose]];}
+function vBook(){
+  const day=S.w.bkDay,nt=nowT(),w0=absT(day,BK_OPEN),W=720;
+  const pos=(a,b)=>{const l=Math.max(0,a-w0),r=Math.min(W,b-w0);return r>l?`left:${(l/W*100).toFixed(3)}%;width:${((r-l)/W*100).toFixed(3)}%`:null;};
+  const Q=bkPend();if(S.w.bkSel&&!Q.find(b=>b.id===S.w.bkSel))S.w.bkSel=null;if(!S.w.bkSel&&Q.length)S.w.bkSel=Q[0].id;
+  const sel=S.w.bkSel?S.bk.find(b=>b.id===S.w.bkSel):null;
+  const rows=['S','A','B'].map(car=>{const L=bkLive(car).filter(b=>bS(b)<w0+W&&bE(b)>w0);
+    return `<div class="gr"><div class="gl">${vehCell({car})}</div><div class="gt">${day===15&&nt>w0?`<i class="past" style="${pos(w0,Math.min(nt,w0+W))}"></i>`:''}${L.map(b=>{const a=Math.max(bS(b),w0),z=Math.min(bE(b),w0+W);
+      return `<i class="gb ${b.src} ${b.gw==='wait'?'wait':''} ${S.w.bkSel===b.id?'on':''}" style="${pos(bS(b),bE(b))}" data-act="bkWSel" data-v="${b.id}" title="${b.user} · ${ymd(b.sd)} ${b.st} ~ ${ymd(b.ed)} ${b.et} · ${esc(b.purpose)}"><b>${b.user}${b.src==='app'?`<em>${b.gw==='wait'?'앱 · 반영 대기':'앱'}</em>`:''}</b><span>${hmOf(a%1440)}~${hmOf(z%1440)} · ${esc(b.purpose)}</span></i>`;}).join('')}${day===15?`<i class="now" style="left:${((nt-w0)/W*100).toFixed(3)}%"><span>${S.clock}</span></i>`:''}</div></div>`;}).join('');
+  const days=BK_DAYS.slice(0,10);
+  let right='';
+  if(sel){const F=bkHelperFields(sel),cp=S.w.copied[sel.id]||{},cancel=sel.gw==='cancelWait';
+    right=`<div class="card"><div class="card-h"><div><h3>${cancel?'취소 반영':'예약 반영'} · ${CARS[sel.car].name} ${sel.sd}일 ${sel.st}~${sel.et}</h3><p>${sel.user} · 앱 예약 ${sel.at} · 그룹웨어 차량 예약 화면의 입력 순서와 같습니다</p></div><span class="chip ${cancel?'danger':'warn'}"><span class="dot"></span>${cancel?'취소 반영 대기':'반영 대기'}</span></div>
+    <div class="card-b">${cancel?`<div class="note danger" style="margin-bottom:12px">${ic('alert')}<div>운행자가 앱에서 취소했습니다. 그룹웨어에서 같은 예약을 찾아 취소하세요. 앱에서는 이미 빈 시간으로 보입니다.</div></div>`:''}
+    <div class="cp-list">${F.map((x,i)=>`<div class="cp ${cp[i]?'copied':''}"><span class="n">${cp[i]?ic('check','s'):i+1}</span><div class="k">${x[0]}${x[1]?`<small>${x[1]}</small>`:''}</div><div class="v">${esc(x[2])}</div><button class="btn sm" data-act="bkCopy" data-v="${sel.id}|${i}" ${cancel&&i>4?'disabled':''}>${ic('copy','s')}복사</button></div>`).join('')}
+      <div class="cp"><span class="n">${ic('user','s')}</span><div class="k">예약자<small>대리 예약 시</small></div><div class="v">${sel.user}</div><button class="btn sm" data-act="toast" data-v="그룹웨어 대리 예약(예약자 지정) 가능 여부는 현업 확인 중입니다">${ic('info','s')}확인 중</button></div></div>
+    <div style="display:flex;gap:8px;justify-content:flex-end;margin-top:16px">${cancel?'':`<button class="btn" data-act="bkCopyAll" data-v="${sel.id}">${ic('copy','s')}모두 복사 (탭 구분)</button>`}<button class="btn pri" data-act="bkReflect" data-v="${sel.id}">${ic('checkc','s')}${cancel?'그룹웨어 취소 완료로 표시':'그룹웨어 저장 완료로 표시'}</button></div></div></div>`;}
+  else right=`<div class="card empty"><div class="ic">${ic('checkc','l')}</div><b>그룹웨어 반영 대기가 없습니다</b>운행자가 앱에서 예약하면 여기에 바로 나타납니다</div>`;
+  return `<div class="phead"><div><h1>차량 예약 현황</h1><p>운행자가 모바일에서 예약하면 바로 반영됩니다. 그룹웨어에서 직접 한 예약도 예약 목록 동기화로 함께 보여 주며, 겹치는 시간은 어느 쪽에서도 고를 수 없습니다.</p></div>
+  <div class="r"><span class="chip ok"><span class="dot live"></span>실시간</span><span class="chip">${ic('refresh','s')}그룹웨어 예약 동기화 13:40</span></div></div>
+  <div class="dchips">${days.map(d=>{const n=['S','A','B'].reduce((a,c)=>a+dayInfo(c,d).n,0);return `<button class="${d===day?'on':''} ${['토','일'].includes(dow(d))?'we':''}" data-act="bkDay" data-v="${d}"><span>${dow(d)}</span><b>${d}</b><em>${n?n+'건':'—'}</em></button>`;}).join('')}</div>
+  <div class="card mt12"><div class="card-h"><div><h3>${dLabel(day)}${day===15?' · 오늘':''}</h3><p>08:00~20:00 · 30분 단위 (그룹웨어 차량 예약과 같은 범위)</p></div>
+    <div class="glg"><span><i class="gw"></i>그룹웨어 예약</span><span><i class="app"></i>앱 예약</span><span><i class="app wait"></i>앱 예약 · 그룹웨어 반영 대기</span></div></div>
+    <div class="card-b"><div class="gantt"><div class="gr gh"><div class="gl"></div><div class="gt">${[8,10,12,14,16,18,20].map(x=>`<span style="left:${((x-8)/12*100).toFixed(3)}%">${String(x).padStart(2,'0')}:00</span>`).join('')}</div></div>${rows}</div></div></div>
+  <div class="g g-37 mt16"><div><div class="sec-t">${ic('list','s')}그룹웨어 반영 대기 ${Q.length}건</div><div class="queue">${Q.map(b=>`<div class="q ${b.id===S.w.bkSel?'on':''}" data-act="bkWSel" data-v="${b.id}">${vehCell({car:b.car})}<div class="qt" style="margin-left:4px"><b>${b.sd}일 (${dow(b.sd)}) ${b.st}~${b.ed!==b.sd?b.ed+'일 ':''}${b.et}</b><span>${b.user} · ${esc(b.purpose)}</span></div><div class="r"><span class="chip sq ${b.gw==='cancelWait'?'danger':'warn'}">${b.gw==='cancelWait'?'취소':'등록'}</span></div></div>`).join('')||'<div class="muted" style="font-size:13px;padding:10px 2px">없음</div>'}</div>
+    <div class="note info mt16">${ic('info')}<div>운행자 화면에는 다른 사람의 예약을 이름 없이 '예약됨'으로만 보여 줍니다. 앱 예약은 그룹웨어에 반영되기 전에도 시간대를 잡아 두므로, 그룹웨어에서 같은 시간을 직접 예약하면 동기화 때 '예약 겹침'으로 표시됩니다.</div></div></div>
+  <div>${right}</div></div>`;
+}
+/* 예약 관련 동작 — 처리했으면 true */
+function bookAct(a,v,el,e){
+  const k=S.m.bk;
+  switch(a){
+    case 'bkCar':k.car=v;k.alert=null;if(k.st&&!startState(v,k.sd,k.st).ok)k.st=null;bkFixEnd();rerenderKeepScroll();return true;
+    case 'bkSheet':openBk(v);return true;
+    case 'bkPick':{const [w,x]=v.split('|');k.alert=null;
+      if(w==='sd'){k.sd=+x;if(k.st&&!startState(k.car,k.sd,k.st).ok)k.st=null;bkFixEnd();closeSheet();}
+      else if(w==='ed'){k.ed=+x;bkFixEnd();if(k.st&&!k.et){rerenderKeepScroll();openBk('et');return true;}closeSheet();}
+      else if(w==='st'){k.st=x;bkFixEnd();if(!k.et){rerenderKeepScroll();openBk('et');return true;}closeSheet();}
+      else{k.et=x;closeSheet();}
+      rerenderKeepScroll();return true;}
+    case 'tlTap':{const r=el.getBoundingClientRect();const x=(e.clientX-r.left)/r.width;const d=+v;const hm=hmOf(toM(BK_OPEN)+Math.min(23,Math.max(0,Math.floor(x*24)))*30);k.alert=null;
+      if(k.st!=null&&k.et==null&&absT(d,hm)>=absT(k.sd,k.st)){const eh=hmOf(toM(hm)+30);const es=endState(k.car,d,eh,absT(k.sd,k.st));if(es.ok){k.ed=d;k.et=eh;toast(`${k.st}~${eh} 골랐어요 · 사용 목적만 적으면 돼요`);}else toast(es.why==='겹침'||es.why==='예약됨'?'그 사이에 다른 예약이 있어요':'고를 수 없는 시간이에요');}
+      else{const ss=startState(k.car,d,hm);if(ss.ok){k.sd=d;k.st=hm;k.et=null;if(k.ed<d)k.ed=d;toast(`시작 ${hm} · 끝나는 칸을 한 번 더 누르세요`);}else toast(ss.past?'지난 시간은 고를 수 없어요':'이미 예약된 시간이에요');}
+      rerenderKeepScroll();return true;}
+    case 'bkConfirm':{const c=bkCheck();if(!c.ok){updBk();return true;}openSheet(bkConfirmSheet());return true;}
+    case 'bkSubmit':bkSubmit();return true;
+    case 'bkAgain':Object.assign(k,{step:'form',st:null,et:null,purpose:'',lastId:null,alert:null});rerenderKeepScroll();document.getElementById('mview').scrollTop=0;return true;
+    case 'bkOpen':openSheet(bkDetailSheet(v));return true;
+    case 'bkCancel':{const b=S.bk.find(x=>x.id===v);if(!confirm(`${CARS[b.car].name} ${ymd(b.sd)} ${b.st}~${b.et} 예약을 취소할까요?`))return true;
+      b.cancel=true;b.gw=b.gw==='wait'?'void':'cancelWait';log('calendar','db',`앱 예약 취소 · ${CARS[b.car].name} ${ymd(b.sd)} ${b.st}~${b.et} · ${b.user}${b.gw==='cancelWait'?' · 그룹웨어 취소 대기':''}`);
+      closeSheet();rerenderKeepScroll();toast('예약을 취소했어요 · 그 시간은 바로 다른 사람이 고를 수 있어요');return true;}
+    case 'bkDay':S.w.bkDay=+v;renderWeb();return true;
+    case 'bkWSel':{const b=S.bk.find(x=>x.id===v);if(b&&(b.gw==='wait'||b.gw==='cancelWait')){S.w.bkSel=v;renderWeb();}else if(b)toast(`${b.user} · ${ymd(b.sd)} ${b.st}~${b.et} · ${b.src==='app'?'앱 예약 · 그룹웨어 반영 완료':'그룹웨어 예약 (동기화)'}`);return true;}
+    case 'bkCopy':{const [id,i]=v.split('|');const b=S.bk.find(x=>x.id===id);const F=bkHelperFields(b);copyText(F[+i][2]);(S.w.copied[id]=S.w.copied[id]||{})[i]=1;rerenderKeepScroll();toast(`복사했습니다 · ${F[+i][0]}: ${F[+i][2]}`);return true;}
+    case 'bkCopyAll':{const b=S.bk.find(x=>x.id===v);const F=bkHelperFields(b);copyText(F.slice(1).map(x=>x[2]).join('\t'));S.w.copied[v]={};F.forEach((x,i)=>S.w.copied[v][i]=1);rerenderKeepScroll();toast('5개 항목을 탭으로 구분해 복사했습니다');return true;}
+    case 'bkReflect':{const b=S.bk.find(x=>x.id===v);
+      if(b.gw==='cancelWait'){b.gw='cancelDone';log('checkc','ok',`그룹웨어 예약 취소 반영 · ${CARS[b.car].name} ${ymd(b.sd)} ${b.st}~${b.et} · ${b.user}`);toast('그룹웨어 취소 완료로 표시했습니다');}
+      else{b.gw='done';log('checkc','ok',`그룹웨어 예약 반영 · ${CARS[b.car].name} ${ymd(b.sd)} ${b.st}~${b.et} · ${b.user}`);noti({to:b.user,car:b.car,trip:`${ymd(b.sd)} ${b.st}~${b.et}`,kind:'예약 반영 알림'});
+        if(b.user===ME)mmail({ic:'checkc',c:'ok',t:'그룹웨어 차량 예약에도 등록됐어요',s:`${CARS[b.car].name} ${ymd(b.sd)} ${b.st} ~ ${ymd(b.ed)} ${b.et}`});
+        toast('그룹웨어 저장 완료로 표시했습니다 · 운행자에게 반영 알림');}
+      S.w.bkSel=null;rerenderKeepScroll();return true;}
+    case 'g_book':ensureMobile(el);if(k.step==='done')Object.assign(k,{step:'form',st:null,et:null,purpose:'',alert:null});mGo('book');return true;
+    case 'g_live':ensureMobile(el);if(S.m.tab!=='book'){if(k.step==='done')k.step='form';mGo('book');}else if(k.step==='done'){k.step='form';}liveBook();return true;
+    case 'g_bookweb':S.w.view='book';setMode('web');render();return true;
+  }
+  return false;
+}
+
+/* =========================================================
    Render
 ========================================================= */
 function renderWeb(){
   document.getElementById('wside').innerHTML=wSide();
   document.getElementById('wtop').innerHTML=wTop();
-  const V={dash:vDash,review:vReview,except:vExcept,cars:vCars,reg:vReg,noti:vNoti}[S.w.view]||vDash;
+  const V={dash:vDash,book:vBook,review:vReview,except:vExcept,cars:vCars,reg:vReg,noti:vNoti}[S.w.view]||vDash;
   document.getElementById('wview').innerHTML=V();
   if(S.w.drawer)document.getElementById('drawer').innerHTML=drawerHTML(S.w.drawer);
 }
@@ -1717,9 +2165,10 @@ function renderMobile(){
   document.getElementById('mclock').textContent=S.clock;
   document.getElementById('mhead').innerHTML=mHead();
   document.getElementById('mnav').innerHTML=mNav();
-  const V=flow?({check:mCheck,cam:mCam,loc:mLoc,info:mInfo,done:mDone}[m.step]||mCheck):({home:mHome,trips:mTrips,park:mPark,mail:mMail}[m.tab]||mHome);
+  const V=flow?({check:mCheck,cam:mCam,loc:mLoc,info:mInfo,done:mDone}[m.step]||mCheck):({home:mHome,book:mBook,trips:mTrips,park:mPark,mail:mMail}[m.tab]||mHome);
   document.getElementById('mview').innerHTML=V();
   document.getElementById('mguide').innerHTML=[
+    ['g_book','차량 예약','빈 시간만 선택 · 그룹웨어와 같은 형식'],
     ['g_home','이용 중인 차량 → 반납하기','메일 링크 · 차량 QR로 바로 열림'],
     ['g_check','반납 전 확인','소지품 · 등 · 문 · 키 + 주유 여부'],
     ['g_cam','가이드 촬영','계기판 → 주차 위치 → 영수증(주유 시)'],
@@ -1727,7 +2176,7 @@ function renderMobile(){
     ['g_info','운행 정보 확인 → 반납','읽은 누계 확인 · 목적지 1탭'],
     ['g_unres','예약 없이 이용 (BR-23)','시작 시각 30분 단위 + 목적지'],
   ].map(([k,t,d],i)=>`<div data-act="${k}"><i>${i+1}</i><span><b>${t}</b>${d}</span></div>`).join('');
-  document.getElementById('mguide2').innerHTML=`<div data-act="mode" data-v="web"><i>→</i><span><b>웹 화면으로 전환</b>담당자 시점에서 반영 결과 확인</span></div><div data-act="g_park"><i>P</i><span><b>다음 예약자 화면</b>반납 위치 · 사진 공유</span></div><div data-act="g_mail"><i>✉</i><span><b>리마인드 메일 보기</b>예약 종료 +30분 · 익일 09:00</span></div>`;
+  document.getElementById('mguide2').innerHTML=`<div data-act="mode" data-v="web"><i>→</i><span><b>웹 화면으로 전환</b>담당자 시점에서 반영 결과 확인</span></div><div data-act="g_live"><i class="lv">●</i><span><b>실시간 반영 보기</b>다른 사람이 같은 시간을 먼저 예약하면</span></div><div data-act="g_bookweb"><i>▦</i><span><b>담당자 예약 현황</b>앱 예약 · 그룹웨어 반영 대기</span></div><div data-act="g_park"><i>P</i><span><b>다음 예약자 화면</b>반납 위치 · 사진 공유</span></div><div data-act="g_mail"><i>✉</i><span><b>리마인드 메일 보기</b>예약 종료 +30분 · 익일 09:00</span></div>`;
 }
 function render(){renderWeb();renderMobile();}
 function rerenderKeepScroll(){const w=document.getElementById('wview'),m=document.getElementById('mview');const a=w.scrollTop,b=m.scrollTop;render();w.scrollTop=a;m.scrollTop=b;}
@@ -1744,7 +2193,7 @@ function wGo(v){S.w.view=v;closeDrawer();render();document.getElementById('wview
 function openModal(html){const m=document.getElementById('modal');m.innerHTML=html;m.classList.add('show');}
 function closeModal(){document.getElementById('modal').classList.remove('show');}
 function openSheet(html){const sh=document.getElementById('sheet');sh.innerHTML=html;sh.classList.add('show');document.getElementById('sheetBg').classList.add('show');}
-function closeSheet(){document.getElementById('sheet').classList.remove('show');document.getElementById('sheetBg').classList.remove('show');}
+function closeSheet(){if(S&&S.m&&S.m.bk)S.m.bk.sheet=null;document.getElementById('sheet').classList.remove('show');document.getElementById('sheetBg').classList.remove('show');}
 function mGo(tab){S.m.tab=tab;closeSheet();renderMobile();document.getElementById('mview').scrollTop=0;}
 function ensureMobile(el){if(S.mode!=='mobile'&&el&&el.closest('.m-guide'))setMode('mobile');}
 function confirmTrip(t,memo){
@@ -1764,7 +2213,7 @@ function submitIntake(){
     if(ctx.type==='res'){t=trip(ctx.id);const resub=t.status==='fix';
       Object.assign(t,base,{flags});
       log('camera','ai',`WF-01 반납 ${resub?'재처리':'후처리'} · 셀토스 ${ME} · 사진 ${nP}장 · 위치 ${L.floor||''} ${sp||''} (운행자 입력)${flags.includes('loc')?' · 사진 대조 다름':''}`);
-      if(!resub)log('pin','db',`반납 위치 공유 · 셀토스 ${L.floor||''} ${sp||''} + 사진 → 다음 예약자 ${CARS.S.next.split(' ').slice(-2).join(' ')}`);
+      if(!resub)log('pin','db',`반납 위치 공유 · 셀토스 ${L.floor||''} ${sp||''} + 사진 → 다음 예약자 ${nextOf('S').split(' ').slice(-2).join(' ')}`);
     }else{S.unresN++;t=Object.assign({id:'SU'+S.unresN,car:'S',d:15,t1:S.m.unres.t,t2:S.clock,user:ME,exp:d.exp,start:d.start,reserved:false},base,{conf:97,flags:['unres'].concat(flags)});
       S.trips.push(t);log('camera','ai',`WF-01 반납 후처리 · 셀토스 ${ME} · 예약 없음(BR-23) · ${t.t1}~${t.t2}`);}
     S.m.lastId=t.id;S.m.started=false;
@@ -1822,6 +2271,7 @@ document.addEventListener('click',e=>{
   const el=e.target.closest('[data-act]');if(!el)return;
   if(el.tagName==='SELECT'||el.disabled)return;
   const a=el.dataset.act,v=el.dataset.v;
+  if(bookAct(a,v,el,e))return;
   switch(a){
     case 'mode':setMode(v);break;
     case 'reset':{const md=S.mode;S=fresh();S.mode=md;}closeDrawer();closeModal();closeSheet();render();toast('시연 데이터를 처음 상태로 되돌렸습니다');break;
@@ -1927,7 +2377,7 @@ document.addEventListener('click',e=>{
   }
 });
 document.addEventListener('change',e=>{const el=e.target;if(el.dataset.act==='fcar'){S.w.car=el.value;renderWeb();}});
-document.addEventListener('input',e=>{if(e.target.id==='q'){S.w.q=e.target.value;const pos=e.target.selectionStart;renderWeb();const q=document.getElementById('q');q.focus();q.setSelectionRange(pos,pos);}});
+document.addEventListener('input',e=>{if(e.target.id==='bkPurpose'){S.m.bk.purpose=e.target.value;updBk();return;}if(e.target.id==='q'){S.w.q=e.target.value;const pos=e.target.selectionStart;renderWeb();const q=document.getElementById('q');q.focus();q.setSelectionRange(pos,pos);}});
 document.addEventListener('keydown',e=>{if(e.target.matches('input,select,textarea'))return;if(e.key==='Escape'){closeDrawer();closeModal();closeSheet();}if(e.key==='w'||e.key==='W')setMode('web');if(e.key==='m'||e.key==='M')setMode('mobile');});
 document.getElementById('modal').addEventListener('click',e=>{if(e.target.id==='modal')closeModal();});
 function fitPhone(){const w=document.getElementById('pwrap');if(!w||window.innerWidth<=600)return;const h=window.innerHeight-56-40;const s=Math.min(1,h/852);w.style.transform=`scale(${s})`;w.style.margin=`${-(852*(1-s))/2}px ${-(398*(1-s))/2}px`;}
@@ -1935,6 +2385,8 @@ window.addEventListener('resize',fitPhone);
 /* URL 파라미터: ?mode=mobile&tab=ret&step=cam&cst=preview · ?view=review&row=A14a (스크린샷 · 바로가기용) */
 (function(){const p=new URLSearchParams(location.search);
   if(p.get('view'))S.w.view=p.get('view');
+  if(p.get('day'))S.w.bkDay=+p.get('day');
+  {const k=S.m.bk;if(p.get('car'))k.car=p.get('car');if(p.get('sd')){k.sd=+p.get('sd');k.ed=k.sd;}if(p.get('ed'))k.ed=+p.get('ed');if(p.get('st'))k.st=p.get('st');if(p.get('et'))k.et=p.get('et');if(p.get('p'))k.purpose=p.get('p');}
   const tab=p.get('tab');if(tab)S.m.tab=tab==='intake'?'ret':tab;
   if(S.m.tab==='ret'){resetFlow({type:'res',id:'S15'});const st=FSTEPS.includes(p.get('step'))?p.get('step'):'check';autoFill(st);S.m.step=st;
     if(st==='cam'){const K=kinds();const ci=+(p.get('ci')||0);S.m.ci=Math.min(ci,K.length-1);for(let j=0;j<S.m.ci;j++)S.m.shots[K[j]]=2;S.m.shots[K[S.m.ci]]=0;for(let j=S.m.ci+1;j<K.length;j++)S.m.shots[K[j]]=0;S.m.cst=p.get('cst')||'live';}}
