@@ -693,13 +693,7 @@ td.c,th.c{text-align:center}
 .mailv .mh{padding:12px 14px;background:var(--soft);border-bottom:1px solid var(--line2);font-size:12px;color:var(--muted);line-height:1.6}
 .mailv .mh b{color:var(--text);font-size:14px;display:block;margin-bottom:2px}
 .mailv .mb{padding:14px;font-size:13px;line-height:1.65;color:var(--text2)}
-.cam{background:#0B0D12;border-radius:18px;height:300px;position:relative;overflow:hidden;display:grid;place-items:center}
-.cam .shot{font-size:26px;box-shadow:none}
-.cam .frame{position:absolute;inset:26px;border:2px solid rgba(255,255,255,.75);border-radius:14px;pointer-events:none}
-.cam .hint{position:absolute;top:10px;left:0;right:0;text-align:center;color:#fff;font-size:12px;font-weight:700;text-shadow:0 1px 3px rgba(0,0,0,.6)}
-.cam.flash:after{content:"";position:absolute;inset:0;background:#fff;animation:flash .35s ease forwards}
 @keyframes flash{from{opacity:.9}to{opacity:0}}
-.shutter{width:66px;height:66px;border-radius:50%;border:4px solid #D0D5DD;background:#fff;margin:14px auto 0;display:block;box-shadow:inset 0 0 0 3px #fff,inset 0 0 0 5px #101828}
 .mguide-car{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
 .mfoot{position:sticky;bottom:-24px;margin:16px -16px -24px;padding:12px 16px 16px;background:linear-gradient(180deg,rgba(245,247,251,0),var(--bg) 30%)}
 
@@ -709,10 +703,195 @@ td.c,th.c{text-align:center}
 .cont td{white-space:nowrap}
 .cont td:nth-child(2){white-space:normal}
 .mdone .big svg{width:36px;height:36px;stroke-width:2.6}
-.cam .shot .lb{display:none}
 
 .rt td{white-space:nowrap}
 @media (max-width:1380px){.rt th:nth-child(4),.rt td:nth-child(4),.rt th:nth-child(7),.rt td:nth-child(7){display:none}.rt .vehc div span{display:none}}
+
+/* =========================================================
+   모바일 · 반납 흐름 (차량 공유 앱식 패턴 · 특정 서비스 디자인 아님)
+========================================================= */
+.mnav{grid-template-columns:repeat(4,1fr)}
+.mapp.flow .mnav{display:none}
+.mapp.camon .mhead{display:none}
+.mapp.camon .mview{padding:0;background:#000;overflow:hidden}
+.pscreen.dark,.pscreen.dark .mstatus{background:#000;color:#fff}
+.pscreen.dark .mstatus [fill="#101828"]{fill:#fff}
+.pscreen.dark .mstatus [stroke="#101828"]{stroke:#fff}
+.mhead .back{flex:none}
+.msec small{font-size:11.5px;color:var(--muted);font-weight:600}
+/* 홈 · 이용 중인 차량 */
+.rent{background:#fff;border:1px solid var(--line);border-radius:22px;padding:16px;box-shadow:0 8px 24px rgba(16,24,40,.06)}
+.rent .rh{display:flex;justify-content:space-between;align-items:center}
+.rent .pl{font-size:12.5px;font-weight:800;color:var(--text2);background:var(--soft);border:1px solid var(--line);border-radius:8px;padding:3px 8px;letter-spacing:.02em}
+.rent .rimg{height:108px;margin:10px 0 0;border-radius:16px;background:linear-gradient(180deg,#F3F8F8,#E3F1EF);display:grid;place-items:center;overflow:hidden}
+.carill{width:214px;height:auto;display:block}
+.rent .rn{display:flex;align-items:baseline;gap:8px;margin-top:12px}
+.rent .rn b{font-size:22px;font-weight:900;letter-spacing:-.03em}
+.rent .rn span{font-size:12.5px;color:var(--muted);font-weight:600}
+.rtime{display:grid;grid-template-columns:auto 1fr auto;gap:12px;align-items:center;margin-top:12px}
+.rtime span{display:block;font-size:11px;color:var(--muted);font-weight:700}
+.rtime b{display:block;font-size:17px;font-weight:800}
+.rtime>div:last-child{text-align:right}
+.rtime .bar{height:6px;border-radius:3px;background:#EAECF0;overflow:hidden}
+.rtime .bar i{display:block;height:100%;background:var(--primary);border-radius:3px}
+.rtime.over .bar i{background:var(--warn)}
+.rent .rmsg{font-size:12.5px;font-weight:700;margin:12px 0;color:var(--text2);display:flex;gap:6px;align-items:center}
+.rent .rmsg.warn{color:var(--warn-t)}
+.rlinks{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}
+.rlinks button{height:38px;border-radius:11px;border:1px solid var(--line);background:#fff;font-size:12.5px;font-weight:700;color:var(--text2);display:flex;align-items:center;justify-content:center;gap:5px}
+.rent.ok{border-color:#ABEFC6}
+.rent.warn{border-color:#FEDF89;background:#FFFCF5}
+.rloc{display:flex;gap:12px;align-items:center;margin-top:12px;padding:12px;border-radius:14px;background:var(--soft);border:1px solid var(--line2)}
+.rloc .shot{font-size:8px}
+.rloc .shot .lb{display:none}
+.rloc small{display:block;font-size:11.5px;color:var(--muted);font-weight:700}
+.rloc strong{display:block;font-size:22px;font-weight:900;letter-spacing:-.03em;margin-top:2px}
+.rloc em{display:block;font-style:normal;font-size:11.5px;color:var(--ok-t);font-weight:700;margin-top:2px}
+.rst{display:flex;gap:6px;align-items:center;margin-top:10px;font-size:12.5px;font-weight:700;color:var(--text2)}
+.rst .muted{font-weight:600}
+.howto{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;background:#fff;border:1px solid var(--line);border-radius:16px;padding:12px 6px}
+.howto>div{text-align:center;position:relative}
+.howto>div:not(:last-child):after{content:"›";position:absolute;right:-6px;top:8px;color:var(--faint);font-weight:800;font-size:15px}
+.howto i{width:34px;height:34px;border-radius:11px;background:var(--primary-s);color:var(--primary);display:grid;place-items:center;margin:0 auto}
+.howto b{display:block;font-size:12px;font-weight:800;margin-top:6px}
+.howto span{display:block;font-size:10.5px;color:var(--muted);margin-top:1px;line-height:1.35}
+/* 흐름 단계 바 */
+.fbar{display:grid;grid-template-columns:repeat(4,1fr);margin:0 0 14px}
+.fbar>div{display:flex;flex-direction:column;align-items:center;gap:5px;position:relative;font-size:11.5px;font-weight:700;color:var(--faint)}
+.fbar>div:not(:last-child):after{content:"";position:absolute;top:11px;left:calc(50% + 16px);right:calc(-50% + 16px);height:2px;background:#E4E7EC;border-radius:1px}
+.fbar>div.done:not(:last-child):after{background:var(--primary)}
+.fbar i{font-style:normal;width:24px;height:24px;border-radius:50%;background:#F2F4F7;color:#98A2B3;display:grid;place-items:center;font-size:11.5px;font-weight:800}
+.fbar .on{color:var(--primary-t)}
+.fbar .on i{background:var(--primary);color:#fff;box-shadow:0 0 0 4px var(--primary-s)}
+.fbar .done{color:var(--text2)}
+.fbar .done i{background:var(--primary);color:#fff}
+/* 반납 전 확인 */
+.fcar{display:flex;align-items:center;gap:12px;background:#fff;border:1px solid var(--line);border-radius:16px;padding:10px 12px}
+.fcar .carill{width:78px;flex:none}
+.fcar>div{flex:1;min-width:0}
+.fcar b{display:block;font-size:15px;font-weight:800}
+.fcar b span{font-size:12.5px;color:var(--muted);font-weight:700;margin-left:6px}
+.fcar em{display:block;font-style:normal;font-size:12px;color:var(--muted);margin-top:2px}
+.fcar>button{height:30px;padding:0 10px;border-radius:9px;border:1px solid var(--line);background:#fff;font-size:12px;font-weight:700;color:var(--text2);flex:none}
+.chk{display:flex;flex-direction:column;gap:8px}
+.chk button{display:flex;align-items:center;gap:12px;padding:11px 14px;border:1.5px solid var(--line);border-radius:14px;background:#fff;text-align:left;transition:.12s;width:100%}
+.chk .ci{width:34px;height:34px;border-radius:10px;background:var(--soft);color:var(--text2);display:grid;place-items:center;flex:none}
+.chk .ct{flex:1;min-width:0}
+.chk .ct b{display:block;font-size:14px;font-weight:700;color:var(--text)}
+.chk .ct small{display:block;font-size:11.5px;color:var(--muted);margin-top:2px}
+.chk .cb{width:24px;height:24px;border-radius:50%;border:2px solid #D0D5DD;display:grid;place-items:center;color:transparent;flex:none}
+.chk button.on{border-color:#C7D0FF;background:#FAFBFF}
+.chk button.on .ci{background:var(--primary-s);color:var(--primary)}
+.chk button.on .cb{background:var(--primary);border-color:var(--primary);color:#fff}
+.tgl small{display:block;font-size:11.5px;color:var(--muted);font-weight:600;margin-top:1px}
+/* 카메라 */
+.camx{height:100%;display:flex;flex-direction:column;background:#000;color:#fff}
+.camx .ct{display:flex;align-items:center;justify-content:space-between;padding:4px 16px 10px}
+.camx .ct>div{text-align:center}
+.camx .ct b{display:block;font-size:16px;font-weight:800}
+.camx .ct small{display:block;font-size:11.5px;color:rgba(255,255,255,.65);font-weight:700;margin-top:1px}
+.camx .ct button{width:38px;height:38px;border-radius:50%;background:rgba(255,255,255,.14);color:#fff;display:grid;place-items:center}
+.camx .vf{flex:1;position:relative;display:grid;place-items:center;overflow:hidden;background:radial-gradient(90% 70% at 50% 50%,#1B2130,#05070B)}
+.camx .vf .shot{font-size:34px;box-shadow:0 20px 50px rgba(0,0,0,.5)}
+.camx .vf .shot .lb{display:none}
+.camx .vf.live .shot{filter:brightness(.8) saturate(.9)}
+.camx .gf{position:absolute;left:50%;top:50%;width:306px;height:236px;transform:translate(-50%,-50%);pointer-events:none}
+.camx .gf i{position:absolute;width:30px;height:30px;border:3px solid #fff;border-radius:4px}
+.camx .gf i:nth-child(1){left:0;top:0;border-right:0;border-bottom:0}
+.camx .gf i:nth-child(2){right:0;top:0;border-left:0;border-bottom:0}
+.camx .gf i:nth-child(3){left:0;bottom:0;border-right:0;border-top:0}
+.camx .gf i:nth-child(4){right:0;bottom:0;border-left:0;border-top:0}
+.camx .hint{position:absolute;top:16px;left:50%;transform:translateX(-50%);background:rgba(0,0,0,.6);padding:7px 13px;border-radius:16px;font-size:12.5px;font-weight:700;white-space:nowrap}
+.camx .rd{position:absolute;bottom:16px;left:50%;transform:translateX(-50%);background:rgba(0,0,0,.72);padding:8px 14px;border-radius:16px;font-size:12.5px;font-weight:700;display:flex;gap:8px;align-items:center;white-space:nowrap}
+.camx .spin{border-color:rgba(255,255,255,.3);border-top-color:#fff}
+.camx .res{position:absolute;left:14px;right:14px;bottom:14px;background:rgba(255,255,255,.97);color:var(--text);border-radius:14px;padding:11px 13px;display:flex;gap:9px;align-items:flex-start;font-size:13px;line-height:1.45}
+.camx .res svg{color:var(--ok);flex:none;margin-top:1px}
+.camx .res small{font-size:11.5px;color:var(--muted)}
+.camx .vf.flash:after{content:"";position:absolute;inset:0;background:#fff;animation:flash .35s ease forwards}
+.camx .kinds{display:flex;gap:6px;justify-content:center;padding:12px 10px 4px}
+.camx .kinds button{height:30px;padding:0 11px;border-radius:15px;background:rgba(255,255,255,.12);color:rgba(255,255,255,.72);font-size:12px;font-weight:700;display:flex;gap:4px;align-items:center}
+.camx .kinds button.on{background:#fff;color:#101828}
+.camx .kinds button.ok:not(.on){color:#75E0A7}
+.camx .cb{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;justify-items:center;padding:10px 24px 26px}
+.camx .sh{width:72px;height:72px;border-radius:50%;border:4px solid #fff;position:relative;background:transparent}
+.camx .sh:after{content:"";position:absolute;inset:4px;border-radius:50%;background:#fff;transition:.1s}
+.camx .sh:active:after{inset:8px}
+.camx .sh[disabled],.camx .side[disabled]{opacity:.45}
+.camx .side{width:46px;height:46px;border-radius:14px;background:rgba(255,255,255,.14);color:#fff;display:grid;place-items:center}
+.camx .pv{display:grid;grid-template-columns:1fr 1.4fr;gap:10px;padding:10px 16px 26px}
+.camx .pv button{height:52px;border-radius:14px;font-size:15px;font-weight:800}
+.camx .pv .re{background:rgba(255,255,255,.14);color:#fff}
+.camx .pv .use{background:var(--primary);color:#fff}
+/* 반납 위치 */
+.lprev{display:flex;gap:12px;align-items:center;padding:12px;border-radius:18px;background:linear-gradient(160deg,#F7F9FF,#EEF2FF);border:1px solid #D6DDFF}
+.lprev .shot{font-size:9px}
+.lprev .shot .lb{display:none}
+.lprev .lp-t{min-width:0}
+.lprev small{display:block;font-size:11.5px;color:var(--muted);font-weight:700}
+.lprev strong{display:block;font-size:24px;font-weight:900;letter-spacing:-.03em;margin-top:2px;white-space:nowrap}
+.lprev strong em{font-style:normal;color:var(--faint);margin:0 5px}
+.lprev strong .ph{color:#B0B8C8;font-size:18px}
+.lprev .lp-t>span{display:block;font-size:11.5px;color:var(--primary-t);font-weight:700;margin-top:3px;line-height:1.4}
+.zmap{border:1.5px solid var(--line);border-radius:16px;background:#fff;padding:10px}
+.zmap .zt{display:flex;justify-content:space-between;font-size:11px;font-weight:700;color:var(--muted);margin-bottom:8px;padding:0 2px}
+.zmap .zt span{display:flex;align-items:center;gap:4px}
+.zmap .zg{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.zmap .zg button{height:54px;border-radius:12px;border:1.5px dashed #C9D2E3;background:repeating-linear-gradient(90deg,#FAFBFC 0 18px,#F2F4F7 18px 20px);font-size:20px;font-weight:900;color:var(--text2)}
+.zmap .zg button.on{border:1.5px solid var(--primary);background:var(--primary);color:#fff;box-shadow:0 6px 14px rgba(62,91,242,.25)}
+.numf{width:100%;height:54px;border-radius:14px;border:1.5px solid var(--line);background:#fff;display:flex;align-items:center;gap:8px;padding:0 16px;font-size:16px}
+.numf span{font-weight:800;color:var(--muted)}
+.numf b{flex:1;text-align:left;font-weight:700;color:var(--faint)}
+.numf.on{border-color:var(--primary)}
+.numf.on b{color:var(--text);font-size:20px;font-weight:900}
+.numf svg{color:var(--muted)}
+.numd{display:flex;justify-content:center;align-items:baseline;gap:8px;padding:6px 0 16px}
+.numd span{font-size:22px;font-weight:800;color:var(--muted)}
+.numd b{font-size:40px;font-weight:900;letter-spacing:.04em;min-width:80px}
+.numd b i{font-style:normal;color:#D0D5DD}
+.kpad{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.kpad button{height:52px;border-radius:12px;background:var(--soft);font-size:20px;font-weight:800;color:var(--text);display:grid;place-items:center}
+.kpad button small{font-size:13px;font-weight:700;color:var(--text2)}
+.kpad button:active{background:#E4E7EC}
+/* 운행 정보 확인 */
+.tsum{background:#fff;border:1px solid var(--line);border-radius:18px;overflow:hidden}
+.tsum .odo3{display:grid;grid-template-columns:1fr auto 1fr;gap:6px;align-items:center;padding:14px 12px;background:linear-gradient(160deg,#F7F9FF,#EEF2FF)}
+.tsum .odo3>div{text-align:center}
+.tsum .odo3 span{display:block;font-size:11px;color:var(--muted);font-weight:700}
+.tsum .odo3 b{display:block;font-size:20px;font-weight:900;letter-spacing:-.02em;margin-top:2px}
+.tsum .odo3 em{display:block;font-style:normal;font-size:10.5px;color:var(--muted);margin-top:2px}
+.tsum .odo3 em.ed{color:var(--warn-t);font-weight:700}
+.tsum .odo3 .ar{display:flex;flex-direction:column;align-items:center;color:var(--primary);gap:2px}
+.tsum .odo3 .ar b{font-size:13px;color:var(--primary-t);margin:0}
+.tsum .tr{display:flex;align-items:center;gap:10px;padding:11px 14px;border-top:1px solid var(--line2);font-size:13px}
+.tsum .tr>span{display:flex;align-items:center;gap:6px;color:var(--muted);width:84px;flex:none}
+.tsum .tr b{flex:1;font-weight:800;min-width:0}
+.tsum .tr button{height:28px;padding:0 10px;border-radius:8px;border:1px solid var(--line);background:#fff;font-size:12px;font-weight:700;color:var(--text2);flex:none}
+/* 반납 완료 영수증 */
+.rret{background:#fff;border:1px solid var(--line);border-radius:18px;margin-top:16px;overflow:hidden}
+.rret .rc-h{padding:14px 16px;border-bottom:1.5px dashed var(--line)}
+.rret .rc-h b{display:block;font-size:15px;font-weight:800}
+.rret .rc-h span{display:block;font-size:12px;color:var(--muted);margin-top:2px}
+.rret .rc-r{display:flex;justify-content:space-between;gap:10px;padding:9px 16px;font-size:13px}
+.rret .rc-r span{color:var(--muted);flex:none}
+.rret .rc-r b{font-weight:800;text-align:right}
+.rret .rc-r b small{display:block;font-size:11px;color:var(--muted);font-weight:600}
+.rret .rc-ph{display:flex;gap:6px;padding:12px 16px 14px;border-top:1px solid var(--line2);margin-top:4px}
+.rret .rc-ph .shot{font-size:7.5px}
+.rret .rc-ph .shot .lb{display:none}
+/* 주차 위치 사진 목업 : 기둥 번호 + 차량 뒷모습 */
+.shot.park{background:linear-gradient(180deg,#3A404C 0%,#4F5663 56%,#6B717C 56%,#868C95 100%)}
+.shot.park .flr{position:absolute;left:0;right:0;bottom:0;height:44%;background:linear-gradient(104deg,transparent 0 60%,rgba(255,255,255,.7) 60% 62.5%,transparent 62.5%)}
+.shot.park .pil{position:absolute;left:.5em;top:0;bottom:.8em;width:2.75em;background:linear-gradient(90deg,#A7AEB8,#D5D9DF 30%,#C9CED5 75%,#99A0AA)}
+.shot.park .pil:after{content:"";position:absolute;left:0;right:0;bottom:0;height:.85em;background:repeating-linear-gradient(135deg,#FFC531 0 .32em,#1D2939 .32em .64em)}
+.shot.park .bd{position:absolute;left:.18em;right:.18em;top:.65em;height:1.75em;background:#FFD43B;border-radius:.15em;display:grid;place-items:center;box-shadow:0 .05em .15em rgba(0,0,0,.2)}
+.shot.park .bd b{font-size:.82em;font-weight:900;color:#101828;letter-spacing:-.03em;white-space:nowrap}
+.shot.park .carb{position:absolute;right:.4em;bottom:.55em;width:4.2em;height:3.05em;background:#14A394;border-radius:1.1em 1.1em .35em .35em;box-shadow:inset 0 -.5em 0 rgba(0,0,0,.12)}
+.shot.park .carb:after{content:"";position:absolute;left:.1em;right:.1em;bottom:-.3em;height:.45em;background:#101828;border-radius:.2em;z-index:-1}
+.shot.park .carb .win{position:absolute;left:.55em;right:.55em;top:.35em;height:.95em;background:#1D2939;border-radius:.55em .55em .15em .15em}
+.shot.park .carb .tl{position:absolute;top:1.55em;width:.72em;height:.34em;background:#F04438;border-radius:.1em}
+.shot.park .carb .tl.l{left:.22em}
+.shot.park .carb .tl.r{right:.22em}
+.shot.park .carb .plt{position:absolute;left:50%;transform:translateX(-50%);bottom:.5em;width:1.5em;height:.42em;background:#F2F4F7;border-radius:.08em}
 
 </style>
 </head>
@@ -745,8 +924,8 @@ td.c,th.c{text-align:center}
   <section class="mobile-stage">
     <div class="m-guide">
       <span class="chip dark">운행자 모바일 화면</span>
-      <h3 style="margin-top:12px">반납하면서<br/>사진 두 장이면 끝</h3>
-      <p>운행자는 차량 QR로 들어와 계기판·주차 기둥 사진을 찍고, 층만 한 번 누릅니다. 누계·주차·주유 값은 사진에서 읽어 채웁니다. 앱 설치나 로그인 화면은 없습니다.</p>
+      <h3 style="margin-top:12px">차량 공유 앱처럼<br/>찍고, 고르고, 반납</h3>
+      <p>운행자는 반납할 때 화면 안내대로 계기판·주차 위치 사진을 찍고, 층·구역·번호는 직접 고릅니다. 누계·주유는 사진에서 읽어 채우고 운행자가 확인합니다. 앱 설치나 로그인 화면은 없습니다 (모바일 웹).</p>
       <div class="gl" id="mguide"></div>
     </div>
     <div class="pwrap" id="pwrap">
@@ -770,8 +949,8 @@ td.c,th.c{text-align:center}
     </div>
     <div class="m-guide">
       <span class="chip info">실시간 연동</span>
-      <h3 style="margin-top:12px">접수하면<br/>담당자 화면에 바로 반영</h3>
-      <p>운행자가 접수를 마치면 정산 담당자 웹 화면의 검토 대기 목록, 차량 주차 위치, 활동 로그가 함께 바뀝니다. 다음 예약자는 같은 화면에서 주차 위치를 봅니다.</p>
+      <h3 style="margin-top:12px">반납하면<br/>담당자 화면에 바로 반영</h3>
+      <p>운행자가 반납을 마치면 정산 담당자 웹 화면의 검토 대기 목록, 차량 주차 위치, 활동 로그가 함께 바뀝니다. 다음 예약자는 반납 위치와 사진을 같은 화면에서 봅니다.</p>
       <div class="gl" id="mguide2"></div>
     </div>
   </section>
@@ -840,6 +1019,10 @@ const IC={
  hourglass:'<path d="M5 22h14"/><path d="M5 2h14"/><path d="M17 22v-4.172a2 2 0 0 0-.586-1.414L12 12l-4.414 4.414A2 2 0 0 0 7 17.828V22"/><path d="M7 2v4.172a2 2 0 0 0 .586 1.414L12 12l4.414-4.414A2 2 0 0 0 17 6.172V2"/>',
  link:'<path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/>',
  van:'<path d="M2 17V7a2 2 0 0 1 2-2h11l5 5v7a1 1 0 0 1-1 1h-1"/><path d="M15 5v5h5"/><circle cx="7" cy="17" r="2"/><circle cx="17" cy="17" r="2"/><path d="M9 17h6"/><path d="M2 10h9"/>',
+ bag:'<path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/>',
+ bulb:'<path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5"/><path d="M9 18h6"/><path d="M10 22h4"/>',
+ key:'<path d="M2.586 17.414A2 2 0 0 0 2 18.828V21a1 1 0 0 0 1 1h3a1 1 0 0 0 1-1v-1a1 1 0 0 1 1-1h1a1 1 0 0 0 1-1v-1a1 1 0 0 1 1-1h.172a2 2 0 0 0 1.414-.586l.814-.814a6.5 6.5 0 1 0-4-4z"/><circle cx="16.5" cy="7.5" r=".5"/>',
+ del:'<path d="M10 5a2 2 0 0 0-1.344.519l-6.328 5.74a1 1 0 0 0 0 1.481l6.328 5.741A2 2 0 0 0 10 19h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2z"/><path d="m12 9 6 6"/><path d="m18 9-6 6"/>',
 };
 const ic=(n,c='')=>`<svg class="i ${c}" viewBox="0 0 24 24">${IC[n]||''}</svg>`;
 
@@ -884,7 +1067,7 @@ function genTrips(){
   // 스타리아 1 — 12/14 ~ 12/15
   let a=odo.A;
   T.push({id:'A14a',car:'A',d:14,t1:'08:30',t2:'12:00',user:'김OO 매니저',purpose:'외부 교육 인솔',dest:'OO연수원',via:'',exp:54,start:a,end:a+56,floor:'B3',spot:'A-02',fuel:fuelObj(14,'11','20','휘발유',40.1,'30014288'),status:'review',reserved:true,sub:'12/14 12:21',conf:97,flags:['fuel']});a+=56;
-  T.push({id:'A14p',car:'A',d:14,t1:'13:00',t2:'17:00',user:'윤OO 매니저',purpose:'협력사 미팅',dest:'협력사 A',via:'',exp:38,start:a,end:a+39,floor:'B3',spot:null,fuel:null,status:'fix',reserved:true,sub:'12/14 17:20',conf:95,flags:['pillar'],fixAt:'12/14 17:52',fixWhat:['주차 기둥 사진 다시 찍기']});a+=39;
+  T.push({id:'A14p',car:'A',d:14,t1:'13:00',t2:'17:00',user:'윤OO 매니저',purpose:'협력사 미팅',dest:'협력사 A',via:'',exp:38,start:a,end:a+39,floor:'B3',spot:'C-12',pspot:'C-21',fuel:null,status:'fix',reserved:true,sub:'12/14 17:20',conf:95,flags:['loc'],fixAt:'12/14 17:52',fixWhat:['주차 위치 다시 확인']});a+=39;
   T.push({id:'A15a',car:'A',d:15,t1:'08:30',t2:'12:00',user:'김OO 매니저',purpose:'행사 지원',dest:'행사장 C',via:'',exp:35,start:a,end:a+37,floor:'B3',spot:'C-12',fuel:null,status:'review',reserved:true,sub:'12:14',conf:99,flags:[]});a+=37;
   // 스타리아 2
   let b=odo.B;
@@ -928,7 +1111,7 @@ function fresh(){
     trips:genTrips(),act:JSON.parse(JSON.stringify(ACT0)),noti:JSON.parse(JSON.stringify(NOTI0)),
     clock:'13:42',contacts:1,checked:false,unresN:0,
     w:{view:'dash',drawer:null,f:'all',car:'all',q:'',onlyUnres:false,exSel:null,regSel:null,copied:{}},
-    m:{tab:'home',step:'qr',ctx:{type:'res',id:'S15'},ph:{dash:0,pillar:0,receipt:0},fuelOn:true,floor:null,purpose:'대외 협의',dest:'OO시청',via:'없음',
+    m:{tab:'home',step:'check',ctx:{type:'res',id:'S15'},chk:[0,0,0,0],shots:{dash:0,park:0,receipt:0},ci:0,cst:'live',loc:{lot:LOT,floor:null,zone:null,num:''},odo:null,only:null,started:false,fuelOn:true,purpose:'대외 협의',dest:'OO시청',via:'없음',
        unres:{t:null,dest:null,purpose:null},mails:JSON.parse(JSON.stringify(MAIL0)),lastId:null,mode:null},
     mode:'web',
   };
@@ -944,7 +1127,8 @@ const FLAG={
   fuel:{lv:'warn',t:'유종 다름',d:'영수증 휘발유 · 차량 경유'},
   gap:{lv:'danger',t:'미기록 운행 의심',d:'운행거리가 예상보다 46km 많음'},
   seq:{lv:'info',t:'출발누계 대기',d:'직전 운행 미접수 (BR-15)'},
-  pillar:{lv:'warn',t:'기둥 판독 불가',d:'흐린 사진 → 값 비움 (BR-05)'},
+  loc:{lv:'warn',t:'위치 사진 대조',d:'입력한 번호와 사진 속 기둥 번호가 다름'},
+  odo:{lv:'info',t:'누계 직접 수정',d:'운행자가 사진 판독값을 고침'},
   unres:{lv:'unres',t:'예약 없음',d:'BR-23 · 사후 예약 필요'},
 };
 function counts(){
@@ -974,7 +1158,7 @@ function toast(msg){const t=document.getElementById('toast');t.innerHTML=ic('che
 
 /* ---------- 사진 목업 ---------- */
 function shotDash(v,blur){return `<div class="shot dash ${blur?'blur':''}"><div class="arc"></div><div class="lcd mono"><small>ODO</small>${v!=null?pad6(v):'------'} km</div><span class="lb">계기판</span></div>`;}
-function shotPillar(spot,blur){return `<div class="shot pillar"><div class="band" style="${blur?'filter:blur(3px)':''}"><b>${spot||'A-04'}</b><span>주차구역</span></div><span class="lb">주차 기둥</span></div>`;}
+function shotPillar(spot){return `<div class="shot park"><div class="flr"></div><div class="pil"><div class="bd"><b>${spot||'A-04'}</b></div></div><div class="carb"><i class="win"></i><i class="tl l"></i><i class="tl r"></i><i class="plt"></i></div><span class="lb">주차 위치</span></div>`;}
 function shotRcpt(f){if(!f)return shotEmpty('receipt','주유 없음');return `<div class="shot rcpt2"><div class="pp"><b>OO주유소</b><i><em>일시</em>12-${String(f.d).padStart(2,'0')} ${f.hh}:${f.mm}</i><i><em>유종</em>${f.type} ${f.lit}L</i><i><em>승인</em>${f.appr.slice(-4)}</i><i class="tt"><em>합계</em>${won(f.amt)}</i></div><span class="lb">영수증</span></div>`;}
 function shotEmpty(i,l){return `<div class="shot empty"><div>${ic(i==='receipt'?'receipt':i==='pillar'?'parking':'gauge')}${l}</div></div>`;}
 
@@ -1021,7 +1205,7 @@ const unresB=t=>t.reserved?'':`<span class="badge-unres">예약 없음</span>`;
 function vDash(){
   const c=counts();
   const st=[
-    {t:'운행자 접수',s:`오늘 ${c.today}건 · QR → 사진 → 층 1탭`,d:1},
+    {t:'운행자 반납',s:`오늘 ${c.today}건 · 확인 → 사진 → 위치 선택`,d:1},
     {t:'사진 판독 · 규칙 검증',s:`자동 판독 ${c.auto}/${c.total}건`,d:1},
     {t:'담당자 확정',s:c.review?`검토 대기 ${c.review}건`:'검토 완료',d:c.review?0:1,now:c.review>0},
     {t:'그룹웨어 등록',s:c.done?`등록 대기 ${c.done}건 · 입력 도우미`:'등록 완료',d:(!c.review&&!c.done)?1:0,now:!c.review&&c.done>0},
@@ -1050,8 +1234,8 @@ function vDash(){
 }
 function vehCard(car){
   const c=CARS[car],s=carState(car),m=monthStat(car),lt=s.last;
-  const loc=s.loc?`<div class="vpark"><div class="pv" style="font-size:7px">${shotPillar(s.loc.spot)}</div><div><small>${LOT}</small><strong>${s.loc.floor} ${s.loc.spot}</strong><em>${s.sub}</em></div></div>`
-    :`<div class="vpark wait"><div class="pv" style="font-size:7px">${shotEmpty('pillar',car==='A'?'운행 중':'미접수')}</div><div><small>${car==='A'?'마지막 주차 위치':'주차 위치 미접수'}</small><strong>${car==='A'?`${lt.floor} ${lt.spot} (출발 전)`:'반납 사진 대기'}</strong><em>${s.sub}</em></div></div>`;
+  const loc=s.loc?`<div class="vpark"><div class="pv" style="font-size:7px">${shotPillar(s.loc.pspot||s.loc.spot)}</div><div><small>${s.loc.lot||LOT}</small><strong>${s.loc.floor} ${s.loc.spot}</strong><em>${s.sub}</em></div></div>`
+    :`<div class="vpark wait"><div class="pv" style="font-size:7px">${shotEmpty('pillar',car==='A'?'운행 중':'미접수')}</div><div><small>${car==='A'?'마지막 주차 위치':'주차 위치 미접수'}</small><strong>${car==='A'?`${lt.floor} ${lt.spot} (출발 전)`:'반납 대기'}</strong><em>${s.sub}</em></div></div>`;
   return `<div class="card vcard"><div class="vh"><span class="ic" style="background:${c.bg};color:${c.fg}">${ic(c.icon)}</span><div><b>${c.name} <span style="display:inline;color:var(--muted);font-weight:600;font-size:13px">${c.plate}</span></b><span>${c.fuel} · ${c.use}</span></div><span class="chip ${s.st[1]}"><span class="dot"></span>${s.st[0]}</span></div>
     ${loc}
     <div class="vmeta"><div><span>최근 누계</span><b class="num">${fmt(lt.end)}</b></div><div><span>이번 달 운행</span><b class="num">${m.n}건</b></div><div><span>주행</span><b class="num">${fmt(m.km)}km</b></div><div><span>주유</span><b class="num">${m.fuel}회</b></div></div>
@@ -1059,12 +1243,12 @@ function vehCard(car){
 }
 function autoSplit(){
   const n=counts().total*8;
-  const v=[['db','예약 · 차량 DB','예약정보 · 사용목적 · 목적지 · 출발누계',Math.round(n*.5)],['ai','사진 판독','도착누계 · 주차 기둥 · 주유',Math.round(n*.31)],['rule','운행자 1탭','층 · 목적지 변경',Math.round(n*.15)]];
+  const v=[['db','예약 · 차량 DB','예약정보 · 사용목적 · 목적지 · 출발누계',Math.round(n*.5)],['ai','사진 판독 + 운행자 확인','도착누계 · 주유',Math.round(n*.25)],['rule','운행자 선택 · 입력','주차 위치(층 · 구역 · 번호) · 목적지 변경',Math.round(n*.21)]];
   const h=n-v.reduce((a,x)=>a+x[3],0);v.push(['human','담당자 수정','판독 불확실 · 보완',h]);
   const col={db:'var(--db)',ai:'var(--ai)',rule:'var(--rule)',human:'var(--human)'};
   return `<div class="auto-split">${v.map(x=>`<i style="width:${x[3]/n*100}%;background:${col[x[0]]}"></i>`).join('')}</div>
   <div class="ly-legend">${v.map(x=>`<div><div class="lt"><i style="background:${col[x[0]]}"></i>${x[1]}</div><div class="lv num">${x[3]}<small>${Math.round(x[3]/n*100)}%</small></div><div class="muted" style="font-size:11.5px;margin-top:2px">${x[2]}</div></div>`).join('')}</div>
-  <div class="note info" style="margin-top:12px">${ic('info')}<div>담당자가 직접 입력하는 값은 판독이 불확실해 비워 둔 칸뿐입니다. 추측해서 채우지 않습니다 (BR-05).</div></div>`;
+  <div class="note info" style="margin-top:12px">${ic('info')}<div>주차 위치는 운행자가 고른 값을 그대로 씁니다. 담당자가 직접 고치는 값은 판독이 불확실해 비워 둔 칸뿐이며, 추측해서 채우지 않습니다 (BR-05).</div></div>`;
 }
 function kpiList(){
   const L=[['24시간 내 접수율','97.1%',97.1,95,'목표 95% 이상'],['반납 → 일지 등록','0.8영업일',100-0.8*40,60,'목표 1영업일'],['담당자 처리 시간','48초/건',80,60,'목표 1분 이내'],['누계 오류','0건',100,100,'목표 0건'],['층 포함 주차 기재율','100%',100,100,'목표 100%']];
@@ -1102,14 +1286,14 @@ function vReview(){
     return `<tr class="click ${fl}" data-act="row" data-v="${t.id}"><td><div class="dt"><b>${dl(t.d)}</b><span>${t.t1}~${t.t2}</span></div></td><td>${vehCell(t)}</td><td><b style="font-weight:700">${t.user}</b>${unresB(t)}</td>
     <td><div class="dt"><b style="font-weight:600">${t.purpose}</b><span>${t.dest}</span></div></td>
     <td class="r num"><span class="odo">${t.start!=null?fmt(t.start):'<span class="muted">대기</span>'} → ${t.end!=null?fmt(t.end):'<span class="muted">—</span>'}${k!=null?`<small>${k}km</small>`:''}</span></td>
-    <td>${t.floor?`<b style="font-weight:700">${t.floor}</b> ${t.spot||'<span class="muted">(기둥 비움)</span>'}`:'<span class="muted">—</span>'}</td>
+    <td>${t.floor?`<b style="font-weight:700">${t.floor}</b> ${t.spot||'<span class="muted">(번호 없음)</span>'}`:'<span class="muted">—</span>'}</td>
     <td class="r num">${t.fuel?won(t.fuel.amt)+'원':'<span class="muted">—</span>'}</td><td>${flagChips(t)}</td><td>${stChip(t)}</td></tr>`;}).join('')||`<tr><td colspan="9"><div class="empty"><div class="ic">${ic('checkc','l')}</div><b>해당하는 운행이 없습니다</b>필터를 바꿔 보세요</div></td></tr>`}</tbody></table></div></div>`;
 }
 
 /* ---------- 상세 Drawer ---------- */
 function pathHTML(t){
   const rec=t.status!=='none';const read=t.end!=null;const bad=t.flags.some(x=>x!=='unres');
-  const nd=[['접수','모바일',rec?'done rule':''],['판독','OCR API',read?(t.flags.includes('pillar')?'fail':'done ai'):rec?'':'skip'],['규칙','BR 검증',rec?(bad?'fail':'done rule'):'skip'],['확정','담당자',['done','reg'].includes(t.status)?'done human':''],['등록','그룹웨어',t.status==='reg'?'done db':'']];
+  const nd=[['접수','모바일',rec?'done rule':''],['판독','OCR API',read?'done ai':rec?'':'skip'],['규칙','BR 검증',rec?(bad?'fail':'done rule'):'skip'],['확정','담당자',['done','reg'].includes(t.status)?'done human':''],['등록','그룹웨어',t.status==='reg'?'done db':'']];
   return `<div class="path">${nd.map((n,i)=>`${i?`<span class="ar">${ic('chev','s')}</span>`:''}<div class="nd ${n[2]}"><b>${n[0]}</b><span>${n[1]}</span></div>`).join('')}</div>`;
 }
 function cmpRows(t){
@@ -1118,9 +1302,9 @@ function cmpRows(t){
   const ok=s=>`<span class="res-ok">${ic('check','s')}${s}</span>`,warn=s=>`<span class="res-warn">${ic('alert','s')}${s}</span>`,bad=s=>`<span class="res-bad">${ic('alert','s')}${s}</span>`,wait=s=>`<span class="res-ai">${ic('hourglass','s')}${s}</span>`;
   const R=[];
   R.push(['출발누계',t.start!=null?fmt(t.start)+' km':'—',t.start!=null?(prev?`직전 운행 도착 (${dl(prev.d)} ${prev.user})`:'월초 기준값'):'직전 운행(12/14 오후) 미접수',t.start!=null?ok('자동'):wait('BR-15 대기')]);
-  R.push(['도착누계',t.end!=null?fmt(t.end)+' km':'—',`계기판 사진 · 신뢰도 ${t.conf}%`,t.start==null?wait('출발 확정 후'):ok('BR-01 도착 ≥ 출발')]);
+  R.push(['도착누계',t.end!=null?fmt(t.end)+' km':'—',t.odoRead!=null?`운행자 수정 · 사진 판독 ${fmt(t.odoRead)} km`:`계기판 사진 판독 · 운행자 확인 · 신뢰도 ${t.conf}%`,t.start==null?wait('출발 확정 후'):t.odoRead!=null?warn('수정됨 · 사진 확인'):ok('BR-01 도착 ≥ 출발')]);
   R.push(['운행거리',k!=null?k+' km':'—',`예상 ${t.exp} km (경로 API · ${t.dest})`,k==null?wait('계산 대기'):devOk?ok(`BR-04 편차 ${dev>=0?'+':''}${dev}%`):bad(`BR-04 편차 +${k-t.exp}km`)]);
-  R.push(['주차 위치',`${LOT} ${t.floor} ${t.spot||'(비움)'}`,'층: 운행자 1탭 · 기둥: 사진 판독',t.spot?ok('기재 완료'):warn('BR-05 판독 불가')]);
+  R.push(['주차 위치',`${t.lot||LOT} ${t.floor} ${t.spot||'(번호 없음)'}`,'운행자 선택 · 입력 (층 · 구역 · 번호) · 사진은 공유 · 대조용',t.flags.includes('loc')?warn(`사진 기둥 ${t.pspot}과 다름`):t.floor?ok('층 포함 기재'):warn('층 없음')]);
   if(t.fuel){const mis=t.fuel.type!==CARS[t.car].fuel;R.push(['주유',`12/${t.fuel.d} ${t.fuel.hh}:${t.fuel.mm} · ${won(t.fuel.amt)}원`,`영수증 · ${t.fuel.type} ${t.fuel.lit}L · 승인 ${t.fuel.appr}`,mis?warn(`유종 다름 (차량 ${CARS[t.car].fuel})`):ok('유종 일치 · 승인번호 중복 없음')]);}
   else R.push(['주유','주유 없음','운행자 선택 (영수증 없음)',ok('해당 없음')]);
   R.push(['사용목적 · 목적지',`${t.purpose} · ${t.dest}`,t.reserved?'그룹웨어 예약 + 운행자 확인':'운행자 입력 (예약 없음)',t.reserved?ok('예약 일치'):warn('BR-23 예약 없음')]);
@@ -1131,7 +1315,8 @@ function flagNotes(t){
     fuel:['warn','alert',`영수증 유종이 <b>휘발유</b>로 읽혔습니다. 이 차량은 <b>경유</b>입니다. 영수증 사진을 확인하고 오판독이면 그대로 확정하거나, 운행자에게 확인을 요청하세요.`],
     gap:['danger','alert',`운행거리 ${km(t)}km가 예상 ${t.exp}km보다 ${km(t)-t.exp}km 많습니다. 12/11 반납 뒤 주말(12/12~13) 사이 예약 없는 이용이 있었을 수 있습니다. 운행자에게 확인 메일을 보내거나, 사유를 메모하고 확정하세요.`],
     seq:['info','hourglass','직전 운행(12/14 14:00~17:30 · 서OO 매니저)이 아직 접수되지 않아 출발누계를 확정할 수 없습니다 (BR-15 운행 순서). 직전 운행이 접수되면 자동으로 채워집니다.'],
-    pillar:['warn','image',`주차 기둥 사진이 흐려 기둥 번호를 비웠습니다 (BR-05 · 추측해서 채우지 않음). ${t.fixAt||''} 재촬영 요청 메일을 보냈습니다.`],
+    loc:['warn','image',`운행자가 입력한 위치는 <b>${t.floor} ${t.spot}</b>인데, 주차 위치 사진 속 기둥 번호는 <b>${t.pspot}</b>로 보입니다 (사진 대조 · 보조 기능). 값은 운행자 입력을 우선하며, 다음 예약자가 헷갈리지 않도록 확인을 요청하세요.${t.fixAt?` ${t.fixAt} 확인 요청 메일을 보냈습니다.`:''}`],
+    odo:['info','edit',`운행자가 도착누계를 <b>${fmt(t.odoRead)} km</b>(사진 판독)에서 <b>${fmt(t.end)} km</b>로 고쳤습니다. 계기판 사진과 맞는지 확인하고 확정하세요.`],
     unres:['warn','info','예약 없이 이용한 운행입니다 (BR-23). 그룹웨어에는 사후 예약을 만든 뒤 일지를 입력합니다. 처리 방식은 현업과 확인 중입니다.'],
   };
   let h=t.flags.map(f=>`<div class="note ${N[f][0]}" style="margin-bottom:8px">${ic(N[f][1])}<div>${N[f][2]}</div></div>`).join('');
@@ -1155,17 +1340,17 @@ function drawerHTML(id){
   const t=trip(id);if(!t)return '';const c=CARS[t.car];
   let body='',foot='';
   if(t.status==='none'){
-    body=`${pathHTML(t)}<div class="shotrow">${['dash','pillar','receipt'].map(k=>`<figure>${shotEmpty(k,'미접수')}<figcaption><b>${{dash:'계기판',pillar:'주차 기둥',receipt:'영수증'}[k]}</b><span>${k==='receipt'?'주유 시':'필수'}</span></figcaption></figure>`).join('')}</div>
+    body=`${pathHTML(t)}<div class="shotrow">${['dash','pillar','receipt'].map(k=>`<figure>${shotEmpty(k,'미접수')}<figcaption><b>${{dash:'계기판',pillar:'주차 위치',receipt:'영수증'}[k]}</b><span>${k==='receipt'?'주유 시':'필수'}</span></figcaption></figure>`).join('')}</div>
     <div class="sec-t">${ic('mail','s')}리마인드 진행</div>${remTimeline(t)}
     <div class="note info" style="margin-top:16px">${ic('info')}<div>출발누계 <b>${fmt(t.start)} km</b>는 직전 운행에서 이어받습니다. 운행자가 사진을 올리면 이 화면이 검토 대기로 바뀝니다.</div></div>`;
     foot=`<button class="btn" data-act="remind" data-v="${t.id}">${ic('mail','s')}리마인드 다시 보내기</button><button class="btn ${t.rem&&t.rem.stage>=3&&!t.rem.contacted?'pri':''}" data-act="contact" data-v="${t.id}" ${t.rem&&t.rem.contacted?'disabled':''}>${ic('phone','s')}직접 연락 기록</button>`;
   }else{
-    const blurP=t.flags.includes('pillar');
+    const mis=t.flags.includes('loc');
     body=`${pathHTML(t)}<div class="shotrow">
       <figure>${shotDash(t.end)}<figcaption><b>계기판</b><span>${t.conf}%</span></figcaption></figure>
-      <figure>${shotPillar(t.spot||'A-1?',blurP)}<figcaption><b>주차 기둥</b><span>${blurP?'판독 불가':t.spot}</span></figcaption></figure>
+      <figure>${shotPillar(t.pspot||t.spot||'A-1?')}<figcaption><b>주차 위치</b><span>${mis?`입력 ${t.spot} · 사진 ${t.pspot}`:`${t.floor} ${t.spot||''}`}</span></figcaption></figure>
       <figure>${shotRcpt(t.fuel)}<figcaption><b>영수증</b><span>${t.fuel?won(t.fuel.amt)+'원':'없음'}</span></figcaption></figure></div>
-      <div class="sec-t">${ic('list','s')}판독 값 · 규칙 검증</div>${cmpRows(t)}${flagNotes(t)}
+      <div class="sec-t">${ic('list','s')}접수 값 · 근거 · 규칙 검증</div>${cmpRows(t)}${flagNotes(t)}
       ${t.status==='fix'?`<div class="note warn" style="margin-top:8px">${ic('mail')}<div><b>보완 요청 중</b> · ${t.fixAt} 회사 메일 발송<br/>요청 항목: ${(t.fixWhat||[]).join(', ')} · 운행자가 다시 올리면 검토 대기로 돌아옵니다.</div></div>`:''}
       <div class="muted" style="font-size:12px;margin-top:12px">접수 ${t.sub} · 사진은 비공개 저장소에 보관 (공개 링크 없음, 보관 기간 후 자동 정리)</div>`;
     if(t.status==='review'){const seq=t.flags.includes('seq');
@@ -1225,10 +1410,10 @@ function exDetail(e){
 
 /* ---------- 차량 · 주차 현황 ---------- */
 function vCars(){
-  return `<div class="phead"><div><h1>차량 · 주차 현황</h1><p>반납 접수 때 찍은 기둥 사진과 층 선택으로 주차 위치를 기록하고, 다음 예약자에게 같은 정보를 보여 줍니다.</p></div></div>
+  return `<div class="phead"><div><h1>차량 · 주차 현황</h1><p>반납할 때 운행자가 고른 층 · 구역 · 번호와 주차 위치 사진을 기록하고, 다음 예약자에게 같은 정보를 보여 줍니다.</p></div></div>
   <div class="g g3 g-veh">${['S','A','B'].map(car=>{const c=CARS[car];const T=sortT(S.trips.filter(t=>t.car===car&&t.status!=='none')).slice(0,5);
     return `<div>${vehCard(car)}<div class="card mt12"><div class="card-h"><div><h3>누계 연속성</h3><p>직전 도착누계 = 다음 출발누계 (BR-15)</p></div></div><div class="card-b" style="padding-top:6px"><table class="cmp cont" style="margin:0"><thead><tr><th>일자</th><th>운행자</th><th class="r">출발 → 도착</th><th class="c">연속</th></tr></thead><tbody>${T.map(t=>`<tr class="click" data-act="row" data-v="${t.id}" style="cursor:pointer"><td style="white-space:nowrap">${dl(t.d)}</td><td>${t.user.replace(' 매니저','').replace(' 팀장','').replace(' 실장','')}${t.reserved?'':' <span class="badge-unres" style="margin-left:2px">예약 없음</span>'}</td><td class="r num">${t.start!=null?fmt(t.start):'대기'} → ${fmt(t.end)}</td><td class="c">${t.flags.includes('gap')?'<span class="res-bad">'+ic('alert','s')+'</span>':t.start==null?'<span class="res-ai">'+ic('hourglass','s')+'</span>':'<span class="res-ok">'+ic('check','s')+'</span>'}</td></tr>`).join('')}</tbody></table></div></div></div>`;}).join('')}</div>
-  <div class="note info mt16">${ic('info')}<div>사진에서는 기둥 번호만 읽고, 층은 운행자가 한 번 눌러 고릅니다. 기둥에 층 표기가 없는 주차장이 많아서입니다. 누계가 끊기면 미기록 운행 의심으로 표시합니다.</div></div>`;
+  <div class="note info mt16">${ic('info')}<div>주차 위치 값은 운행자가 직접 고르거나 입력합니다. 사진은 다음 예약자 공유와 담당자 대조용이며, 기둥 번호를 읽을 수 있을 때만 입력값과 비교해 다르면 표시합니다. 누계가 끊기면 미기록 운행 의심으로 표시합니다.</div></div>`;
 }
 
 /* ---------- 그룹웨어 등록 (입력 도우미 C1) ---------- */
@@ -1237,7 +1422,7 @@ function helperFields(t){
   return [
     ['예약 정보',t.reserved?'예약 목록에서 선택':'사후 예약 먼저 생성',`${c.name} ${c.plate} · ${dl(t.d)} ${t.t1}~${t.t2} · ${t.user}`],
     ['사용목적','',t.purpose],['목적지','',t.dest],['경유지','선택 항목',t.via||''],
-    ['도착누계','km · 숫자만',String(t.end)],['주차 위치','층 포함',`${LOT} ${t.floor} ${t.spot}`],
+    ['도착누계','km · 숫자만',String(t.end)],['주차 위치','층 포함',`${t.lot||LOT} ${t.floor} ${t.spot||''}`.trim()],
     ['주유일시 · 날짜','주유한 경우만',f?`2026-12-${String(f.d).padStart(2,'0')}`:''],['주유일시 · 시','',f?f.hh:''],['주유일시 · 분','',f?f.mm:''],
     ['주유금액','원 · 숫자만',f?String(f.amt):''],['지불방법','',f?'법인카드':''],
   ];
@@ -1254,7 +1439,7 @@ function vReg(){
     right=`<div class="card"><div class="card-h"><div><h3>${CARS[t.car].name} ${CARS[t.car].plate} · ${dl(t.d)} ${t.t1}~${t.t2}</h3><p>${t.user} · 그룹웨어 운행일지 화면의 입력 순서와 같습니다</p></div>${stChip(t)}</div>
     <div class="card-b">${t.reserved?'':`<div class="note warn" style="margin-bottom:12px">${ic('info')}<div>예약 없이 이용한 운행입니다. 그룹웨어에서 <b>사후 예약</b>을 먼저 만든 뒤 아래 값을 입력하세요 (처리 방식 현업 확인 중).</div></div>`}
     <div class="cp-list">${F.map((x,i)=>{const empty=!x[2];return `<div class="cp ${cp[i]?'copied':''}"><span class="n">${cp[i]?ic('check','s'):i+1}</span><div class="k">${x[0]}${x[1]?`<small>${x[1]}</small>`:''}</div><div class="v ${empty?'none':''}">${empty?(i>=6?'주유 없음 · 비워 둠':'없음 · 비워 둠'):x[2]}</div><button class="btn sm" data-act="copy" data-v="${t.id}|${i}" ${empty?'disabled':''}>${ic('copy','s')}복사</button></div>`;}).join('')}
-      <div class="cp"><span class="n">${ic('image','s')}</span><div class="k">첨부 사진<small>계기판 · 기둥 · 영수증</small></div><div class="v">${t.fuel?3:2}장 · 원본 해상도</div><button class="btn sm" data-act="toast" data-v="사진 ${t.fuel?3:2}장을 내려받았습니다 (Mock-up)">${ic('download','s')}받기</button></div></div>
+      <div class="cp"><span class="n">${ic('image','s')}</span><div class="k">첨부 사진<small>계기판 · 주차 위치 · 영수증</small></div><div class="v">${t.fuel?3:2}장 · 원본 해상도</div><button class="btn sm" data-act="toast" data-v="사진 ${t.fuel?3:2}장을 내려받았습니다 (Mock-up)">${ic('download','s')}받기</button></div></div>
     <div style="display:flex;gap:8px;justify-content:flex-end;margin-top:16px"><button class="btn" data-act="copyAll" data-v="${t.id}">${ic('copy','s')}모두 복사 (탭 구분)</button><button class="btn pri" data-act="registered" data-v="${t.id}">${ic('checkc','s')}그룹웨어 저장 완료로 표시</button></div></div></div>`;}
   else right=`<div class="card empty"><div class="ic">${ic('checkc','l')}</div><b>등록 대기 건이 없습니다</b>운행 검토에서 확정하면 여기로 넘어옵니다</div>`;
   return `<div class="phead"><div><h1>그룹웨어 등록 · 입력 도우미</h1><p>그룹웨어는 사내망 전용이라, 1차는 확정된 값을 그룹웨어 입력 순서대로 복사해 붙여넣습니다. 확정 전 운행은 여기에 나오지 않습니다 (BR-17).</p></div></div>
@@ -1279,102 +1464,199 @@ function vNoti(){
 
 /* =========================================================
    Mobile — 운행자 화면 (홍길동 실장)
+   차량 공유 앱의 반납 흐름처럼: 반납 전 확인 → 가이드 촬영 → 반납 위치 선택 → 반납
+   주차 위치(층 · 구역 · 번호)는 운행자가 직접 고르거나 입력한다. 사진은 증빙 · 공유 · 대조용.
 ========================================================= */
-const MTABS=[['home','home','홈'],['intake','camera','반납 접수'],['trips','list','내 운행'],['park','pin','주차 위치'],['mail','bell','알림']];
+const MTABS=[['home','home','홈'],['trips','list','내 운행'],['park','pin','주차 위치'],['mail','bell','알림']];
+const FSTEPS=['check','cam','loc','info'];
+const KIND={
+  dash:{l:'계기판',hint:'누계(ODO) 숫자가 프레임 안에 들어오게'},
+  park:{l:'주차 위치',hint:'차와 기둥 번호가 함께 보이게'},
+  receipt:{l:'주유 영수증',hint:'금액 · 일시 · 승인번호가 보이게'},
+};
+const CHK=[['bag','소지품을 챙겼어요','차 안에 두고 내린 물건이 없는지'],['bulb','전조등 · 실내등을 껐어요','방전되면 다음 사람이 못 써요'],['lock','창문을 닫고 문을 잠갔어요',''],['key','키를 키함에 넣었어요','키함 QR로도 이 화면을 열 수 있어요']];
+const FLOORS=['B3','B2','B1','1F'];
+const ZONES=['A','B','C','D','E','F'];
 const mine=()=>sortT(S.trips.filter(t=>t.user===ME));
 const unread=()=>S.m.mails.filter(m=>m.unread).length;
+const spotOf=l=>l.zone?(l.zone+(l.num?'-'+l.num:'')):null;
 function ctxTrip(){return S.m.ctx.type==='res'?trip(S.m.ctx.id):null;}
 function intakeData(){
   const t=ctxTrip();
-  if(t)return {start:t.start,end:t.start+51,exp:t.exp,spot:'A-04',fuel:fuelObj(15,'11','42','휘발유',45.2,'30012345'),t1:t.t1,t2:t.t2,next:CARS.S.next};
+  if(t)return {start:t.start,end:t.start+51,exp:t.exp,pspot:'A-04',fuel:fuelObj(15,'11','42','휘발유',45.2,'30012345'),t1:t.t1,t2:t.t2};
   const st=S.trips.filter(x=>x.car==='S'&&x.end!=null).reduce((a,x)=>Math.max(a,x.end),0);
-  return {start:st,end:st+21,exp:20,spot:'B-11',fuel:fuelObj(15,'15','52','휘발유',28.3,'30012461'),t1:S.m.unres.t,t2:S.clock,next:CARS.S.next};
+  return {start:st,end:st+21,exp:20,pspot:'B-11',fuel:fuelObj(15,'15','52','휘발유',28.3,'30012461'),t1:S.m.unres.t,t2:S.clock};
+}
+function kinds(){return S.m.only||['dash','park'].concat(S.m.fuelOn?['receipt']:[]);}
+function endOdo(){return S.m.odo!=null?S.m.odo:intakeData().end;}
+function minsOver(t){const [h,m]=t.t2.split(':').map(Number);const [H,M]=S.clock.split(':').map(Number);return H*60+M-(h*60+m);}
+function resetFlow(ctx){
+  const m=S.m;Object.assign(m,{ctx,step:'check',chk:[0,0,0,0],shots:{dash:0,park:0,receipt:0},ci:0,cst:'live',loc:{lot:LOT,floor:null,zone:null,num:''},odo:null,via:'없음',only:null,started:true});
+  if(ctx.type==='res'){const t=trip(ctx.id);m.purpose=t.purpose;m.dest=t.dest;m.fuelOn=true;}else{m.purpose=m.unres.purpose;m.dest=m.unres.dest;m.fuelOn=false;}
+}
+/* 시연용: 지정한 단계 앞까지 채워 두기 */
+function autoFill(upto){
+  const m=S.m,i=FSTEPS.indexOf(upto),d=intakeData();
+  if(i>=1)m.chk=[1,1,1,1];
+  if(i>=2)kinds().forEach(k=>m.shots[k]=2);
+  if(i>=3&&!m.loc.floor)m.loc={lot:LOT,floor:'B2',zone:d.pspot[0],num:d.pspot.slice(2)};
+}
+/* 일반 차량 일러스트 (특정 차종 · 브랜드 형상 아님) */
+function carSvg(c){c=c||'#14A394';
+  return `<svg class="carill" viewBox="0 0 240 100" aria-hidden="true"><ellipse cx="122" cy="92" rx="104" ry="5" fill="rgba(16,24,40,.12)"/>
+  <path d="M16 72c0-11 6-17 18-19l26-5 24-21c4-3.5 9-5 15-5h58c8 0 14 3 19 8l19 18 17 3c9 2 14 8 14 16v7c0 4-3 6-7 6H22c-4 0-6-3-6-6z" fill="${c}"/>
+  <path d="M16 72c0-4 1-7 3-10h205c2 3 3 6 3 10v7c0 4-3 6-7 6H22c-4 0-6-3-6-6z" fill="rgba(0,0,0,.10)"/>
+  <path d="M68 49l22-19c3-2.5 6-3.5 10-3.5h25V49z" fill="#D8ECF7"/><path d="M131 26.5h26c6 0 10 2 14 6l16 16.5h-56z" fill="#D8ECF7"/>
+  <path d="M128 27v52M88 52v26" stroke="rgba(0,0,0,.14)" stroke-width="1.6"/><rect x="104" y="56" width="12" height="3" rx="1.5" fill="rgba(0,0,0,.22)"/><rect x="142" y="56" width="12" height="3" rx="1.5" fill="rgba(0,0,0,.22)"/>
+  <path d="M212 57l12 2v6l-14-1z" fill="#FFE7A0"/><rect x="16" y="58" width="6" height="9" rx="2" fill="#F97066"/>
+  <circle cx="62" cy="81" r="15" fill="#1D2939"/><circle cx="62" cy="81" r="7" fill="#98A2B3"/><circle cx="184" cy="81" r="15" fill="#1D2939"/><circle cx="184" cy="81" r="7" fill="#98A2B3"/></svg>`;
 }
 function mHead(){
-  const T={home:['업무차량 운행일지',`${ME} · 12월 15일 (화)`],intake:['반납 접수',S.m.ctx.type==='res'?`셀토스 12가3456 · 예약 ${ctxTrip().t1}~${ctxTrip().t2}`:'셀토스 12가3456 · 예약 없음'],trips:['내 운행',`12월 · ${mine().length}건`],park:['주차 위치','다음 예약자도 같은 화면을 봐요'],mail:['알림','회사 메일로도 같은 내용이 가요']}[S.m.tab];
-  return `<div class="ht"><b>${T[0]}</b><span>${T[1]}</span></div><button class="icon-btn" data-act="mtab" data-v="mail" style="border-radius:12px">${ic('bell')}${unread()?`<span class="badge">${unread()}</span>`:''}</button>`;
+  if(S.m.tab==='ret'){
+    const t=ctxTrip();const sub=t?`셀토스 12가3456 · 예약 ${t.t1}~${t.t2}`:`셀토스 12가3456 · 예약 없음 ${S.m.unres.t||''} 시작`;
+    const title=S.m.step==='done'?'반납 완료':S.m.only?'보완하기':'반납하기';
+    return `${S.m.step==='done'?'':`<button class="back" data-act="fback" aria-label="뒤로">${ic('back')}</button>`}<div class="ht" style="flex:1;min-width:0"><b>${title}</b><span>${sub}</span></div><button class="icon-btn" data-act="fclose" style="border-radius:12px" aria-label="닫기">${ic('x')}</button>`;
+  }
+  const T={home:['업무차량',`${ME} · 12월 15일 (화)`],trips:['내 운행',`12월 · ${mine().length}건`],park:['주차 위치','다음 예약자도 같은 화면을 봐요'],mail:['알림','회사 메일로도 같은 내용이 가요']}[S.m.tab]||['업무차량',''];
+  return `<div class="ht"><b>${T[0]}</b><span>${T[1]}</span></div><button class="icon-btn" data-act="mtab" data-v="mail" style="border-radius:12px" aria-label="알림">${ic('bell')}${unread()?`<span class="badge">${unread()}</span>`:''}</button>`;
 }
-function mNav(){const s15=trip('S15');const pend=['none','fix'].includes(s15.status)?1:0;
-  return MTABS.map(([k,i,l])=>`<button class="${S.m.tab===k?'on':''}" data-act="mtab" data-v="${k}">${ic(i,'l')}${l}${k==='intake'&&pend?`<span class="nb">${pend}</span>`:''}${k==='mail'&&unread()?`<span class="nb">${unread()}</span>`:''}</button>`).join('');}
+function mNav(){const pend=['none','fix'].includes(trip('S15').status)?1:0;
+  return MTABS.map(([k,i,l])=>`<button class="${S.m.tab===k?'on':''}" data-act="mtab" data-v="${k}">${ic(i,'l')}${l}${k==='home'&&pend?`<span class="nb">${pend}</span>`:''}${k==='mail'&&unread()?`<span class="nb">${unread()}</span>`:''}</button>`).join('');}
+
+/* ---------- 홈 : 이용 중인 차량 ---------- */
+function rentCard(){
+  const t=trip('S15');
+  if(t.status==='none'){
+    const ov=minsOver(t);const going=S.m.started&&S.m.ctx.type==='res'&&S.m.step!=='done';
+    return `<div class="rent"><div class="rh"><span class="chip ${ov>0?'warn':'info'}"><span class="dot"></span>${ov>0?'반납 시간 지남':'이용 중'}</span><span class="pl">12가3456</span></div>
+    <div class="rimg">${carSvg()}</div>
+    <div class="rn"><b>셀토스</b><span>휘발유 · ${LOT}</span></div>
+    <div class="rtime ${ov>0?'over':''}"><div><span>대여</span><b>${t.t1}</b></div><div class="bar"><i style="width:100%"></i></div><div><span>반납</span><b>${t.t2}</b></div></div>
+    <p class="rmsg ${ov>0?'warn':''}">${ic(ov>0?'alert':'clock','s')}${ov>0?`예약 종료 ${ov}분 지남 · 반납 접수를 해 주세요`:`반납까지 ${-ov}분 남았어요`}</p>
+    <button class="btn pri lg block" data-act="startReturn">${ic('key','s')}${going?'반납 이어서 하기':'반납하기'}</button>
+    <div class="rlinks"><button data-act="qrStart">${ic('qr','s')}차량 QR로 시작</button><button data-act="otherRes">${ic('calendar','s')}다른 예약</button></div></div>`;
+  }
+  if(t.status==='fix')return `<div class="rent warn"><div class="rh"><span class="chip warn"><span class="dot"></span>보완 요청</span><span class="pl">12가3456</span></div>
+    <div class="rn"><b>셀토스</b><span>${dl(t.d)} ${t.t1}~${t.t2}</span></div>
+    <div class="note warn" style="margin-top:12px">${ic('mail')}<div>담당자가 <b>${(t.fixWhat||['사진 다시 찍기']).join(', ')}</b>을 요청했어요. 메일로도 보내드렸어요.</div></div>
+    <button class="btn pri lg block" style="margin-top:12px" data-act="startResub">${ic('camera','s')}보완하기</button></div>`;
+  const stl={review:'담당자 확인 중',done:'확정 · 등록 대기',reg:'그룹웨어 등록 완료'}[t.status];
+  return `<div class="rent ok"><div class="rh"><span class="chip ok"><span class="dot"></span>반납 완료</span><span class="pl">12가3456</span></div>
+    <div class="rn"><b>셀토스</b><span>${dl(t.d)} ${t.t1}~${t.t2} · ${km(t)}km</span></div>
+    <div class="rloc">${shotPillar(t.pspot||t.spot)}<div><small>${t.lot||LOT}</small><strong>${t.floor} · ${t.spot||'번호 없음'}</strong><em>다음 예약자에게 공유됨</em></div></div>
+    <div class="rst">${ic('hourglass','s')}<span>${stl}</span><span class="muted">· 따로 연락드리지 않아요</span></div>
+    <button class="btn block" style="margin-top:12px" data-act="mtrip" data-v="S15">반납 내역 보기 ${ic('arrow','s')}</button></div>`;
+}
 function mHome(){
-  const t=trip('S15');const lt=lastTrip('S');const my=mine();
-  let hero;
-  if(t.status==='none')hero=`<div class="mhero"><div class="hl">반납 접수 대기 · 셀토스</div><h2>사진 두 장이면<br/>운행일지가 끝나요</h2><p>예약 ${t.t1}~${t.t2} · 계기판과 주차 기둥만 찍으면 나머지는 자동으로 채워져요.</p><button class="btn block" data-act="startIntake">${ic('camera','s')}반납 접수 시작</button></div>`;
-  else if(t.status==='fix')hero=`<div class="mhero" style="background:linear-gradient(140deg,#B54708,#F79009)"><div class="hl">담당자 보완 요청</div><h2>${(t.fixWhat||['사진 다시 찍기'])[0]}</h2><p>메일로도 보내드렸어요. 해당 사진만 다시 올리면 돼요.</p><button class="btn block" data-act="startResub" style="color:var(--warn-t)">${ic('camera','s')}보완하기</button></div>`;
-  else hero=`<div class="mhero good"><div class="hl">접수 완료 · ${STAT[t.status][0]}</div><h2>담당자 확인만<br/>남았어요</h2><p>주차 위치 ${t.floor} ${t.spot}를 다음 예약자(${CARS.S.next})에게 공유했어요. 따로 연락드리지 않아요.</p><button class="btn block" data-act="mtrip" data-v="S15">접수 내용 보기 ${ic('arrow','s')}</button></div>`;
-  return `${hero}
-  <div class="msec">오늘</div>
-  <div class="mtiles">
-    <div class="mtile" data-act="mtab" data-v="intake"><span class="ic" style="background:var(--db-s);color:var(--db)">${ic('calendar')}</span><b>오늘 내 예약</b><strong>셀토스</strong><span>${t.t1}~${t.t2} · ${t.purpose}</span></div>
-    <div class="mtile" data-act="mtab" data-v="park"><span class="ic" style="background:var(--primary-s);color:var(--primary)">${ic('parking')}</span><b>셀토스 주차 위치</b><strong>${t.status==='none'?'접수 후 표시':`${lt.floor} ${lt.spot}`}</strong><span>${t.status==='none'?'반납 사진으로 기록':LOT}</span></div>
-    <div class="mtile" data-act="mtab" data-v="trips"><span class="ic" style="background:var(--ai-s);color:var(--ai)">${ic('list')}</span><b>12월 내 운행</b><strong>${my.length}건</strong><span>미접수 ${my.filter(x=>x.status==='none').length}건 · 예약 없음 ${my.filter(x=>!x.reserved).length}건</span></div>
-    <div class="mtile" data-act="mtab" data-v="mail"><span class="ic" style="background:${unread()?'var(--warn-s)':'var(--ok-s)'};color:${unread()?'var(--warn)':'var(--ok)'}">${ic('mail')}</span><b>알림</b><strong>${unread()}건</strong><span>${unread()?'새 알림이 있어요':'모두 읽음'}</span></div>
-  </div>
-  <div class="msec">QR로 바로 시작</div>
-  <div class="mcard qrhint"><span class="qr">${ic('qr','l')}</span><div>차량 키함과 운전석 햇빛가리개의 QR을 찍으면 그 차량 접수 화면이 바로 열려요. 첫 접속만 사내 메일 인증번호(OTP)로 확인해요.</div></div>
-  <div class="msec">예약 없이 쓰셨나요?</div>
-  <div class="mcard" style="display:flex;align-items:center;gap:12px;cursor:pointer" data-act="unresOpen"><span style="width:40px;height:40px;border-radius:12px;background:#FFF1F3;color:#C01048;display:grid;place-items:center;flex:none">${ic('clock')}</span><div style="flex:1"><b style="font-size:14px">예약 없이 이용했어요</b><div class="muted" style="font-size:12px;margin-top:2px">시작 시각(30분 단위)과 목적지만 알려주세요</div></div>${ic('chev')}</div>`;
+  const my=mine().slice(0,3);
+  return `<div class="msec" style="margin-top:2px">이용 중인 차량</div>${rentCard()}
+  <div class="msec">반납은 이렇게 <small>약 1분</small></div>
+  <div class="howto"><div><i>${ic('checkc')}</i><b>확인</b><span>소지품 · 등 · 문</span></div><div><i>${ic('camera')}</i><b>사진</b><span>계기판 · 주차 위치</span></div><div><i>${ic('parking')}</i><b>위치 선택</b><span>층 · 구역 · 번호</span></div><div><i>${ic('key')}</i><b>반납</b><span>다음 예약자 공유</span></div></div>
+  <div class="msec">최근 이용 <a data-act="mtab" data-v="trips">전체</a></div>
+  ${my.map(t=>`<div class="mrow ${t.status==='none'?'flag':''}" data-act="mtrip" data-v="${t.id}"><div class="d"><b>${t.d}</b><span>${dow(t.d)}</span></div><div class="m"><b>${CARS[t.car].name} · ${t.dest}</b><span>${t.t1}~${t.t2}${t.floor?` · ${t.floor} ${t.spot||''}`:''}${t.reserved?'':' · 예약 없음'}</span></div><div class="a"><span class="chip ${STAT[t.status][1]}">${STAT[t.status][0]}</span></div></div>`).join('')}
+  <div class="mcard" style="display:flex;align-items:center;gap:12px;cursor:pointer;margin-top:12px" data-act="unresOpen"><span style="width:40px;height:40px;border-radius:12px;background:#FFF1F3;color:#C01048;display:grid;place-items:center;flex:none">${ic('clock')}</span><div style="flex:1"><b style="font-size:14px">예약 없이 이용했어요</b><div class="muted" style="font-size:12px;margin-top:2px">시작 시각(30분 단위)과 목적지만 알려 주세요</div></div>${ic('chev')}</div>`;
 }
-function mStepBar(n){const L=['차량 확인','사진','층 · 목적','완료'];return `<div class="mstep-l"><span>${n}/4 ${L[n-1]}</span><span>${S.m.ctx.type==='unres'?'예약 없음':'예약 운행'}</span></div><div class="mstep">${L.map((_,i)=>`<i class="${i<n?'on':''}"></i>`).join('')}</div>`;}
-function mIntake(){
-  const st=S.m.step;const t=ctxTrip();const d=intakeData();const P=S.m.ph;
-  if(st==='qr'){
-    const pick=S.m.ctx.type==='res'?`<div class="mres-pick"><span class="rd"></span><div><b>오늘 ${t.t1}~${t.t2} · ${t.user}</b><span>${t.purpose} · ${t.dest}<br/>그룹웨어 예약에서 불러왔어요</span></div></div>`
-      :`<div class="mres-pick" style="border-color:#F63D68;background:#FFF5F6"><span class="rd" style="border-color:#F63D68"></span><div><b>예약 없음 · ${S.m.unres.t} 시작</b><span>${S.m.unres.purpose} · ${S.m.unres.dest}<br/>담당자 화면에 '예약 없음'으로 표시돼요 (BR-23)</span></div></div>`;
-    return `${mStepBar(1)}<div class="mcard"><div class="mcar"><span class="ic" style="background:${CARS.S.bg};color:${CARS.S.fg}">${ic('car','l')}</span><div><b>셀토스 12가3456</b><span>${LOT} · 휘발유 · ${ic('qr','s')} QR 인식됨</span></div></div>${pick}
-      <div class="mlinks"><button data-act="otherRes">${ic('calendar','s')}다른 예약</button><button data-act="unresOpen">${ic('clock','s')}예약 없이 이용</button></div></div>
-      <div class="note info" style="margin-top:12px">${ic('info')}<div>출발누계 <b>${fmt(d.start)} km</b>는 직전 운행에서 자동으로 가져와요. 도착누계만 사진으로 읽어요.</div></div>
-      <div class="mfoot"><button class="btn pri lg block" data-act="mstep" data-v="photo">${ic('camera','s')}반납 접수 시작</button></div>`;
-  }
-  if(st==='photo'){
-    const slot=(k,title,req,hint,done,read)=>{const s=P[k];const off=k==='receipt'&&!S.m.fuelOn;
-      const th=s===2?(k==='dash'?shotDash(d.end):k==='pillar'?shotPillar(d.spot):shotRcpt(d.fuel)):`<span class="ph0">${s===1?'<span class="spin"></span>':ic(k==='dash'?'gauge':k==='pillar'?'parking':'receipt','l')}</span>`;
-      return `<div class="pslot ${s===2?'done':''} ${off?'off':''}" data-act="${off?'':'cam'}" data-v="${k}">${th}<div class="t"><b>${title} ${req}</b><span>${hint}</span>${s===1?'<span class="rd" style="color:var(--primary-t)">사진에서 값을 읽는 중…</span>':s===2?`<span class="rd">${ic('checkc','s')}${read}</span>`:''}</div>${s===2?`<span class="muted" style="font-size:11.5px;font-weight:700">다시</span>`:ic('chev')}</div>`;};
-    const can=P.dash===2&&P.pillar===2&&(!S.m.fuelOn||P.receipt===2);
-    return `${mStepBar(2)}
-      ${slot('dash','계기판','<span class="req">필수</span>','누계(ODO) 숫자가 보이게',0,`도착누계 ${fmt(d.end)} km · +${d.end-d.start}km`)}
-      ${slot('pillar','주차 기둥','<span class="req">필수</span>','기둥 번호가 보이게 · 층은 다음 화면에서',0,`기둥 ${d.spot} 읽음`)}
-      <div class="tgl">${ic('fuel','s')}<span style="flex:1">오늘 주유했어요</span><button class="sw ${S.m.fuelOn?'on':''}" data-act="fuelTgl" aria-label="주유 여부"></button></div>
-      <div style="margin-top:10px">${slot('receipt','주유 영수증','<span class="opt">주유 시</span>','금액 · 일시 · 승인번호가 보이게',0,`12/${d.fuel.d} ${d.fuel.hh}:${d.fuel.mm} · ${won(d.fuel.amt)}원`)}</div>
-      <div class="note info" style="margin-top:12px">${ic('lock')}<div>사진은 비공개 저장소에만 저장되고, 판독이 불확실한 값은 추측하지 않고 비워서 담당자에게 넘겨요.</div></div>
-      <div class="mfoot"><button class="btn pri lg block" data-act="mstep" data-v="info" ${can?'':'disabled'}>다음 ${ic('arrow','s')}</button></div>`;
-  }
-  if(st==='info'){
-    const pur=S.m.purpose,dst=S.m.dest;const isRes=S.m.ctx.type==='res';
-    const PURS=[isRes?t.purpose:S.m.unres.purpose,'협력사 미팅','고객사 방문','현장 점검','물품 운반','기타'].filter((v,i,a)=>a.indexOf(v)===i);
-    const DSTS=[isRes?t.dest:S.m.unres.dest,'본사','고객사 B','직접 입력'].filter((v,i,a)=>a.indexOf(v)===i);
-    return `${mStepBar(3)}
-      <div class="mlabel">주차 층 <small>기둥 ${d.spot}는 사진에서 읽었어요</small></div>
-      <div class="fchips">${['B3','B2','B1','1F'].map(f=>`<button class="${S.m.floor===f?'on':''}" data-act="floor" data-v="${f}">${f}</button>`).join('')}</div>
-      <div class="mlabel">사용목적 <small>${isRes?'예약에서 불러옴':'입력한 값'}</small></div>
-      <div class="ochips">${PURS.map((p,i)=>`<button class="${pur===p?'on':''}" data-act="purpose" data-v="${p}">${p}${i===0?'<small>'+(isRes?'예약':'입력')+'</small>':''}</button>`).join('')}</div>
-      <div class="mlabel">목적지</div>
-      <div class="ochips">${DSTS.map((p,i)=>`<button class="${dst===p?'on':''}" data-act="dest" data-v="${p}">${p}${i===0?'<small>'+(isRes?'예약':'입력')+'</small>':''}</button>`).join('')}</div>
-      <div class="mlabel">경유지 <small>선택</small></div>
-      <div class="ochips">${['없음','추가'].map(p=>`<button class="${(S.m.via===p)||(p==='추가'&&S.m.via!=='없음')?'on':''}" data-act="via" data-v="${p}">${p==='추가'&&S.m.via!=='없음'?S.m.via:p}</button>`).join('')}</div>
-      <div class="mlabel">사진에서 읽은 값</div>
-      <div class="msum"><div><span>도착누계</span><b class="num">${fmt(d.end)} km <span class="muted" style="font-weight:600">(+${d.end-d.start}km)</span></b></div><div><span>주차 위치</span><b>${LOT} ${S.m.floor||'□'} ${d.spot}</b></div><div><span>주유</span><b>${S.m.fuelOn?`12/${d.fuel.d} ${d.fuel.hh}:${d.fuel.mm} · ${won(d.fuel.amt)}원`:'없음'}</b></div></div>
-      <div class="mfoot"><button class="btn pri lg block" data-act="submit" ${S.m.floor?'':'disabled'}>${ic('send','s')}${S.m.floor?'접수 완료':'층을 골라주세요'}</button></div>`;
-  }
-  // done
-  const lt=trip(S.m.lastId)||trip('S15');
-  if(!lt||lt.end==null){S.m.step='qr';return mIntake();}
-  return `${mStepBar(4)}<div class="mdone"><div class="big">${ic('check','l')}</div><h2>접수 완료</h2><p>담당자가 확인한 뒤 그룹웨어 운행일지에 등록해요.<br/>따로 연락드리지 않아요.</p></div>
-    <div class="msum" style="margin-top:16px"><div><span>운행</span><b>${dl(lt.d)} ${lt.t1}~${lt.t2}${lt.reserved?'':' · 예약 없음'}</b></div><div><span>도착누계</span><b class="num">${fmt(lt.end)} km (+${km(lt)}km)</b></div><div><span>주차 위치</span><b>${LOT} ${lt.floor} ${lt.spot}</b></div><div><span>주유</span><b>${lt.fuel?won(lt.fuel.amt)+'원':'없음'}</b></div></div>
-    <div class="share">${shotPillar(lt.spot)}<div><b>다음 예약자에게 공유됨</b><span>${CARS.S.next}<br/>주차 위치 ${lt.floor} ${lt.spot} · 기둥 사진</span></div></div>
-    <div class="mfoot" style="display:grid;gap:8px"><button class="btn pri lg block" data-act="mtab" data-v="home">홈으로</button><button class="btn block" data-act="unresOpen">${ic('clock','s')}예약 없이 이용한 운행 추가</button></div>`;
+
+/* ---------- 반납 흐름 ---------- */
+function fBar(){const i=FSTEPS.indexOf(S.m.step);const L=['확인','사진','위치','반납'];
+  return `<div class="fbar">${L.map((l,j)=>`<div class="${j<i?'done':j===i?'on':''}"><i>${j<i?ic('check','s'):j+1}</i><span>${l}</span></div>`).join('')}</div>`;}
+function mCheck(){
+  const t=ctxTrip();const d=intakeData();const n=S.m.chk.filter(Boolean).length;const k=kinds().length;
+  return `${fBar()}
+  <div class="fcar">${carSvg()}<div><b>셀토스<span>12가3456</span></b><em>${t?`예약 ${t.t1}~${t.t2} · ${t.purpose}`:`<span class="badge-unres" style="margin:0 4px 0 0">예약 없음</span>${S.m.unres.t} 시작 · ${S.m.unres.purpose}`}</em></div>${t?`<button data-act="otherRes">변경</button>`:''}</div>
+  <div class="mlabel">반납 전에 확인해 주세요 <small>${n} / 4</small></div>
+  <div class="chk">${CHK.map((c,i)=>`<button class="${S.m.chk[i]?'on':''}" data-act="chk" data-v="${i}"><span class="ci">${ic(c[0])}</span><span class="ct"><b>${c[1]}</b>${c[2]?`<small>${c[2]}</small>`:''}</span><span class="cb">${ic('check','s')}</span></button>`).join('')}</div>
+  <div class="tgl">${ic('fuel','s')}<span style="flex:1">오늘 주유했어요<small>영수증 사진이 한 장 추가돼요</small></span><button class="sw ${S.m.fuelOn?'on':''}" data-act="fuelTgl" aria-label="주유 여부"></button></div>
+  <div class="note info" style="margin-top:12px">${ic('info')}<div>출발누계 <b>${fmt(d.start)} km</b>는 직전 운행에서 이어받아요. 사진은 비공개 저장소에만 보관돼요.</div></div>
+  <div class="mfoot"><button class="btn pri lg block" data-act="fnext" ${n===4?'':'disabled'}>${n===4?`${ic('camera','s')}사진 찍기 · ${k}장`:`${4-n}개 더 확인해 주세요`}</button></div>`;
 }
+function camShot(k,d){return k==='dash'?shotDash(d.end):k==='park'?shotPillar(d.pspot):shotRcpt(d.fuel);}
+function mCam(){
+  const K=kinds();if(S.m.ci>=K.length)S.m.ci=K.length-1;const i=S.m.ci,k=K[i],d=intakeData(),st=S.m.cst;
+  const res={dash:`도착누계 <b>${fmt(d.end)} km</b>로 읽었어요<br/><small>이번 운행 ${d.end-d.start}km · 다음 화면에서 고칠 수 있어요</small>`,
+    park:`사진이 선명해요<br/><small>층 · 구역 · 번호는 다음 화면에서 직접 골라요</small>`,
+    receipt:`<b>${won(d.fuel.amt)}원</b> · 12/${d.fuel.d} ${d.fuel.hh}:${d.fuel.mm} 로 읽었어요<br/><small>${d.fuel.type} ${d.fuel.lit}L · 승인번호 ${d.fuel.appr.slice(-4)}</small>`}[k];
+  return `<div class="camx">
+  <div class="ct"><button data-act="camClose" aria-label="촬영 닫기">${ic('x')}</button><div><b>${KIND[k].l}</b><small>${i+1} / ${K.length}</small></div><button data-act="toast" data-v="플래시를 켰어요 (Mock-up)" aria-label="플래시">${ic('zap')}</button></div>
+  <div class="vf ${st}" id="cam">${camShot(k,d)}
+    ${st==='live'?`<div class="gf"><i></i><i></i><i></i><i></i></div><div class="hint">${KIND[k].hint}</div>`:''}
+    ${st==='reading'?`<div class="rd"><span class="spin"></span>사진 확인 중 · 밝기 · 흔들림${k==='park'?'':' · 값 읽기'}</div>`:''}
+    ${st==='preview'?`<div class="res">${ic('checkc')}<span>${res}</span></div>`:''}</div>
+  <div class="kinds">${K.map((x,j)=>`<button class="${j===i?'on':''} ${S.m.shots[x]===2?'ok':''}" data-act="camGo" data-v="${j}">${S.m.shots[x]===2?ic('check','s'):''}${KIND[x].l}</button>`).join('')}</div>
+  ${st==='preview'?`<div class="pv"><button class="re" data-act="retake">다시 찍기</button><button class="use" data-act="useShot">${K.slice(i+1).some(x=>S.m.shots[x]!==2)?'사용하기':'사용하고 위치 선택'}</button></div>`
+    :`<div class="cb"><button class="side" data-act="shoot" data-v="album" aria-label="앨범에서 고르기" ${st!=='live'?'disabled':''}>${ic('image')}</button><button class="sh" data-act="shoot" aria-label="촬영" ${st!=='live'?'disabled':''}></button><button class="side" data-act="toast" data-v="카메라 전환 (Mock-up)" aria-label="카메라 전환">${ic('refresh')}</button></div>`}
+  </div>`;
+}
+function mLoc(){
+  const L=S.m.loc,d=intakeData(),sp=spotOf(L),other=L.lot!==LOT;
+  const ok=other||(L.floor&&L.zone);
+  const fx=S.m.only&&ctxTrip()?(ctxTrip().fixWhat||[]):null;
+  return `${fBar()}${fx?`<div class="note warn" style="margin-bottom:12px">${ic('mail')}<div>담당자 요청 · <b>${fx.join(', ')}</b><br/>사진 속 기둥과 같은 위치로 다시 골라 주세요.</div></div>`:''}
+  <div class="lprev">${shotPillar(d.pspot)}<div class="lp-t"><small>${L.lot}</small><strong>${L.floor||'<span class="ph">층</span>'}<em>·</em>${sp||'<span class="ph">구역-번호</span>'}</strong><span>다음 예약자에게 사진과 함께 이렇게 보여요</span></div></div>
+  <div class="mlabel">주차장</div>
+  <div class="ochips"><button class="${!other?'on':''}" data-act="lot" data-v="base">${LOT}</button><button class="${other?'on':''}" data-act="lot" data-v="other">${other?L.lot:'다른 곳 · 직접 입력'}</button></div>
+  <div class="mlabel">층 <small>${other?'선택':'필수'}</small></div>
+  <div class="fchips">${FLOORS.map(f=>`<button class="${L.floor===f?'on':''}" data-act="floor" data-v="${f}">${f}</button>`).join('')}</div>
+  <div class="mlabel">구역 <small>${other?'선택':'필수 · 기둥에 적힌 알파벳'}</small></div>
+  <div class="zmap"><div class="zt"><span>${ic('arrow','s')}출입 램프</span><span>${ic('layers','s')}엘리베이터 · 계단</span></div><div class="zg">${ZONES.map(z=>`<button class="${L.zone===z?'on':''}" data-act="zone" data-v="${z}">${z}</button>`).join('')}</div></div>
+  <div class="mlabel">기둥 번호 <small>선택 · 모르면 비워도 돼요</small></div>
+  <button class="numf ${L.num?'on':''}" data-act="numOpen"><span>${L.zone||'□'} -</span><b>${L.num||'번호 입력'}</b>${ic('edit','s')}</button>
+  <div class="mfoot"><button class="btn pri lg block" data-act="fnext" ${ok?'':'disabled'}>${ok?`다음 ${ic('arrow','s')}`:!L.floor?'층을 골라 주세요':'구역을 골라 주세요'}</button></div>`;
+}
+function numSheet(){const L=S.m.loc;
+  return `<div class="grab"></div><div class="sh-h"><b>기둥 번호</b><button class="icon-btn" data-act="closeSheet" style="width:32px;height:32px" aria-label="닫기">${ic('x','s')}</button></div>
+  <div class="sh-b"><div class="numd"><span>${L.floor||''} ${L.zone||''} -</span><b>${L.num||'<i>__</i>'}</b></div>
+  <div class="kpad">${['1','2','3','4','5','6','7','8','9','clr','0','del'].map(k=>`<button data-act="kp" data-v="${k}" aria-label="${k==='del'?'한 글자 지움':k==='clr'?'모두 지움':k}">${k==='del'?ic('del'):k==='clr'?'<small>지움</small>':k}</button>`).join('')}</div>
+  <button class="btn pri lg block" style="margin-top:12px" data-act="closeSheet">확인</button></div>`;}
+function mInfo(){
+  const d=intakeData(),t=ctxTrip(),isRes=!!t,end=endOdo(),L=S.m.loc,pur=S.m.purpose,dst=S.m.dest;
+  const PURS=[isRes?t.purpose:S.m.unres.purpose,'협력사 미팅','고객사 방문','현장 점검','물품 운반','기타'].filter((v,i,a)=>a.indexOf(v)===i);
+  const DSTS=[isRes?t.dest:S.m.unres.dest,'본사','고객사 B','직접 입력'].filter((v,i,a)=>a.indexOf(v)===i);
+  return `${fBar()}
+  <div class="tsum"><div class="odo3"><div><span>출발</span><b class="num">${fmt(d.start)}</b><em>직전 운행에서</em></div><div class="ar">${ic('arrow')}<b>${end-d.start}km</b></div><div><span>도착</span><b class="num">${fmt(end)}</b><em class="${S.m.odo!=null?'ed':''}">${S.m.odo!=null?'직접 고침':'계기판 사진에서'}</em></div></div>
+    <div class="tr"><span>${ic('gauge','s')}도착누계</span><b class="num">${fmt(end)} km</b><button data-act="odoEdit">고치기</button></div>
+    <div class="tr"><span>${ic('parking','s')}반납 위치</span><b>${L.lot} ${L.floor||''}${spotOf(L)?' · '+spotOf(L):''}</b><button data-act="fgo" data-v="loc">변경</button></div>
+    <div class="tr"><span>${ic('fuel','s')}주유</span><b>${S.m.fuelOn?`${won(d.fuel.amt)}원 · ${d.fuel.hh}:${d.fuel.mm}`:'없음'}</b>${S.m.fuelOn?`<button data-act="camRe" data-v="receipt">다시 찍기</button>`:''}</div></div>
+  <div class="mlabel">사용목적 <small>${isRes?'예약에서 불러옴':'입력한 값'}</small></div>
+  <div class="ochips">${PURS.map((p,i)=>`<button class="${pur===p?'on':''}" data-act="purpose" data-v="${p}">${p}${i===0?'<small>'+(isRes?'예약':'입력')+'</small>':''}</button>`).join('')}</div>
+  <div class="mlabel">목적지</div>
+  <div class="ochips">${DSTS.map((p,i)=>`<button class="${dst===p?'on':''}" data-act="dest" data-v="${p}">${p}${i===0?'<small>'+(isRes?'예약':'입력')+'</small>':''}</button>`).join('')}${DSTS.includes(dst)?'':`<button class="on" data-act="dest" data-v="직접 입력">${dst}</button>`}</div>
+  <div class="mlabel">경유지 <small>선택</small></div>
+  <div class="ochips">${['없음','추가'].map(p=>`<button class="${(S.m.via===p)||(p==='추가'&&S.m.via!=='없음')?'on':''}" data-act="via" data-v="${p}">${p==='추가'&&S.m.via!=='없음'?S.m.via:p}</button>`).join('')}</div>
+  <div class="mfoot"><button class="btn pri lg block" data-act="retConfirm">${ic('key','s')}반납하기</button></div>`;
+}
+function confirmSheet(){
+  const d=intakeData(),t=ctxTrip(),L=S.m.loc,end=endOdo();
+  return `<div class="grab"></div><div class="sh-h"><b>반납할까요?</b><button class="icon-btn" data-act="closeSheet" style="width:32px;height:32px" aria-label="닫기">${ic('x','s')}</button></div>
+  <div class="sh-b"><div class="msum"><div><span>이용</span><b>${t?`${t.t1}~${t.t2}`:`${S.m.unres.t}~${S.clock} · 예약 없음`}</b></div><div><span>주행</span><b class="num">${end-d.start}km (${fmt(d.start)} → ${fmt(end)})</b></div><div><span>반납 위치</span><b>${L.lot} ${L.floor||''} ${spotOf(L)||''}</b></div><div><span>주유</span><b>${S.m.fuelOn?won(d.fuel.amt)+'원':'없음'}</b></div><div><span>사용목적 · 목적지</span><b>${S.m.purpose} · ${S.m.dest}</b></div></div>
+  <p class="muted" style="font-size:12.5px;line-height:1.55;margin-top:12px">반납하면 다음 예약자(${CARS.S.next})에게 위치와 사진이 공유되고, 담당자 검토로 넘어가요.</p>
+  <div style="display:grid;grid-template-columns:1fr 2fr;gap:8px;margin-top:14px"><button class="btn lg" data-act="closeSheet">취소</button><button class="btn pri lg" data-act="submit">${ic('key','s')}반납하기</button></div></div>`;
+}
+function mDone(){
+  const lt=trip(S.m.lastId);
+  return `<div class="mdone"><div class="big">${ic('check','l')}</div><h2>반납 완료</h2><p>담당자가 확인한 뒤 그룹웨어 운행일지에 등록해요.<br/>따로 연락드리지 않아요.</p></div>
+  <div class="rret"><div class="rc-h"><b>셀토스 12가3456</b><span>${dl(lt.d)} ${lt.t1}~${lt.t2}${lt.reserved?' · 예약 운행':' · 예약 없음'}</span></div>
+    <div class="rc-r"><span>주행</span><b class="num">${km(lt)}km<small>${fmt(lt.start)} → ${fmt(lt.end)}</small></b></div>
+    <div class="rc-r"><span>반납 위치</span><b>${lt.lot||LOT} ${lt.floor||''} ${lt.spot||''}</b></div>
+    <div class="rc-r"><span>주유</span><b>${lt.fuel?won(lt.fuel.amt)+'원':'없음'}</b></div>
+    <div class="rc-r"><span>사용목적 · 목적지</span><b>${lt.purpose} · ${lt.dest}</b></div>
+    <div class="rc-ph">${shotDash(lt.end)}${shotPillar(lt.pspot||lt.spot)}${lt.fuel?shotRcpt(lt.fuel):''}</div></div>
+  <div class="share">${shotPillar(lt.pspot||lt.spot)}<div><b>다음 예약자에게 공유됨</b><span>${CARS.S.next}<br/>반납 위치 ${lt.floor||''} ${lt.spot||''} · 주차 위치 사진</span></div></div>
+  <div class="mfoot" style="display:grid;gap:8px"><button class="btn pri lg block" data-act="mtab" data-v="home">확인</button><button class="btn block" data-act="unresOpen">${ic('clock','s')}예약 없이 이용한 운행 추가</button></div>`;
+}
+
+/* ---------- 탭 화면 ---------- */
 function mTrips(){
   const L=mine();
-  return `<div class="mcard" style="display:flex;gap:10px;align-items:center;font-size:12.5px;color:var(--text2)">${ic('info','s')}<span>접수한 운행은 담당자 확인 → 그룹웨어 등록 순서로 진행돼요.</span></div>
+  return `<div class="mcard" style="display:flex;gap:10px;align-items:center;font-size:12.5px;color:var(--text2)">${ic('info','s')}<span>반납한 운행은 담당자 확인 → 그룹웨어 등록 순서로 진행돼요.</span></div>
   <div class="msec">12월</div>${L.map(t=>`<div class="mrow ${t.status==='none'?'flag':''}" data-act="mtrip" data-v="${t.id}"><div class="d"><b>${t.d}</b><span>${dow(t.d)}</span></div><div class="m"><b>${CARS[t.car].name} · ${t.dest}</b><span>${t.t1}~${t.t2} · ${t.purpose}${t.reserved?'':' · 예약 없음'}</span></div><div class="a"><b class="num">${km(t)!=null?km(t)+'km':'—'}</b><span class="chip ${STAT[t.status][1]}">${STAT[t.status][0]}</span></div></div>`).join('')}`;
 }
 function mPark(){
   const card=car=>{const c=CARS[car],s=carState(car),lt=s.last;const isMine=car==='S';
     return `<div class="mpark ${isMine?'mine':''}"><div class="top"><span class="ic" style="width:36px;height:36px;border-radius:10px;background:${c.bg};color:${c.fg};display:grid;place-items:center">${ic(c.icon)}</span><div><b>${c.name} ${c.plate}</b><span>${c.fuel}${isMine?' · 내가 마지막으로 이용':''}</span></div><span class="chip ${s.st[1]}">${s.st[0]}</span></div>
-    <div class="body">${s.loc?shotPillar(s.loc.spot):shotEmpty('pillar',car==='A'?'운행 중':'접수 전')}<div class="loc"><small>${LOT}</small><strong>${s.loc?`${s.loc.floor} ${s.loc.spot}`:car==='A'?'운행 중':'반납 대기'}</strong><em>${s.loc?`${dl(s.loc.d)} ${s.loc.t2} 반납 · ${s.loc.user}`:car==='A'?'17:00 반납 예정':'반납 사진이 오면 표시돼요'}</em></div></div>
+    <div class="body">${s.loc?shotPillar(s.loc.pspot||s.loc.spot):shotEmpty('pillar',car==='A'?'운행 중':'반납 전')}<div class="loc"><small>${s.loc?(s.loc.lot||LOT):LOT}</small><strong>${s.loc?`${s.loc.floor} · ${s.loc.spot||'번호 없음'}`:car==='A'?'운행 중':'반납 대기'}</strong><em>${s.loc?`${dl(s.loc.d)} ${s.loc.t2} 반납 · ${s.loc.user}`:car==='A'?'17:00 반납 예정':'반납하면 위치가 표시돼요'}</em></div></div>
     <div class="foot">${ic('calendar','s')}다음 예약 <b style="margin-left:2px">${c.next}</b></div></div>`;};
-  return `<div class="note info" style="margin-bottom:12px">${ic('parking')}<div>반납 접수 때 찍은 기둥 사진과 층을 다음 예약자에게 그대로 보여줘요. 차를 찾느라 연락할 일이 없어요.</div></div>${['S','A','B'].map(card).join('')}`;
+  return `<div class="note info" style="margin-bottom:12px">${ic('parking')}<div>반납할 때 고른 층 · 구역 · 번호와 주차 위치 사진을 다음 예약자에게 그대로 보여줘요. 차를 찾느라 연락할 일이 없어요.</div></div>${['S','A','B'].map(card).join('')}`;
 }
 function mMail(){
   return `${S.m.mails.map(m=>`<div class="mail ${m.unread?'unread':''}" data-act="mmail" data-v="${m.id}"><span class="ic" style="${actStyle(m.c)}">${ic(m.ic,'s')}</span><div class="m"><b>${m.t}</b><span>${m.s}</span></div><span class="w">${m.w}</span></div>`).join('')}
@@ -1382,42 +1664,39 @@ function mMail(){
 }
 function mSheetTrip(id){
   const t=trip(id),c=CARS[t.car];
-  return `<div class="grab"></div><div class="sh-h"><b>${c.name} · ${dl(t.d)}</b><button class="icon-btn" data-act="closeSheet" style="width:32px;height:32px">${ic('x','s')}</button></div>
-  <div class="sh-b">${t.end!=null?`<div style="display:flex;gap:8px;margin-bottom:12px;font-size:8px">${shotDash(t.end)}${shotPillar(t.spot)}${t.fuel?shotRcpt(t.fuel):''}</div>`:''}
-  <div class="msum"><div><span>상태</span><b>${STAT[t.status][0]}</b></div><div><span>시간</span><b>${t.t1}~${t.t2}${t.reserved?'':' · 예약 없음'}</b></div><div><span>사용목적 · 목적지</span><b>${t.purpose} · ${t.dest}</b></div><div><span>누계</span><b class="num">${fmt(t.start)} → ${fmt(t.end)}${km(t)!=null?` (${km(t)}km)`:''}</b></div><div><span>주차</span><b>${t.floor?`${t.floor} ${t.spot}`:'—'}</b></div><div><span>주유</span><b>${t.fuel?won(t.fuel.amt)+'원':'없음'}</b></div></div>
-  ${t.status==='none'?`<button class="btn pri block lg" style="margin-top:14px" data-act="startIntake">${ic('camera','s')}지금 접수하기</button>`:''}</div>`;
+  return `<div class="grab"></div><div class="sh-h"><b>${c.name} · ${dl(t.d)}</b><button class="icon-btn" data-act="closeSheet" style="width:32px;height:32px" aria-label="닫기">${ic('x','s')}</button></div>
+  <div class="sh-b">${t.end!=null?`<div style="display:flex;gap:8px;margin-bottom:12px;font-size:8px">${shotDash(t.end)}${shotPillar(t.pspot||t.spot)}${t.fuel?shotRcpt(t.fuel):''}</div>`:''}
+  <div class="msum"><div><span>상태</span><b>${STAT[t.status][0]}</b></div><div><span>시간</span><b>${t.t1}~${t.t2}${t.reserved?'':' · 예약 없음'}</b></div><div><span>사용목적 · 목적지</span><b>${t.purpose} · ${t.dest}</b></div><div><span>누계</span><b class="num">${fmt(t.start)} → ${fmt(t.end)}${km(t)!=null?` (${km(t)}km)`:''}</b></div><div><span>반납 위치</span><b>${t.floor?`${t.lot||LOT} ${t.floor} ${t.spot||''}`:'—'}</b></div><div><span>주유</span><b>${t.fuel?won(t.fuel.amt)+'원':'없음'}</b></div></div>
+  ${t.status==='none'?`<button class="btn pri block lg" style="margin-top:14px" data-act="startReturn">${ic('key','s')}지금 반납하기</button>`:''}</div>`;
 }
 function mSheetUnres(){
   const s15=trip('S15');const U=S.m.unres;
-  if(s15.status==='none')return `<div class="grab"></div><div class="sh-h"><b>예약 없이 이용</b><button class="icon-btn" data-act="closeSheet" style="width:32px;height:32px">${ic('x','s')}</button></div>
-    <div class="sh-b"><div class="note warn">${ic('alert')}<div>이 차량에 아직 접수하지 않은 <b>내 예약(오늘 ${s15.t1}~${s15.t2})</b>이 있어요. 누계가 순서대로 이어지도록 예약 반납부터 접수해 주세요 (BR-15).</div></div>
-    <button class="btn pri block lg" style="margin-top:14px" data-act="startIntake">${ic('camera','s')}예약 반납 접수부터 하기</button></div>`;
+  if(s15.status==='none')return `<div class="grab"></div><div class="sh-h"><b>예약 없이 이용</b><button class="icon-btn" data-act="closeSheet" style="width:32px;height:32px" aria-label="닫기">${ic('x','s')}</button></div>
+    <div class="sh-b"><div class="note warn">${ic('alert')}<div>이 차량에 아직 반납하지 않은 <b>내 예약(오늘 ${s15.t1}~${s15.t2})</b>이 있어요. 누계가 순서대로 이어지도록 예약 반납부터 해 주세요 (BR-15).</div></div>
+    <button class="btn pri block lg" style="margin-top:14px" data-act="startReturn">${ic('key','s')}예약 반납부터 하기</button></div>`;
   const times=[];for(let h=8;h<=16;h++){times.push(String(h).padStart(2,'0')+':00');times.push(String(h).padStart(2,'0')+':30');}
   const okT=x=>x>='14:00'&&x<='16:00';
-  return `<div class="grab"></div><div class="sh-h"><b>예약 없이 이용</b><button class="icon-btn" data-act="closeSheet" style="width:32px;height:32px">${ic('x','s')}</button></div>
-  <div class="sh-b"><p class="muted" style="font-size:12.5px;line-height:1.55;margin-bottom:4px">시연 상황: 같은 날 오후, 예약 없이 셀토스를 다시 쓰고 16:40에 반납했어요. 담당자 화면에는 '예약 없음'으로 표시돼요.</p>
+  return `<div class="grab"></div><div class="sh-h"><b>예약 없이 이용</b><button class="icon-btn" data-act="closeSheet" style="width:32px;height:32px" aria-label="닫기">${ic('x','s')}</button></div>
+  <div class="sh-b"><p class="muted" style="font-size:12.5px;line-height:1.55;margin-bottom:4px">시연 상황: 같은 날 오후, 예약 없이 셀토스를 다시 쓰고 16:40에 반납해요. 담당자 화면에는 '예약 없음'으로 표시돼요.</p>
   <div class="mlabel">시작 시각 <small>30분 단위 · 예약 운행 시간은 선택 불가</small></div>
   <div class="tchips">${times.map(x=>`<button class="${U.t===x?'on':''}" data-act="uT" data-v="${x}" ${okT(x)?'':'disabled'}>${x}</button>`).join('')}</div>
   <div class="mlabel">사용목적</div><div class="ochips">${['현장 점검','협력사 미팅','고객사 방문','기타'].map(p=>`<button class="${U.purpose===p?'on':''}" data-act="uP" data-v="${p}">${p}</button>`).join('')}</div>
   <div class="mlabel">목적지</div><div class="ochips">${['OO구청','고객사 B','협력사 A','직접 입력'].map(p=>`<button class="${U.dest===p?'on':''}" data-act="uD" data-v="${p}">${p}</button>`).join('')}</div>
-  <button class="btn pri block lg" style="margin-top:18px" data-act="unresGo" ${U.t&&U.dest&&U.purpose?'':'disabled'}>다음 · 사진 찍기 ${ic('arrow','s')}</button></div>`;
+  <button class="btn pri block lg" style="margin-top:18px" data-act="unresGo" ${U.t&&U.dest&&U.purpose?'':'disabled'}>다음 · 반납 전 확인 ${ic('arrow','s')}</button></div>`;
 }
-function camSheet(k){
-  const d=intakeData();const L={dash:'계기판',pillar:'주차 기둥',receipt:'주유 영수증'}[k];
-  const shot=k==='dash'?shotDash(d.end):k==='pillar'?shotPillar(d.spot):shotRcpt(d.fuel);
-  const hint={dash:'누계(ODO) 숫자가 프레임 안에 들어오게',pillar:'기둥 번호가 보이게 · 층은 다음 화면에서',receipt:'금액 · 일시 · 승인번호가 보이게'}[k];
-  return `<div class="grab"></div><div class="sh-h"><b>${L} 촬영</b><button class="icon-btn" data-act="closeSheet" style="width:32px;height:32px">${ic('x','s')}</button></div>
-  <div class="sh-b"><div class="cam" id="cam"><div class="hint">${hint}</div>${shot}<div class="frame"></div></div>
-  <button class="shutter" data-act="shoot" data-v="${k}" aria-label="촬영"></button>
-  <p class="muted" style="text-align:center;font-size:11.5px;margin-top:8px">시연: 셔터를 누르면 가상 사진으로 촬영돼요 · 앨범에서 고를 수도 있어요</p></div>`;
+function otherResSheet(){
+  return `<div class="grab"></div><div class="sh-h"><b>셀토스 · 오늘 예약</b><button class="icon-btn" data-act="closeSheet" style="width:32px;height:32px" aria-label="닫기">${ic('x','s')}</button></div><div class="sh-b">
+  <div class="mrow" data-act="closeSheet"><div class="d"><b>09:00</b><span>~13:30</span></div><div class="m"><b>${ME} · 대외 협의</b><span>OO시청 · 내 예약</span></div><div class="a"><span class="chip info">선택됨</span></div></div>
+  <div class="mrow" style="opacity:.5;cursor:default"><div class="d"><b>내일</b><span>09:30</span></div><div class="m"><b>이OO 매니저 · 협력사 미팅</b><span>다른 사람 예약은 고를 수 없어요</span></div></div>
+  <p class="muted" style="font-size:12px;margin-top:12px;line-height:1.5">메일 링크나 차량 QR로 들어오면 시각과 차량으로 내 예약을 자동으로 골라요. 맞는 예약이 없으면 '예약 없이 이용'을 눌러 주세요.</p>
+  <button class="btn block" style="margin-top:10px" data-act="unresOpen">${ic('clock','s')}예약 없이 이용했어요</button></div>`;
 }
 function mSheetMail(id){
   const m=S.m.mails.find(x=>x.id===id);m.unread=false;
-  return `<div class="grab"></div><div class="sh-h"><b>알림</b><button class="icon-btn" data-act="closeSheet" style="width:32px;height:32px">${ic('x','s')}</button></div>
+  return `<div class="grab"></div><div class="sh-h"><b>알림</b><button class="icon-btn" data-act="closeSheet" style="width:32px;height:32px" aria-label="닫기">${ic('x','s')}</button></div>
   <div class="sh-b"><div class="mailv"><div class="mh"><b>${m.t}</b>보낸 사람: 업무차량 운행일지 (자동 발송) · ${m.w}</div><div class="mb">${m.body||m.s}</div></div>
   ${m.act?`<button class="btn pri block lg" style="margin-top:14px" data-act="${m.act}">${m.actL}</button>`:''}</div>`;
 }
-
 /* =========================================================
    Render
 ========================================================= */
@@ -1429,19 +1708,26 @@ function renderWeb(){
   if(S.w.drawer)document.getElementById('drawer').innerHTML=drawerHTML(S.w.drawer);
 }
 function renderMobile(){
+  const m=S.m;
+  if(m.tab==='intake')m.tab='ret';
+  if(m.tab==='ret'&&m.step==='done'){const lt=trip(m.lastId);if(!lt||lt.end==null)m.tab='home';}
+  const flow=m.tab==='ret',cam=flow&&m.step==='cam';
+  const app=document.getElementById('mapp');app.classList.toggle('flow',flow);app.classList.toggle('camon',cam);
+  document.querySelector('.pscreen').classList.toggle('dark',cam);
   document.getElementById('mclock').textContent=S.clock;
   document.getElementById('mhead').innerHTML=mHead();
   document.getElementById('mnav').innerHTML=mNav();
-  const V={home:mHome,intake:mIntake,trips:mTrips,park:mPark,mail:mMail}[S.m.tab];
+  const V=flow?({check:mCheck,cam:mCam,loc:mLoc,info:mInfo,done:mDone}[m.step]||mCheck):({home:mHome,trips:mTrips,park:mPark,mail:mMail}[m.tab]||mHome);
   document.getElementById('mview').innerHTML=V();
   document.getElementById('mguide').innerHTML=[
-    ['g_qr','QR로 진입','차량 QR → 오늘 내 예약 자동 선택'],
-    ['g_photo','사진 촬영 · 자동 판독','계기판 · 기둥 필수, 영수증은 주유 시'],
-    ['g_info','층 · 목적 1탭 → 접수','층만 고르면 접수 완료'],
-    ['g_park','다음 예약자 주차 위치','반납 위치를 그대로 공유'],
+    ['g_home','이용 중인 차량 → 반납하기','메일 링크 · 차량 QR로 바로 열림'],
+    ['g_check','반납 전 확인','소지품 · 등 · 문 · 키 + 주유 여부'],
+    ['g_cam','가이드 촬영','계기판 → 주차 위치 → 영수증(주유 시)'],
+    ['g_loc','반납 위치 선택','층 · 구역 · 번호는 직접 고르고 입력'],
+    ['g_info','운행 정보 확인 → 반납','읽은 누계 확인 · 목적지 1탭'],
     ['g_unres','예약 없이 이용 (BR-23)','시작 시각 30분 단위 + 목적지'],
   ].map(([k,t,d],i)=>`<div data-act="${k}"><i>${i+1}</i><span><b>${t}</b>${d}</span></div>`).join('');
-  document.getElementById('mguide2').innerHTML=`<div data-act="mode" data-v="web"><i>→</i><span><b>웹 화면으로 전환</b>담당자 시점에서 반영 결과 확인</span></div><div data-act="g_mail"><i>✉</i><span><b>리마인드 메일 보기</b>예약 종료 +30분 · 익일 09:00</span></div>`;
+  document.getElementById('mguide2').innerHTML=`<div data-act="mode" data-v="web"><i>→</i><span><b>웹 화면으로 전환</b>담당자 시점에서 반영 결과 확인</span></div><div data-act="g_park"><i>P</i><span><b>다음 예약자 화면</b>반납 위치 · 사진 공유</span></div><div data-act="g_mail"><i>✉</i><span><b>리마인드 메일 보기</b>예약 종료 +30분 · 익일 09:00</span></div>`;
 }
 function render(){renderWeb();renderMobile();}
 function rerenderKeepScroll(){const w=document.getElementById('wview'),m=document.getElementById('mview');const a=w.scrollTop,b=m.scrollTop;render();w.scrollTop=a;m.scrollTop=b;}
@@ -1461,31 +1747,31 @@ function openSheet(html){const sh=document.getElementById('sheet');sh.innerHTML=
 function closeSheet(){document.getElementById('sheet').classList.remove('show');document.getElementById('sheetBg').classList.remove('show');}
 function mGo(tab){S.m.tab=tab;closeSheet();renderMobile();document.getElementById('mview').scrollTop=0;}
 function ensureMobile(el){if(S.mode!=='mobile'&&el&&el.closest('.m-guide'))setMode('mobile');}
-function resetIntake(ctx){S.m.ctx=ctx;S.m.step='qr';S.m.ph={dash:0,pillar:0,receipt:0};S.m.floor=null;S.m.via='없음';
-  if(ctx.type==='res'){const t=trip(ctx.id);S.m.purpose=t.purpose;S.m.dest=t.dest;S.m.fuelOn=true;}else{S.m.purpose=S.m.unres.purpose;S.m.dest=S.m.unres.dest;S.m.fuelOn=false;}}
-function autoPhotos(){S.m.ph={dash:2,pillar:2,receipt:S.m.fuelOn?2:0};}
 function confirmTrip(t,memo){
   t.status='done';t.doneAt='12/15 '+S.clock;if(memo)t.memo=memo;
   log('ucheck','human',`${CARS[t.car].name} ${dl(t.d)} ${t.user} 운행 확정${memo?' · 메모: '+memo:''}`);
   if(t.user===ME)mmail({ic:'checkc',c:'ok',t:`${dl(t.d)} 셀토스 운행이 확정됐어요`,s:'담당자 확인 완료 · 그룹웨어 등록 대기'});
 }
 function submitIntake(){
-  const d=intakeData();const ctx=S.m.ctx;
-  const steps=['사진 업로드 (비공개 저장소)','사진 판독 · 도착누계 · 기둥 · 영수증','규칙 검증 (BR-01 · 04 · 14 · 15)','담당자 검토 대기로 등록','다음 예약자에게 주차 위치 공유'];
-  openSheet(`<div class="grab"></div><div class="sh-h"><b>접수 중</b></div><div class="sh-b"><div class="mprog" id="mprog">${steps.map(s=>`<div><span class="ck">${ic('check','s')}</span>${s}</div>`).join('')}</div><div id="mupres"></div></div>`);
-  document.querySelectorAll('#mprog div').forEach((el,i)=>setTimeout(()=>el.classList.add('on'),300+i*420));
+  const d=intakeData();const ctx=S.m.ctx;const L=S.m.loc;const sp=spotOf(L);const end=endOdo();
+  const flags=[];if(L.lot===LOT&&sp&&d.pspot&&sp!==d.pspot)flags.push('loc');if(S.m.odo!=null)flags.push('odo');
+  const steps=['사진 업로드 (비공개 저장소)','사진 판독 · 도착누계'+(S.m.fuelOn?' · 영수증':''),'반납 위치 기록 (운행자 입력) · 사진 대조','규칙 검증 (BR-01 · 04 · 14 · 15)','담당자 검토 대기로 등록','다음 예약자에게 위치 · 사진 공유'];
+  openSheet(`<div class="grab"></div><div class="sh-h"><b>반납 처리 중</b></div><div class="sh-b"><div class="mprog" id="mprog">${steps.map(s=>`<div><span class="ck">${ic('check','s')}</span>${s}</div>`).join('')}</div></div>`);
+  document.querySelectorAll('#mprog div').forEach((el,i)=>setTimeout(()=>el.classList.add('on'),300+i*380));
   setTimeout(()=>{
-    let t;
+    let t;const base={end,lot:L.lot,floor:L.floor,spot:sp,pspot:d.pspot,odoRead:S.m.odo!=null?d.end:null,fuel:S.m.fuelOn?d.fuel:null,purpose:S.m.purpose,dest:S.m.dest,via:S.m.via==='없음'?'':S.m.via,status:'review',sub:S.clock,conf:98};
+    const nP=1+1+(S.m.fuelOn?1:0);
     if(ctx.type==='res'){t=trip(ctx.id);const resub=t.status==='fix';
-      Object.assign(t,{end:d.end,floor:S.m.floor,spot:d.spot,fuel:S.m.fuelOn?d.fuel:null,purpose:S.m.purpose,dest:S.m.dest,via:S.m.via==='없음'?'':S.m.via,status:'review',sub:S.clock,conf:98,flags:[]});
-      log('camera','ai',`WF-01 접수 ${resub?'재처리':'후처리'} · 셀토스 ${ME} · 판독 ${S.m.fuelOn?3:2}/${S.m.fuelOn?3:2}, 규칙 통과`);
-      if(!resub)log('pin','db',`주차 위치 공유 · 셀토스 ${S.m.floor} ${d.spot} → 다음 예약자 ${CARS.S.next.split(' ').slice(-2).join(' ')}`);
-    }else{S.unresN++;t={id:'SU'+S.unresN,car:'S',d:15,t1:S.m.unres.t,t2:S.clock,user:ME,purpose:S.m.purpose,dest:S.m.dest,via:'',exp:d.exp,start:d.start,end:d.end,floor:S.m.floor,spot:d.spot,fuel:S.m.fuelOn?d.fuel:null,status:'review',reserved:false,sub:S.clock,conf:97,flags:['unres']};
-      S.trips.push(t);log('camera','ai',`WF-01 접수 후처리 · 셀토스 ${ME} · 예약 없음(BR-23) · ${t.t1}~${t.t2}`);}
-    S.m.lastId=t.id;mmail({ic:'checkc',c:'ok',t:`셀토스 반납 접수 완료${t.reserved?'':' (예약 없음)'}`,s:`담당자 확인 후 일지에 등록돼요 · 주차 위치 ${t.floor} ${t.spot} 공유됨`,unread:false});
+      Object.assign(t,base,{flags});
+      log('camera','ai',`WF-01 반납 ${resub?'재처리':'후처리'} · 셀토스 ${ME} · 사진 ${nP}장 · 위치 ${L.floor||''} ${sp||''} (운행자 입력)${flags.includes('loc')?' · 사진 대조 다름':''}`);
+      if(!resub)log('pin','db',`반납 위치 공유 · 셀토스 ${L.floor||''} ${sp||''} + 사진 → 다음 예약자 ${CARS.S.next.split(' ').slice(-2).join(' ')}`);
+    }else{S.unresN++;t=Object.assign({id:'SU'+S.unresN,car:'S',d:15,t1:S.m.unres.t,t2:S.clock,user:ME,exp:d.exp,start:d.start,reserved:false},base,{conf:97,flags:['unres'].concat(flags)});
+      S.trips.push(t);log('camera','ai',`WF-01 반납 후처리 · 셀토스 ${ME} · 예약 없음(BR-23) · ${t.t1}~${t.t2}`);}
+    S.m.lastId=t.id;S.m.started=false;
+    mmail({ic:'checkc',c:'ok',t:`셀토스 반납 완료${t.reserved?'':' (예약 없음)'}`,s:`담당자 확인 후 일지에 등록돼요 · 반납 위치 ${t.floor||''} ${t.spot||''} 공유됨`,unread:false});
     closeSheet();S.m.step='done';rerenderKeepScroll();document.getElementById('mview').scrollTop=0;
-    toast('접수했습니다 · 담당자 웹 화면 검토 대기에 바로 반영됐습니다');
-  },300+steps.length*420+150);
+    toast('반납했습니다 · 담당자 웹 화면 검토 대기에 바로 반영됐습니다');
+  },300+steps.length*380+150);
 }
 function runCheck(){
   const c=counts();const s15=trip('S15');const send1=s15.status==='none'&&s15.rem.stage===0;
@@ -1512,7 +1798,7 @@ function runCheck(){
   setTimeout(()=>{
     S.checked=true;if(S.clock<'14:00')S.clock='14:00';
     if(send1){s15.rem.stage=1;noti({to:ME,car:'S',trip:'12/15 09:00~13:30',kind:'1차 리마인드'});
-      mmail({ic:'mail',c:'rule',t:'[업무차량] 셀토스 반납 접수를 부탁드려요 (1차)',s:'예약 09:00~13:30 · 사진 두 장이면 끝나요',body:`${ME}님, 오늘 09:00~13:30 셀토스 예약이 끝났어요.<br/>아래 버튼을 눌러 <b>계기판 · 주차 기둥 사진</b>만 올려 주세요. 주유했다면 영수증도 함께요.<br/><br/>· 접수하면 다음 예약자에게 주차 위치가 공유돼요<br/>· 밤 9시~아침 8시에는 알림을 보내지 않아요`,act:'startIntake',actL:'반납 접수 열기'});
+      mmail({ic:'mail',c:'rule',t:'[업무차량] 셀토스 반납 접수를 부탁드려요 (1차)',s:'예약 09:00~13:30 · 사진 찍고 위치만 고르면 끝나요',body:`${ME}님, 오늘 09:00~13:30 셀토스 예약이 끝났어요.<br/>아래 버튼을 눌러 반납해 주세요. 안내대로 <b>계기판 · 주차 위치 사진</b>을 찍고 <b>층 · 구역</b>만 고르면 끝나요. 주유했다면 영수증도 함께요.<br/><br/>· 반납하면 다음 예약자에게 반납 위치와 사진이 공유돼요<br/>· 밤 9시~아침 8시에는 알림을 보내지 않아요`,act:'startReturn',actL:'반납하기 열기'});
       log('mail','rule','WF-03 1차 메일 · 셀토스 '+ME+' (예약 종료 +30분)');}
     else log('workflow','rule','WF-03 정기 점검 · 추가 발송 없음');
     rerenderKeepScroll();
@@ -1520,8 +1806,8 @@ function runCheck(){
 }
 function fixModal(id){
   const t=trip(id),c=CARS[t.car];
-  const R=['계기판 사진 다시 찍기','주차 기둥 사진 다시 찍기','영수증 확인','운행 내용 확인 (누계 공백)'];
-  const def=t.flags.includes('gap')?3:t.flags.includes('fuel')?2:t.flags.includes('pillar')?1:0;
+  const R=['계기판 사진 다시 찍기','주차 위치 다시 확인','영수증 확인','운행 내용 확인 (누계 공백)'];
+  const def=t.flags.includes('gap')?3:t.flags.includes('fuel')?2:t.flags.includes('loc')?1:t.flags.includes('odo')?0:0;
   openModal(`<div class="mdl"><div class="mc-h"><h3>보완 요청 메일 <span class="wf-id" style="margin-left:6px">WF-02</span></h3><button class="icon-btn" data-act="closeModal" style="width:32px;height:32px">${ic('x','s')}</button></div><div class="mc-b">
   <div class="kv" style="margin-top:0"><div><span>받는 사람</span><b>${t.user}</b></div><div><span>운행</span><b>${c.name} ${dl(t.d)} ${t.t1}~${t.t2}</b></div><div><span>채널</span><b>회사 메일</b></div></div>
   <div class="sec-t" style="margin-top:16px">요청 항목 (여러 개 선택 가능)</div>
@@ -1557,7 +1843,7 @@ document.addEventListener('click',e=>{
     case 'copyAll':{const t=trip(v);const F=helperFields(t);copyText(F.map(x=>x[2]).join('\t'));S.w.copied[v]={};F.forEach((x,i)=>{if(x[2])S.w.copied[v][i]=1;});rerenderKeepScroll();toast('11개 항목을 탭으로 구분해 복사했습니다');break;}
     case 'registered':{const t=trip(v);t.status='reg';t.regAt='12/15';log('checkc','ok',`그룹웨어 등록 완료 · ${CARS[t.car].name} ${dl(t.d)} ${t.user}`);noti({to:t.user,car:t.car,trip:`${dl(t.d)} ${t.t1}~${t.t2}`,kind:'등록 완료 알림'});
       if(t.user===ME)mmail({ic:'checkc',c:'ok',t:`${dl(t.d)} 셀토스 운행일지 등록 완료`,s:'그룹웨어 운행일지에 등록됐어요'});S.w.regSel=null;rerenderKeepScroll();toast('그룹웨어 저장 완료로 표시했습니다 · 운행자에게 완료 알림');break;}
-    case 'remind':{const t=trip(v);noti({to:t.user,car:t.car,trip:`${dl(t.d)} ${t.t1}~${t.t2}`,kind:'수동 리마인드'});log('mail','rule',`리마인드 재발송 · ${t.user}`);if(t.user===ME)mmail({ic:'mail',c:'rule',t:'[업무차량] 셀토스 반납 접수를 부탁드려요',s:'담당자가 다시 보낸 알림이에요',act:'startIntake',actL:'반납 접수 열기'});rerenderKeepScroll();toast(`${t.user}에게 리마인드 메일을 다시 보냈습니다`);break;}
+    case 'remind':{const t=trip(v);noti({to:t.user,car:t.car,trip:`${dl(t.d)} ${t.t1}~${t.t2}`,kind:'수동 리마인드'});log('mail','rule',`리마인드 재발송 · ${t.user}`);if(t.user===ME)mmail({ic:'mail',c:'rule',t:'[업무차량] 셀토스 반납 접수를 부탁드려요',s:'담당자가 다시 보낸 알림이에요',act:'startReturn',actL:'반납하기 열기'});rerenderKeepScroll();toast(`${t.user}에게 리마인드 메일을 다시 보냈습니다`);break;}
     case 'contact':{const t=trip(v);t.rem.contacted=true;S.contacts++;log('phone','human',`담당자 직접 연락 · ${t.user} (${CARS[t.car].name} ${dl(t.d)})`);rerenderKeepScroll();toast(`직접 연락을 기록했습니다 · 이번 달 연락 ${S.contacts}건`);break;}
     case 'exSel':{const [id,k]=v.split('|');S.w.exSel=id+k;if(S.w.view!=='except'){S.w.view='except';closeDrawer();}renderWeb();break;}
     case 'fixReq':fixModal(v);break;
@@ -1568,37 +1854,75 @@ document.addEventListener('click',e=>{
       closeModal();closeDrawer();rerenderKeepScroll();toast(`${t.user}에게 보완 요청 메일을 보냈습니다`);break;}
     case 'toast':toast(v);break;
     /* mobile */
-    case 'mtab':ensureMobile(el);if(v==='intake'&&S.m.step==='done'&&S.m.ctx.type==='res'&&['none','fix'].includes(trip('S15').status))resetIntake({type:'res',id:'S15'});mGo(v);break;
-    case 'startIntake':ensureMobile(el);closeModal();if(trip('S15').status!=='none'){mGo('intake');break;}resetIntake({type:'res',id:'S15'});mGo('intake');break;
-    case 'startResub':ensureMobile(el);resetIntake({type:'res',id:'S15'});S.m.step='photo';S.m.ph={dash:0,pillar:2,receipt:2};mGo('intake');toast('보완할 사진만 다시 찍으면 돼요');break;
-    case 'mstep':S.m.step=v;renderMobile();document.getElementById('mview').scrollTop=0;break;
-    case 'cam':openSheet(camSheet(v));break;
-    case 'shoot':{const cam=document.getElementById('cam');if(cam)cam.classList.add('flash');setTimeout(()=>{closeSheet();S.m.ph[v]=1;rerenderKeepScroll();
-      setTimeout(()=>{S.m.ph[v]=2;rerenderKeepScroll();},900);},320);break;}
-    case 'fuelTgl':S.m.fuelOn=!S.m.fuelOn;if(!S.m.fuelOn)S.m.ph.receipt=0;rerenderKeepScroll();break;
-    case 'floor':S.m.floor=v;rerenderKeepScroll();break;
+    case 'mtab':ensureMobile(el);mGo(v);break;
+    case 'startReturn':case 'qrStart':{ensureMobile(el);closeModal();
+      if(trip('S15').status!=='none'){mGo('home');toast('이미 반납한 예약이에요');break;}
+      if(!(S.m.started&&S.m.ctx.type==='res'&&S.m.step!=='done'))resetFlow({type:'res',id:'S15'});
+      mGo('ret');if(a==='qrStart')toast('차량 QR 인식 · 셀토스 12가3456 → 오늘 내 예약을 자동으로 골랐어요');break;}
+    case 'startResub':{ensureMobile(el);closeModal();const t=trip('S15');if(t.status!=='fix'){mGo('home');break;}
+      const w=(t.fixWhat||[]).join(' ');resetFlow({type:'res',id:'S15'});
+      const only=[];if(/계기판/.test(w))only.push('dash');if(/주차|위치/.test(w))only.push('park');if(/영수증/.test(w)&&t.fuel)only.push('receipt');
+      S.m.fuelOn=!!t.fuel;S.m.chk=[1,1,1,1];S.m.shots={dash:2,park:2,receipt:t.fuel?2:0};only.forEach(k=>S.m.shots[k]=0);
+      S.m.loc={lot:t.lot||LOT,floor:/주차|위치/.test(w)?null:t.floor,zone:/주차|위치/.test(w)?null:(t.spot?t.spot[0]:null),num:/주차|위치/.test(w)?'':(t.spot?t.spot.slice(2):'')};
+      S.m.purpose=t.purpose;S.m.dest=t.dest;
+      if(only.length){S.m.only=only;S.m.ci=0;S.m.cst='live';S.m.step='cam';}else S.m.step='info';
+      mGo('ret');toast('요청받은 항목만 다시 하면 돼요');break;}
+    case 'fback':{const st=S.m.step;
+      if(st==='check'){mGo('home');break;}
+      if(st==='loc'){if(S.m.only&&!S.m.only.includes('park')){S.m.step='cam';S.m.ci=kinds().length-1;S.m.cst='preview';}else{S.m.step='cam';S.m.ci=kinds().length-1;S.m.cst='preview';}}
+      else if(st==='info')S.m.step='loc';
+      renderMobile();document.getElementById('mview').scrollTop=0;break;}
+    case 'fclose':mGo('home');if(S.m.step!=='done'&&S.m.started)toast('진행 중인 반납은 저장돼요 · 홈에서 이어서 할 수 있어요');break;
+    case 'chk':S.m.chk[+v]=S.m.chk[+v]?0:1;rerenderKeepScroll();break;
+    case 'fuelTgl':S.m.fuelOn=!S.m.fuelOn;if(!S.m.fuelOn)S.m.shots.receipt=0;rerenderKeepScroll();break;
+    case 'fnext':{const i=FSTEPS.indexOf(S.m.step);const nx=FSTEPS[i+1];
+      if(nx==='cam'){const K=kinds();const f=K.findIndex(k=>S.m.shots[k]!==2);if(f<0){S.m.step='loc';}else{S.m.ci=f;S.m.cst='live';S.m.step='cam';}}
+      else S.m.step=nx;
+      renderMobile();document.getElementById('mview').scrollTop=0;break;}
+    case 'fgo':S.m.step=v;renderMobile();document.getElementById('mview').scrollTop=0;break;
+    case 'shoot':{if(S.m.cst!=='live')break;const cam=document.getElementById('cam');if(cam)cam.classList.add('flash');
+      if(v==='album')toast('앨범에서 고른 사진도 같은 방식으로 확인해요');
+      setTimeout(()=>{if(S.m.step!=='cam')return;S.m.cst='reading';renderMobile();
+        setTimeout(()=>{if(S.m.step!=='cam'||S.m.cst!=='reading')return;S.m.cst='preview';renderMobile();},850);},300);break;}
+    case 'retake':S.m.cst='live';renderMobile();break;
+    case 'useShot':{const K=kinds();S.m.shots[K[S.m.ci]]=2;if(K[S.m.ci]==='dash')S.m.odo=null;
+      const nx=K.findIndex(x=>S.m.shots[x]!==2);
+      if(nx<0){S.m.step='loc';S.m.cst='live';}else{S.m.ci=nx;S.m.cst='live';}
+      renderMobile();document.getElementById('mview').scrollTop=0;break;}
+    case 'camGo':S.m.ci=+v;S.m.cst=S.m.shots[kinds()[+v]]===2?'preview':'live';renderMobile();break;
+    case 'camClose':if(S.m.only){mGo('home');toast('보완은 홈에서 이어서 할 수 있어요');}else{S.m.step='check';renderMobile();}break;
+    case 'camRe':{if(S.m.only&&!S.m.only.includes(v))S.m.only.push(v);const K=kinds();const j=K.indexOf(v);if(j<0)break;S.m.shots[v]=0;S.m.ci=j;S.m.cst='live';S.m.step='cam';renderMobile();break;}
+    case 'lot':if(v==='other'){const n=prompt('주차한 곳을 입력하세요','OO빌딩 주차장');if(n)S.m.loc.lot=n;}else S.m.loc.lot=LOT;rerenderKeepScroll();break;
+    case 'floor':S.m.loc.floor=v;rerenderKeepScroll();break;
+    case 'zone':S.m.loc.zone=v;rerenderKeepScroll();break;
+    case 'numOpen':openSheet(numSheet());break;
+    case 'kp':{const L=S.m.loc;if(v==='del')L.num=L.num.slice(0,-1);else if(v==='clr')L.num='';else if(L.num.length<3)L.num+=v;document.getElementById('sheet').innerHTML=numSheet();rerenderKeepScroll();break;}
+    case 'odoEdit':{const d=intakeData();const n=prompt('도착누계(km)를 숫자로 입력하세요\n계기판 사진에서 읽은 값: '+fmt(d.end)+' km',String(endOdo()));if(n===null)break;
+      const x=parseInt(String(n).replace(/[^0-9]/g,''),10);if(!x||x<d.start){toast('출발누계('+fmt(d.start)+' km)보다 커야 해요');break;}
+      S.m.odo=x===d.end?null:x;rerenderKeepScroll();if(S.m.odo!=null)toast('고친 값으로 접수돼요 · 담당자 화면에 사진 판독값과 함께 표시돼요');break;}
     case 'purpose':S.m.purpose=v;rerenderKeepScroll();break;
     case 'dest':if(v==='직접 입력'){const n=prompt('목적지를 입력하세요','OO산업단지');if(n){S.m.dest=n;}}else S.m.dest=v;rerenderKeepScroll();break;
     case 'via':if(v==='추가'){const n=prompt('경유지를 입력하세요','협력사 A');if(n)S.m.via=n;}else S.m.via='없음';rerenderKeepScroll();break;
+    case 'retConfirm':openSheet(confirmSheet());break;
     case 'submit':submitIntake();break;
-    case 'otherRes':openSheet(`<div class="grab"></div><div class="sh-h"><b>셀토스 · 오늘 예약</b><button class="icon-btn" data-act="closeSheet" style="width:32px;height:32px">${ic('x','s')}</button></div><div class="sh-b">
-      <div class="mrow" data-act="closeSheet"><div class="d"><b>09:00</b><span>~13:30</span></div><div class="m"><b>${ME} · 대외 협의</b><span>OO시청 · 내 예약</span></div><div class="a"><span class="chip info">선택됨</span></div></div>
-      <div class="mrow" style="opacity:.5;cursor:default"><div class="d"><b>내일</b><span>09:30</span></div><div class="m"><b>이OO 매니저 · 협력사 미팅</b><span>다른 사람 예약은 고를 수 없어요</span></div></div>
-      <p class="muted" style="font-size:12px;margin-top:12px;line-height:1.5">QR을 찍은 시각과 차량으로 내 예약을 자동으로 골라요. 맞는 예약이 없으면 '예약 없이 이용'을 눌러 주세요.</p></div>`);break;
+    case 'otherRes':openSheet(otherResSheet());break;
     case 'unresOpen':ensureMobile(el);if(S.mode==='mobile'||el.closest('.mapp'))openSheet(mSheetUnres());break;
     case 'uT':S.m.unres.t=v;openSheet(mSheetUnres());break;
     case 'uP':S.m.unres.purpose=v;openSheet(mSheetUnres());break;
     case 'uD':{let d=v;if(v==='직접 입력'){d=prompt('목적지를 입력하세요','OO산업단지');if(!d)break;}S.m.unres.dest=d;openSheet(mSheetUnres());break;}
-    case 'unresGo':S.clock='16:40';resetIntake({type:'unres'});mGo('intake');rerenderKeepScroll();break;
+    case 'unresGo':S.clock='16:40';resetFlow({type:'unres'});mGo('ret');rerenderKeepScroll();break;
     case 'mtrip':openSheet(mSheetTrip(v));break;
     case 'mmail':openSheet(mSheetMail(v));renderMobile();break;
     case 'closeSheet':closeSheet();break;
     /* guide shortcuts */
-    case 'g_qr':ensureMobile(el);if(trip('S15').status==='none'||S.m.step!=='done'){if(S.m.ctx.type!=='res'||S.m.step==='done')resetIntake({type:'res',id:'S15'});S.m.step='qr';}mGo('intake');break;
-    case 'g_photo':ensureMobile(el);if(S.m.step==='done'){if(trip('S15').status!=='none'){toast('이미 접수한 예약이에요 · 시연 초기화 후 다시 볼 수 있어요');mGo('intake');break;}resetIntake({type:'res',id:'S15'});}S.m.step='photo';mGo('intake');break;
-    case 'g_info':ensureMobile(el);if(S.m.step==='done'){if(trip('S15').status!=='none'){toast('이미 접수한 예약이에요 · 시연 초기화 후 다시 볼 수 있어요');mGo('intake');break;}resetIntake({type:'res',id:'S15'});}if(S.m.ph.dash!==2||S.m.ph.pillar!==2)autoPhotos();S.m.step='info';mGo('intake');break;
+    case 'g_home':ensureMobile(el);mGo('home');break;
+    case 'g_check':case 'g_cam':case 'g_loc':case 'g_info':{ensureMobile(el);const st={g_check:'check',g_cam:'cam',g_loc:'loc',g_info:'info'}[a];
+      if(trip('S15').status!=='none'){toast('이미 반납한 예약이에요 · 시연 초기화 후 다시 볼 수 있어요');mGo('home');break;}
+      if(!(S.m.started&&S.m.ctx.type==='res'&&!S.m.only))resetFlow({type:'res',id:'S15'});
+      autoFill(st);S.m.step=st;if(st==='cam'){const K=kinds();const f=K.findIndex(k=>S.m.shots[k]!==2);S.m.ci=f<0?0:f;S.m.cst='live';}
+      mGo('ret');break;}
     case 'g_park':ensureMobile(el);mGo('park');break;
-    case 'g_unres':ensureMobile(el);mGo(S.m.tab);openSheet(mSheetUnres());break;
+    case 'g_unres':ensureMobile(el);mGo(S.m.tab==='ret'?'home':S.m.tab);openSheet(mSheetUnres());break;
     case 'g_mail':ensureMobile(el);mGo('mail');break;
   }
 });
@@ -1608,10 +1932,12 @@ document.addEventListener('keydown',e=>{if(e.target.matches('input,select,textar
 document.getElementById('modal').addEventListener('click',e=>{if(e.target.id==='modal')closeModal();});
 function fitPhone(){const w=document.getElementById('pwrap');if(!w||window.innerWidth<=600)return;const h=window.innerHeight-56-40;const s=Math.min(1,h/852);w.style.transform=`scale(${s})`;w.style.margin=`${-(852*(1-s))/2}px ${-(398*(1-s))/2}px`;}
 window.addEventListener('resize',fitPhone);
-/* URL 파라미터: ?mode=mobile&view=review&tab=intake&step=photo&row=A14a (스크린샷 · 바로가기용) */
+/* URL 파라미터: ?mode=mobile&tab=ret&step=cam&cst=preview · ?view=review&row=A14a (스크린샷 · 바로가기용) */
 (function(){const p=new URLSearchParams(location.search);
-  if(p.get('view'))S.w.view=p.get('view');if(p.get('tab'))S.m.tab=p.get('tab');
-  if(p.get('step')){S.m.step=p.get('step');if(['info'].includes(S.m.step))autoPhotos();}
+  if(p.get('view'))S.w.view=p.get('view');
+  const tab=p.get('tab');if(tab)S.m.tab=tab==='intake'?'ret':tab;
+  if(S.m.tab==='ret'){resetFlow({type:'res',id:'S15'});const st=FSTEPS.includes(p.get('step'))?p.get('step'):'check';autoFill(st);S.m.step=st;
+    if(st==='cam'){const K=kinds();const ci=+(p.get('ci')||0);S.m.ci=Math.min(ci,K.length-1);for(let j=0;j<S.m.ci;j++)S.m.shots[K[j]]=2;S.m.shots[K[S.m.ci]]=0;for(let j=S.m.ci+1;j<K.length;j++)S.m.shots[K[j]]=0;S.m.cst=p.get('cst')||'live';}}
   render();setMode(p.get('mode')==='mobile'?'mobile':'web');if(p.get('row'))openDrawer(p.get('row'));})();
 
 </script>
