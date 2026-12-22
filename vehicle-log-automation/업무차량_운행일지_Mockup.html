@@ -863,6 +863,41 @@ td.c,th.c{text-align:center}
 .tsum .odo3 em.ed{color:var(--warn-t);font-weight:700}
 .tsum .odo3 .ar{display:flex;flex-direction:column;align-items:center;color:var(--primary);gap:2px}
 .tsum .odo3 .ar b{font-size:13px;color:var(--primary-t);margin:0}
+.tsum .cx{display:grid;grid-template-columns:1fr 1fr 1fr;border-top:1px solid var(--line2);background:#fff}
+.tsum .cx>div{padding:11px 6px;text-align:center;border-left:1px solid var(--line2)}
+.tsum .cx>div:first-child{border-left:0}
+.tsum .cx span{display:block;font-size:11px;color:var(--muted);font-weight:700}
+.tsum .cx b{display:block;font-size:16px;font-weight:900;letter-spacing:-.02em;margin-top:2px;white-space:nowrap}
+.tsum .cx em{display:block;font-style:normal;font-size:10.5px;color:var(--muted);margin-top:2px}
+.tsum .cx .e b{color:var(--muted)}
+.tsum .cx .d.ok{background:var(--ok-s)} .tsum .cx .d.ok b,.tsum .cx .d.ok em{color:var(--ok-t)}
+.tsum .cx .d.over{background:var(--warn-s)} .tsum .cx .d.over b,.tsum .cx .d.over em{color:var(--warn-t)}
+.gapc{border:1px solid #FEDF89;background:var(--warn-s);border-radius:16px;padding:14px;margin-top:12px}
+.gapc>b{display:block;font-size:14.5px;font-weight:800;color:var(--warn-t)}
+.gapc>p{font-size:12.5px;line-height:1.55;color:var(--text2);margin:4px 0 10px}
+.gapc .g2x{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:8px}
+.gapc .g2x .btn{background:#fff;padding:0 8px}
+.expb{display:flex;align-items:stretch;gap:6px;margin-top:10px}
+.expb>div{flex:1;min-width:0;text-align:center;border-radius:12px;background:#fff;border:1px solid var(--line);padding:9px 4px}
+.expb>i{font-style:normal;font-weight:800;color:var(--muted);align-self:center}
+.expb span{display:block;font-size:11px;color:var(--muted);font-weight:700}
+.expb b{display:block;font-size:16px;font-weight:900;letter-spacing:-.02em;margin-top:2px}
+.expb .on{border:1.5px dashed var(--primary);background:#F5F8FF} .expb .on b{color:var(--primary-t)}
+.exph{font-size:12px;line-height:1.5;color:var(--muted);margin-top:8px}
+.dcmp{display:grid;grid-template-columns:repeat(3,1fr);gap:0 28px}
+.dcmp .dc{display:grid;grid-template-columns:104px 1fr auto;gap:12px;align-items:center;padding:12px 0;border-top:1px solid var(--line2);cursor:pointer;min-width:0}
+.dcmp .dc:nth-child(-n+3){border-top:0}
+.dcmp .dn b{display:block;font-size:13px;font-weight:800;white-space:nowrap} .dcmp .dn span{display:block;font-size:11.5px;color:var(--muted);margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.dcmp .bars{min-width:0} .dcmp .bl2{display:flex;align-items:center;gap:6px;height:16px;font-size:11px;color:var(--muted);white-space:nowrap}
+.dcmp .bl2 i{display:block;height:8px;border-radius:4px;background:#C4CAD6;flex:none} .dcmp .bl2 i.ac{background:var(--ok)} .dcmp .bl2 i.ov{background:var(--warn)}
+.dcmp .bl2 b{color:var(--text)}
+.dleg{display:flex;gap:14px;font-size:12px;color:var(--muted);align-items:center} .dleg i{display:inline-block;width:14px;height:8px;border-radius:4px;margin-right:5px;background:#C4CAD6} .dleg i.ac{background:var(--ok)}
+@media (max-width:1240px){.dcmp{grid-template-columns:repeat(2,1fr)} .dcmp .dc:nth-child(3){border-top:1px solid var(--line2)}}
+@media (max-width:760px){.dcmp{grid-template-columns:1fr} .dcmp .dc:nth-child(2){border-top:1px solid var(--line2)}}
+.segb{display:flex;border-radius:12px;overflow:hidden;margin:8px 0 6px}
+.segb>div{padding:12px 10px;text-align:center;min-width:0} .segb b{display:block;font-size:15px;font-weight:900} .segb span{display:block;font-size:11.5px;margin-top:2px}
+.segb .es{background:#F0EBFF;color:#5925DC;border:1.5px dashed #9B8AFB;border-radius:12px 0 0 12px} .segb .ac{background:var(--ok);color:#fff}
+.segt{display:flex;justify-content:space-between;font-size:12px;font-weight:700;color:var(--text2)}
 .tsum .tr{display:flex;align-items:center;gap:10px;padding:11px 14px;border-top:1px solid var(--line2);font-size:13px}
 .tsum .tr>span{display:flex;align-items:center;gap:6px;color:var(--muted);width:84px;flex:none}
 .tsum .tr b{flex:1;font-weight:800;min-width:0}
@@ -1410,6 +1445,13 @@ const won=n=>n.toLocaleString('ko-KR');
 const pad6=n=>String(n).padStart(6,'0');
 const SPOTS=[['B3','C-12'],['B2','B-11'],['B1','D-07'],['B2','C-08'],['B3','A-02'],['B1','C-03'],['B2','A-09']];
 const DESTS=[['OO연수원',54,'외부 교육 인솔'],['협력사 A',38,'협력사 미팅'],['OO물류센터',46,'물품 운반'],['OO시청',48,'대외 협의'],['고객사 B',62,'고객사 방문'],['OO역',22,'임직원 수송'],['OO구청',20,'민원 서류 제출'],['행사장 C',35,'행사 지원']];
+/* 예상 거리(왕복 km) — 지도 API 자동차 경로를 흉내 낸 가상 값. 비교용이고 기록값으로 쓰지 않는다 (BR-06 · 37) */
+const EXPD=Object.assign(DESTS.reduce((a,x)=>(a[x[0]]=x[1],a),{}),{'본사':36,'협력사 C':32,'OO산업단지':58});
+const VIA_KM=28;
+const expKm=(dest,via)=>(EXPD[dest]||40)+(via&&via!=='없음'?VIA_KM:0);
+const GAP={km:20,rate:.3}; /* BR-04 정책값 (파일럿 뒤 조정) */
+const overGap=(act,exp)=>Math.abs(act-exp)>Math.max(GAP.km,exp*GAP.rate);
+const sgn=n=>(n>0?'+':n<0?'−':'±')+Math.abs(n);
 const BIZ=[1,2,3,4,7,8,9,10,11];
 const nextBiz=d=>({4:7,11:14}[d]||d+1);
 function fuelObj(d,hh,mm,type,lit,appr){const p=type==='휘발유'?1593:1550;return {d,hh,mm,type,lit,amt:Math.round(lit*p/1000)*1000,appr,card:'****-1234'};}
@@ -1469,7 +1511,10 @@ function genTrips(){
   const nx=(car,k,o)=>{const n=NEW[car];const st=n.odo;n.odo+=k;const lg=CARS[car].kind==='logi';T.push(Object.assign({car,logi:lg,via:'',start:st,end:st+k,lot:homeLot(car),fuel:null,reserved:!lg,conf:98,flags:[]},o));};
   nx('C',94,{id:'C14',d:14,t1:'08:30',t2:'17:10',user:'한OO 프로',purpose:'물품 운반',dest:'기흥 OO동 하역장 · 기흥 OO센터 · 화성 OO동 하역장 · 화성 OO센터',exp:48,floor:'B2',spot:'B-11',status:'review',sub:'12/14 17:16',flags:['gap']});
   nx('R',23,{id:'R14a',d:14,t1:'09:30',t2:'15:00',user:'장OO 프로',purpose:'물품 운반',dest:'평택 OO동 하역장 · 평택 OO센터',exp:22,floor:'B1',spot:'A-03',status:'reg',auto:true,sub:'12/14 15:08'});
+  /* 빠진 운행 초안 — 반납 접수가 없던 예약(12/11)을 다음 반납 사진(12/14)으로 채움: 실측 합계 112km를 예상 48 : 62로 나눔 (BR-38) */
+  nx('T',49,{id:'T11m',d:11,t1:'10:00',t2:'12:30',user:'조OO 사업부장',purpose:'대외 협의',dest:'OO시청',exp:48,floor:null,spot:null,status:'review',est:{total:112,expSum:110,next:'T14a',at:'12/14 16:30',ack:'12/15 09:12'},sub:'초안 12/14 16:30',conf:0,flags:['draft']});
   nx('T',63,{id:'T14a',d:14,t1:'13:00',t2:'16:00',user:'강OO 팀장',purpose:'고객사 방문',dest:'고객사 B',exp:62,floor:'B2',spot:'C-05',pspot:'C-15',status:'fix',sub:'12/14 16:11',conf:95,flags:['loc'],fixAt:'12/14 17:52',fixWhat:['주차 위치 다시 확인']});
+  nx('Q',78,{id:'Q14a',d:14,t1:'13:00',t2:'17:00',user:'권OO 프로',purpose:'협력사 미팅',dest:'협력사 C',exp:32,floor:'B1',spot:'A-06',status:'review',sub:'12/14 17:08',gapWhy:'다른 업무로 더 이동',flags:['gap']});
   nx('P',49,{id:'P15a',d:15,t1:'09:00',t2:'11:30',user:'임OO 그룹장',purpose:'대외 협의',dest:'OO시청',exp:48,floor:'B1',spot:'D-02',status:'reg',auto:true,sub:'11:41'});
   T.push({id:'S15',car:'S',d:15,t1:'09:00',t2:'13:30',user:ME,purpose:'대외 협의',dest:'OO시청',via:'',exp:48,start:12340,end:null,floor:null,spot:null,fuel:null,status:'none',reserved:true,flags:[],rem:{stage:0,contacted:false}});
   return T;
@@ -1480,14 +1525,16 @@ const ACT0=[
   {ic:'camera',c:'ai',t:'반납 판독 · 스타리아 2 오전 운행 반납 · 판독 완료, 출발누계 대기(BR-15)',w:'12:41'},
   {ic:'camera',c:'ai',t:'반납 판독 · 스포티지 1(동탄 · ESOP) · 규칙 모두 통과 → 운행일지 자동 기록',w:'11:41'},
   {ic:'mail',c:'rule',t:'예약 알림 · 셀토스 12/16 09:30~12:00 · 예약자에게 확인 메일',w:'11:20'},
+  {ic:'file',c:'rule',t:'빠진 운행 초안 · 티볼리 12/11 OO시청 49km(추정) · 운행자가 [맞아요] 확인',w:'09:12'},
   {ic:'mail',c:'human',t:'2차 메일 · 서OO 프로(스타리아 2 · 12/14 하루 끝 반납 미접수) → 현황판 표시',w:'09:00'},
-  {ic:'list',c:'db',t:'일일 요약 메일 · 확인 필요 3 · 미접수 1 · 보완 1',w:'08:50'},
+  {ic:'list',c:'db',t:'일일 요약 메일 · 확인 필요 3 · 미접수 1 · 초안 1 · 보완 1',w:'08:50'},
 ];
 const NOTI0=[
   {w:'12/15 09:00',to:'서OO 프로',car:'B',trip:'12/14 하루 운행 (반납 없음)',kind:'2차 리마인드',ch:'회사 메일',res:'발송'},
   {w:'12/15 08:50',to:'관리 담당자',car:'',trip:'일일 요약',kind:'일일 요약',ch:'회사 메일',res:'발송'},
   {w:'12/14 18:00',to:'서OO 프로',car:'B',trip:'12/14 하루 운행 (반납 없음)',kind:'1차 리마인드',ch:'회사 메일',res:'발송'},
   {w:'12/14 17:52',to:'강OO 팀장',car:'T',trip:'12/14 13:00~16:00',kind:'보완 요청',ch:'회사 메일',res:'발송'},
+  {w:'12/14 16:30',to:'조OO 사업부장',car:'T',trip:'12/11 10:00~12:30 (접수 없음)',kind:'초안 확인 요청',ch:'회사 메일',res:'발송'},
   {w:'12/14 08:50',to:'관리 담당자',car:'',trip:'일일 요약',kind:'일일 요약',ch:'회사 메일',res:'발송'},
 ];
 const MAIL0=[
@@ -1496,7 +1543,7 @@ const MAIL0=[
 ];
 
 /* ---------- 차량 예약 (가상) · 업무차량만 · 기존 예약과 같은 항목 ----------
-   이용 시작 · 종료 = 날짜(0000-00-00) + 시간(00:00, 08:00~20:00 · 30분 단위), 사용목적(텍스트). 다른 항목 없음 */
+   이용 시작 · 종료 = 날짜(0000-00-00) + 시간(00:00, 08:00~20:00 · 30분 단위), 사용목적(텍스트), 목적지(선택 · 예상 거리 계산용) */
 const BK_OPEN='08:00',BK_CLOSE='20:00';
 const BK_DAYS=[15,16,17,18,19,20,21,22,23,24,25,26,27,28];
 const ymd=d=>`2026-12-${String(d).padStart(2,'0')}`;
@@ -1506,7 +1553,7 @@ const absT=(d,hm)=>d*1440+toM(hm);
 const BK_TIMES=(()=>{const a=[];for(let m=toM(BK_OPEN);m<=toM(BK_CLOSE);m+=30)a.push(hmOf(m));return a;})();
 /* [차량, 시작일, 시작시간, 종료일, 종료시간, 예약자, 사용목적, 예약 시각] — 이 앱의 예약이 원본 (그룹웨어 반영 없음) */
 const BK0=[
-  ['S',15,'09:00',15,'13:30',ME,'대외 협의','12/11 09:12'],
+  ['S',15,'09:00',15,'13:30',ME,'대외 협의','12/11 09:12','OO시청'],
   ['S',16,'09:30',16,'12:00','이OO 프로','협력사 미팅','12/12 14:03'],
   ['S',16,'14:00',16,'16:30','정OO 센터장','대외 협의','12/14 08:41'],
   ['S',17,'10:00',17,'15:00','최OO 그룹장','고객사 방문','12/14 16:20'],
@@ -1523,7 +1570,7 @@ const BK0=[
   ['Q',16,'09:30',16,'12:30','권OO 프로','협력사 미팅','12/11 13:10'],
   ['Q',22,'10:00',22,'16:00','임OO 그룹장','현장 점검','12/14 15:30'],
 ];
-function genBk(){return BK0.map((x,i)=>({id:'K'+(i+1),car:x[0],sd:x[1],st:x[2],ed:x[3],et:x[4],user:x[5],purpose:x[6],at:x[7]||''}));}
+function genBk(){return BK0.map((x,i)=>({id:'K'+(i+1),car:x[0],sd:x[1],st:x[2],ed:x[3],et:x[4],user:x[5],purpose:x[6],at:x[7]||'',dest:x[8]||null}));}
 
 let S;
 function fresh(){
@@ -1533,7 +1580,7 @@ function fresh(){
     w:{view:'dash',drawer:null,f:'all',car:'all',scope:'all',q:'',onlyUnres:false,exSel:null,bkDay:16,logCar:null,rideArea:'GH'},
     m:{tab:'home',area:'GH',step:'check',ctx:{type:'res',id:'S15'},chk:[0,0,0,0],shots:{dash:0,park:0,receipt:0},ci:0,cst:'live',loc:{lot:LOT,floor:null,zone:null,num:''},odo:null,only:null,started:false,fuelOn:true,purpose:'대외 협의',dest:'OO시청',via:'없음',
        unres:{t:null,dest:null,purpose:null},mails:JSON.parse(JSON.stringify(MAIL0)),lastId:null,mode:null,
-       bk:{car:'S',sd:16,st:null,ed:16,et:null,purpose:'',step:'form',lastId:null,alert:null,flash:null,sheet:null},
+       bk:{car:'S',sd:16,st:null,ed:16,et:null,purpose:'',dest:null,step:'form',lastId:null,alert:null,flash:null,sheet:null},
        ride:{area:'GH',from:'g2',to:'h1',role:'rider',drun:null,who:0}},
     mode:'web',
   };
@@ -1547,7 +1594,8 @@ const STAT={none:['미접수','danger'],review:['확인 필요','info'],fix:['�
 const MSTAT={none:'미접수',review:'담당자 확인 중',fix:'보완 요청',done:'기록 완료',reg:'기록 완료'};
 const FLAG={
   fuel:{lv:'warn',t:'유종 다름',d:'영수증 휘발유 · 차량 경유'},
-  gap:{lv:'danger',t:'미기록 운행 의심',d:'운행거리가 예상보다 46km 많음'},
+  gap:{lv:'warn',t:'거리 차이 확인',d:'예상 거리와 차이가 큼'},
+  draft:{lv:'info',t:'초안(추정)',d:'반납 접수가 없어 만든 초안'},
   seq:{lv:'info',t:'출발누계 대기',d:'직전 운행 미접수 (BR-15)'},
   loc:{lv:'warn',t:'위치 사진 대조',d:'입력한 번호와 사진 속 기둥 번호가 다름'},
   odo:{lv:'info',t:'누계 직접 수정',d:'운행자가 사진 판독값을 고침'},
@@ -1555,9 +1603,9 @@ const FLAG={
 };
 function counts(){
   const T=S.trips.filter(t=>inScope(t.car));const by=s=>T.filter(t=>t.status===s).length;
-  const susp=T.filter(t=>t.flags.includes('gap')&&t.status==='review').length;
-  return {total:T.length,none:by('none'),review:by('review'),fix:by('fix'),done:by('done'),reg:by('reg'),susp,
-    exc:by('none')+susp+by('fix'),
+  const susp=T.filter(t=>t.flags.includes('gap')&&t.status==='review').length,draft=T.filter(t=>t.flags.includes('draft')&&t.status==='review').length;
+  return {total:T.length,none:by('none'),review:by('review'),fix:by('fix'),done:by('done'),reg:by('reg'),susp,draft,
+    exc:by('none')+susp+draft+by('fix'),
     auto:T.filter(t=>t.end!=null).length,
     today:T.filter(t=>t.d===15&&t.status!=='none').length};
 }
@@ -1649,11 +1697,12 @@ function vDash(){
   <div class="g g4 mt16">
     ${kpi('route','var(--primary-s)','var(--primary)','이번 달 운행',c.total,'건',`사내물류 ${S.trips.filter(t=>inScope(t.car)&&CARS[t.car].kind==='logi').length} · 업무차량 ${S.trips.filter(t=>inScope(t.car)&&CARS[t.car].kind==='biz').length}`)}
     ${kpi('ucheck','var(--ai-s)','var(--ai)','확인 필요',c.review,'건',`자동 기록 ${c.reg}건 · 확인 후 기록 ${c.done}건`)}
-    ${kpi('alert','var(--warn-s)','var(--warn)','미접수 · 예외',c.exc,'건',`미접수 ${c.none} · 의심 ${c.susp} · 보완 ${c.fix}`,c.exc?'var(--warn-t)':'')}
+    ${kpi('alert','var(--warn-s)','var(--warn)','미접수 · 예외',c.exc,'건',`미접수 ${c.none} · 거리 차이 ${c.susp} · 초안 ${c.draft} · 보완 ${c.fix}`,c.exc?'var(--warn-t)':'')}
     ${kpi('checkc','var(--ok-s)','var(--ok)','운행일지 기록률',c.total?Math.round((c.reg+c.done)/c.total*100):0,'%',`<span class="chip sq ok">목표 95%</span> 자동 + 확인 후 기록 · 담당자 연락 ${S.contacts}건`)}
   </div>
   <div class="msec" style="margin:24px 2px 12px;font-size:14px">차량 · 주차 위치 <small style="font-weight:600;color:var(--muted);font-size:12.5px;margin-left:6px">${scopeName()} · ${scopeCars().length}대</small><a data-act="wv" data-v="cars">차량 현황 전체 보기</a></div>
   ${fleetTable()}
+  ${distCard()}
   <div class="g g-73 mt16">
     <div class="card"><div class="card-h"><div><h3>지금 처리할 운행</h3><p>확인 필요 · 미접수 · 보완 요청만 모았습니다</p></div><button class="btn sm" data-act="wv" data-v="review">전체 목록</button></div>
       <div class="card-b" style="padding-top:8px"><div class="tw" style="max-height:none"><table><tbody>${todo.map(t=>`<tr class="click" data-act="row" data-v="${t.id}"><td style="padding-left:0">${vehCell(t)}</td><td><div class="dt"><b>${dl(t.d)} ${t.t1}~${t.t2}</b><span>${t.user}${unresB(t)}</span></div></td><td>${flagChips(t)}</td><td class="r" style="padding-right:0">${stChip(t)}</td></tr>`).join('')}</tbody></table></div></div></div>
@@ -1663,6 +1712,17 @@ function vDash(){
     <div class="card"><div class="card-h"><div><h3>운영 지표</h3><p>시스템이 챙기는 구조로 바뀌었는지 확인하는 기준</p></div><span class="chip info">파일럿</span></div><div class="card-b">${kpiList()}</div></div>
     <div class="card"><div class="card-h"><div><h3>활동 로그</h3><p>자동 처리 · 담당자 조치</p></div></div><div class="card-b act" style="padding-top:8px">${S.act.map(a=>`<div class="ai-row"><span class="ai-ic" style="${actStyle(a.c)}">${ic(a.ic,'s')}</span><div><b>${a.t}</b><span>${a.w}</span></div></div>`).join('')}</div></div>
   </div>`;
+}
+const expLb=t=>t.logi?'평소':'예상';
+/* 예상 · 실측 비교 — 차량마다 가장 최근 운행 1건, 차이가 큰 운행을 앞에 */
+function distCard(){
+  const L=scopeCars().map(car=>sortT(S.trips.filter(t=>t.car===car&&km(t)!=null&&!t.est))[0]).filter(Boolean);
+  const isOv=t=>overGap(km(t),t.exp);L.sort((a,b)=>(isOv(b)-isOv(a))||(b.d-a.d));
+  const mx=Math.max(1,...L.map(t=>Math.max(km(t),t.exp))),n=L.filter(isOv).length;
+  return `<div class="card mt16" id="distCard"><div class="card-h"><div><h3>예상 · 실측 거리 비교</h3><p>차량별 최근 운행 · 차이가 20 km와 30% 중 큰 값을 넘는 ${n}건만 확인 필요 (BR-04) · 우회 · 추가 방문일 수 있어 확인할 건으로만 표시</p></div><div class="dleg"><span><i></i>예상 (사내물류는 평소)</span><span><i class="ac"></i>실측</span></div></div>
+  <div class="card-b" style="padding-top:4px;padding-bottom:10px"><div class="dcmp">${L.map(t=>{const k=km(t),ov=isOv(t),done=['done'].includes(t.status);return `<div class="dc" data-act="row" data-v="${t.id}"><div class="dn"><b>${CARS[t.car].name}</b><span>${dl(t.d)} ${t.logi?'하루 운행':t.dest}</span></div>
+    <div class="bars"><div class="bl2"><i style="width:${(t.exp/mx*66).toFixed(1)}%"></i>${t.exp} km</div><div class="bl2"><i class="${ov?'ov':'ac'}" style="width:${(k/mx*66).toFixed(1)}%"></i><b>${k} km</b></div></div>
+    <span class="chip sq ${ov&&!done?'warn':'ok'}">${ov?(done?'확인함':'확인 필요'):'거리 비슷'}</span></div>`;}).join('')}</div></div></div>`;
 }
 function fleetTable(){
   return `<div class="card"><div class="tw" style="max-height:none"><table class="ftab"><thead><tr><th>차량</th><th>상태</th><th>주차 위치</th><th>다음 예약</th><th class="r">이번 달</th></tr></thead><tbody>${scopeGroups().map(g=>`<tr class="gh"><td colspan="5"><b>${DIVS[g.dv]}</b><span class="kd ${g.kd}">${KINDS[g.kd]}</span><span class="muted">${g.cars.length}대</span></td></tr>${g.cars.map(car=>{const s=carState(car),m=monthStat(car);
@@ -1723,27 +1783,30 @@ function vReview(){
   <tbody>${T.map(t=>{const k=km(t);const fl=t.flags.find(x=>FLAG[x]&&FLAG[x].lv==='danger')?'flag danger':t.status==='none'?'flag danger':t.flags.some(x=>x!=='unres')&&t.status==='review'?'flag':'';
     return `<tr class="click ${fl}" data-act="row" data-v="${t.id}"><td><div class="dt"><b>${dl(t.d)}</b><span>${tt(t)}</span></div></td><td>${vehCell(t)}</td><td><b style="font-weight:700">${t.user}</b>${unresB(t)}</td>
     <td><div class="dt"><b style="font-weight:600">${t.purpose}</b><span>${t.dest}</span></div></td>
-    <td class="r num"><span class="odo">${t.start!=null?fmt(t.start):'<span class="muted">대기</span>'} → ${t.end!=null?fmt(t.end):'<span class="muted">—</span>'}${k!=null?`<small>${k}km</small>`:''}</span></td>
+    <td class="r num"><span class="odo">${t.start!=null?fmt(t.start):'<span class="muted">대기</span>'} → ${t.end!=null?fmt(t.end):'<span class="muted">—</span>'}${k!=null?`<small>${k}km · ${expLb(t)} ${t.exp}</small>`:''}</span></td>
     <td>${t.floor?`<b style="font-weight:700">${t.floor}</b> ${t.spot||'<span class="muted">(번호 없음)</span>'}`:'<span class="muted">—</span>'}</td>
     <td class="r num">${t.fuel?won(t.fuel.amt)+'원':'<span class="muted">—</span>'}</td><td>${flagChips(t)}</td><td>${stChip(t)}</td></tr>`;}).join('')||`<tr><td colspan="9"><div class="empty"><div class="ic">${ic('checkc','l')}</div><b>해당하는 운행이 없습니다</b>필터를 바꿔 보세요</div></td></tr>`}</tbody></table></div></div>`;
 }
 
 /* ---------- 상세 Drawer ---------- */
 function pathHTML(t){
+  if(t.est){const a=!!t.est.ack,dn=t.status==='done';const nd=[['예약','목적지 있음','done db'],['초안','시스템','done rule'],['확인','운행자',a?'done human':''],['확인','담당자',dn?'done human':''],['기록','추정 표시',dn?'done db':'']];return `<div class="path">${nd.map((n,i)=>`${i?`<span class="ar">${ic('chev','s')}</span>`:''}<div class="nd ${n[2]}"><b>${n[0]}</b><span>${n[1]}</span></div>`).join('')}</div>`;}
   const rec=t.status!=='none';const read=t.end!=null;const bad=t.flags.some(x=>x!=='unres');
   const nd=[['접수','모바일',rec?'done rule':''],['판독','OCR API',read?'done ai':rec?'':'skip'],['규칙','BR 검증',rec?(bad?'fail':'done rule'):'skip'],['확인','담당자',t.status==='done'?'done human':t.status==='reg'?'skip':''],['기록','운행일지',['done','reg'].includes(t.status)?'done db':'']];
   return `<div class="path">${nd.map((n,i)=>`${i?`<span class="ar">${ic('chev','s')}</span>`:''}<div class="nd ${n[2]}"><b>${n[0]}</b><span>${n[1]}</span></div>`).join('')}</div>`;
 }
 function cmpRows(t){
   const k=km(t);const prev=t.start!=null?sortT(S.trips.filter(x=>x.car===t.car&&x.end===t.start))[0]:null;
-  const dev=k!=null?Math.round((k-t.exp)/t.exp*100):null;const devOk=k!=null&&(Math.abs(k-t.exp)<=10||Math.abs(dev)<=20);
+  const dev=k!=null?Math.round((k-t.exp)/t.exp*100):null;const devOk=k!=null&&!overGap(k,t.exp);
   const ok=s=>`<span class="res-ok">${ic('check','s')}${s}</span>`,warn=s=>`<span class="res-warn">${ic('alert','s')}${s}</span>`,bad=s=>`<span class="res-bad">${ic('alert','s')}${s}</span>`,wait=s=>`<span class="res-ai">${ic('hourglass','s')}${s}</span>`;
   const R=[];
   R.push(['출발누계',t.start!=null?fmt(t.start)+' km':'—',t.start!=null?(prev?`직전 운행 도착 (${dl(prev.d)} ${prev.user})`:'월초 기준값'):'직전 운행(12/14) 미접수',t.start!=null?ok('자동'):wait('BR-15 대기')]);
-  R.push(['도착누계',t.end!=null?fmt(t.end)+' km':'—',t.odoRead!=null?`운행자 수정 · 사진 판독 ${fmt(t.odoRead)} km`:`계기판 사진 판독 · 운행자 확인 · 신뢰도 ${t.conf}%`,t.start==null?wait('출발 확정 후'):t.odoRead!=null?warn('수정됨 · 사진 확인'):ok('BR-01 도착 ≥ 출발')]);
-  R.push(['운행거리',k!=null?k+' km':'—',`예상 ${t.exp} km (경로 API · ${t.dest})`,k==null?wait('계산 대기'):devOk?ok(`BR-04 편차 ${dev>=0?'+':''}${dev}%`):bad(`BR-04 편차 +${k-t.exp}km`)]);
-  R.push(['주차 위치',`${lotOf(t)} ${t.floor} ${t.spot||'(번호 없음)'}`,'운행자 선택 · 입력 (층 · 구역 · 번호) · 사진은 공유 · 대조용',t.flags.includes('loc')?warn(`사진 기둥 ${t.pspot}과 다름`):t.floor?ok('층 포함 기재'):warn('층 없음')]);
+  R.push(['도착누계',t.end!=null?fmt(t.end)+' km':'—',t.est?`초안(추정) · 실측 합계 ${t.est.total}km를 예상 거리 비율로 나눔`:t.odoRead!=null?`운행자 수정 · 사진 판독 ${fmt(t.odoRead)} km`:`계기판 사진 판독 · 운행자 확인 · 신뢰도 ${t.conf}%`,t.est?warn('BR-38 추정값'):t.start==null?wait('출발 확정 후'):t.odoRead!=null?warn('수정됨 · 사진 확인'):ok('BR-01 도착 ≥ 출발')]);
+  R.push(['운행거리',k!=null?k+' km':'—',t.logi?`평소 하루 ${t.exp} km (이 차량 최근 4주)`:`예상 ${t.exp} km (지도 API · ${t.dest}${t.via?' · 경유 '+t.via:''})`,k==null?wait('계산 대기'):devOk?ok(`BR-04 편차 ${dev>=0?'+':''}${dev}%`):warn(`BR-04 차이 ${sgn(k-t.exp)}km`)]);
+  if(t.est)R.push(['주차 위치','—','반납 접수 없음 · 사진 없음',warn('사진 없음')]);
+  else R.push(['주차 위치',`${lotOf(t)} ${t.floor} ${t.spot||'(번호 없음)'}`,'운행자 선택 · 입력 (층 · 구역 · 번호) · 사진은 공유 · 대조용',t.flags.includes('loc')?warn(`사진 기둥 ${t.pspot}과 다름`):t.floor?ok('층 포함 기재'):warn('층 없음')]);
   if(t.fuel){const mis=t.fuel.type!==CARS[t.car].fuel;R.push(['주유',`12/${t.fuel.d} ${t.fuel.hh}:${t.fuel.mm} · ${won(t.fuel.amt)}원`,`영수증 · ${t.fuel.type} ${t.fuel.lit}L · 승인 ${t.fuel.appr}`,mis?warn(`유종 다름 (차량 ${CARS[t.car].fuel})`):ok('유종 일치 · 승인번호 중복 없음')]);}
+  else if(t.est)R.push(['주유','—','영수증 없음 · 주유했다면 운행자가 추가',ok('해당 없음')]);
   else R.push(['주유','주유 없음','운행자 선택 (영수증 없음)',ok('해당 없음')]);
   if(t.logi)R.push(['사용목적 · 목적지',`${t.purpose} · ${t.dest}`,'사내물류 차량-일 · 사용목적 고정 · 목적지 = 그날 거점 도착 기록',ok('BR-30 자동')]);
   else R.push(['사용목적 · 목적지',`${t.purpose} · ${t.dest}`,t.reserved?'예약 사용목적(텍스트) → 운행자 확인 · 목적지는 운행자 선택':'운행자 입력 (예약 없음)',t.reserved?ok('예약 일치'):warn('BR-23 예약 없음')]);
@@ -1752,7 +1815,8 @@ function cmpRows(t){
 function flagNotes(t){
   const N={
     fuel:['warn','alert',`영수증 유종이 <b>휘발유</b>로 읽혔습니다. 이 차량은 <b>경유</b>입니다. 영수증 사진을 확인하고 오판독이면 그대로 확정하거나, 운행자에게 확인을 요청하세요.`],
-    gap:['danger','alert',`운행거리 ${km(t)}km가 예상 ${t.exp}km보다 ${km(t)-t.exp}km 많습니다. 12/11 반납 뒤 주말(12/12~13) 사이 기록되지 않은 운행이 있었을 수 있습니다. 운행자에게 확인 메일을 보내거나, 사유를 메모하고 확정하세요.`],
+    gap:['warn','route',`실측 <b>${km(t)}km</b>가 ${expLb(t)} 거리 <b>${t.exp}km</b>와 ${Math.abs(km(t)-t.exp)}km 차이 납니다. ${t.gapWhy?`운행자가 남긴 사유는 <b>${t.gapWhy}</b>입니다. `:''}${t.logi?'추가 운반이나 다른 거점 방문':'우회 · 추가 방문 · 주유'} 때문일 수 있습니다. 사진과 사유를 보고 메모와 함께 기록하거나, 운행자에게 확인을 요청하세요.`],
+    draft:['info','file',t.est?`반납 접수가 없던 예약을 시스템이 채운 <b>초안</b>입니다. 직전 반납과 다음 반납 사진 사이의 실측 합계 ${t.est.total}km를 예상 거리 비율로 나눴습니다. ${t.est.ack?`운행자가 ${t.est.ack}에 맞다고 확인했습니다. `:''}기록하면 운행일지에 '추정'으로 표시됩니다.`:''],
     seq:['info','hourglass','직전 운행(12/14 하루 운행 · 운전 담당 서OO 프로)이 아직 반납 접수되지 않아 출발누계를 확정할 수 없습니다 (BR-15 운행 순서). 직전 운행이 접수되면 자동으로 채워집니다.'],
     loc:['warn','image',`운행자가 입력한 위치는 <b>${t.floor} ${t.spot}</b>인데, 주차 위치 사진 속 기둥 번호는 <b>${t.pspot}</b>로 보입니다 (사진 대조 · 보조 기능). 값은 운행자 입력을 우선하며, 다음 예약자가 헷갈리지 않도록 확인을 요청하세요.${t.fixAt?` ${t.fixAt} 확인 요청 메일을 보냈습니다.`:''}`],
     odo:['info','edit',`운행자가 도착누계를 <b>${fmt(t.odoRead)} km</b>(사진 판독)에서 <b>${fmt(t.end)} km</b>로 고쳤습니다. 계기판 사진과 맞는지 확인하고 확정하세요.`],
@@ -1785,7 +1849,7 @@ function drawerHTML(id){
     foot=`<button class="btn" data-act="remind" data-v="${t.id}">${ic('mail','s')}리마인드 다시 보내기</button><button class="btn ${t.rem&&t.rem.stage>=3&&!t.rem.contacted?'pri':''}" data-act="contact" data-v="${t.id}" ${t.rem&&t.rem.contacted?'disabled':''}>${ic('phone','s')}직접 연락 기록</button>`;
   }else{
     const mis=t.flags.includes('loc');
-    body=`${pathHTML(t)}<div class="shotrow">
+    body=t.est?`${pathHTML(t)}${draftBar(t)}<div class="sec-t">${ic('list','s')}초안 값 · 근거</div>${cmpRows(t)}${flagNotes(t)}`:`${pathHTML(t)}<div class="shotrow">
       <figure>${shotDash(t.end)}<figcaption><b>계기판</b><span>${t.conf}%</span></figcaption></figure>
       <figure>${shotPillar(t.pspot||t.spot||'A-1?')}<figcaption><b>주차 위치</b><span>${mis?`입력 ${t.spot} · 사진 ${t.pspot}`:`${t.floor} ${t.spot||''}`}</span></figcaption></figure>
       <figure>${shotRcpt(t.fuel)}<figcaption><b>영수증</b><span>${t.fuel?won(t.fuel.amt)+'원':'없음'}</span></figcaption></figure></div>
@@ -1808,15 +1872,16 @@ function closeDrawer(){S.w.drawer=null;document.getElementById('drawer').classLi
 function exList(){
   const T=S.trips.filter(t=>inScope(t.car));const L=[];
   T.filter(t=>t.status==='none').forEach(t=>L.push({id:t.id,k:'none',lv:t.rem&&t.rem.stage>=3&&!t.rem.contacted?'danger':'info'}));
-  T.filter(t=>t.status==='review'&&t.flags.includes('gap')).forEach(t=>L.push({id:t.id,k:'gap',lv:'danger'}));
+  T.filter(t=>t.status==='review'&&t.flags.includes('gap')).forEach(t=>L.push({id:t.id,k:'gap',lv:'warn'}));
+  T.filter(t=>t.status==='review'&&t.flags.includes('draft')).forEach(t=>L.push({id:t.id,k:'draft',lv:'info'}));
   T.filter(t=>t.status==='review'&&t.flags.includes('seq')).forEach(t=>L.push({id:t.id,k:'seq',lv:'info'}));
   T.filter(t=>t.status==='fix').forEach(t=>L.push({id:t.id,k:'fix',lv:'warn'}));
   const ord={danger:0,warn:1,info:2};return L.sort((a,b)=>ord[a.lv]-ord[b.lv]);
 }
-const EXT={none:['미접수','mail'],gap:['미기록 운행 의심','route'],seq:['출발누계 대기','hourglass'],fix:['보완 요청 중','image']};
+const EXT={none:['미접수','mail'],draft:['빠진 운행 초안','file'],gap:['거리 차이 확인','route'],seq:['출발누계 대기','hourglass'],fix:['보완 요청 중','image']};
 function exItem(e){
   const t=trip(e.id),c=CARS[t.car];const col={danger:['var(--danger-s)','var(--danger)'],warn:['var(--warn-s)','var(--warn)'],info:['var(--primary-s)','var(--primary)']}[e.lv];
-  const sub={none:remLabel(t)+' · '+(t.rem&&t.rem.stage>=3&&!t.rem.contacted?'메일 2회 후에도 미접수':'자동 리마인드 진행 중'),gap:`운행 ${km(t)}km · 예상 ${t.exp}km · 주말 사이 공백`,seq:'직전 운행 미접수로 확정 대기',fix:`${(t.fixWhat||[]).join(', ')} · 재접수 대기`}[e.k];
+  const sub={none:remLabel(t)+' · '+(t.rem&&t.rem.stage>=3&&!t.rem.contacted?'메일 2회 후에도 미접수':'자동 리마인드 진행 중'),gap:`실측 ${km(t)}km · ${expLb(t)} ${t.exp}km${t.gapWhy?` · 사유 ${t.gapWhy}`:''}`,draft:`${t.dest} · 약 ${km(t)}km (추정) · ${t.est&&t.est.ack?'운행자 확인함':'운행자 확인 전'}`,seq:'직전 운행 미접수로 확정 대기',fix:`${(t.fixWhat||[]).join(', ')} · 재접수 대기`}[e.k];
   return `<div class="ap ${S.w.exSel===e.id+e.k?'on':''}" data-act="exSel" data-v="${e.id+'|'+e.k}"><span class="ic" style="background:${col[0]};color:${col[1]}">${ic(EXT[e.k][1])}</span><div><h4>${EXT[e.k][0]} <span class="chip sq">${c.name}</span>${unresB(t)}</h4><p>${dl(t.d)} ${tt(t)} · ${t.user}<br/>${sub}</p></div><span class="go">${ic('chev')}</span></div>`;
 }
 function vExcept(){
@@ -1828,15 +1893,22 @@ function vExcept(){
   <div class="g g-37"><div class="ap-list">${L.length?L.map(exItem).join(''):`<div class="card empty"><div class="ic">${ic('checkc','l')}</div><b>예외가 없습니다</b>모든 운행이 정상 흐름에 있습니다</div>`}</div>
   <div>${sel?exDetail(sel):''}</div></div>`;
 }
+function draftBar(t){const n=trip(t.est.next),p=sortT(S.trips.filter(x=>x.car===t.car&&x.end===t.start))[0],a=km(t),b=t.est.total-a;
+  return `<div class="segt" style="margin-top:4px"><span>직전 반납 ${fmt(t.start)} km${p?` (${dl(p.d)})`:''}</span><span>다음 반납 ${fmt(n.end)} km (${dl(n.d)})</span></div>
+  <div class="segb"><div class="es" style="width:${a/t.est.total*100}%"><b>빠진 운행 ${a} km</b><span>${t.dest} · 예상 ${t.exp}</span></div><div class="ac" style="flex:1"><b>접수된 운행 ${b} km</b><span>${n.dest} · 예상 ${n.exp}</span></div></div>
+  <p class="muted" style="font-size:12.5px;margin-bottom:12px">실측 합계 <b>${t.est.total} km</b>를 예상 거리 비율로 나눔 (합계 예상 ${t.est.expSum} km) · 합계는 실측, 나눈 값만 추정</p>`;}
 function exDetail(e){
   const t=trip(e.id),c=CARS[t.car];let b='',f='';
   if(e.k==='none'){b=`<div class="sec-t">${ic('mail','s')}리마인드 진행</div>${remTimeline(t)}
     <div class="note ${t.rem.stage>=3&&!t.rem.contacted?'warn':'info'}" style="margin-top:16px">${ic('info')}<div>${t.rem.stage>=3&&!t.rem.contacted?'메일 두 번 뒤에도 접수가 없어 현황판에 올라왔습니다. 이때만 담당자가 직접 연락합니다.':'예약 종료 30분 뒤 1차 메일이 자동으로 나갑니다. 담당자는 아무것도 하지 않아도 됩니다.'}</div></div>`;
     f=`<button class="btn" data-act="remind" data-v="${t.id}">${ic('mail','s')}다시 보내기</button><button class="btn ${t.rem.stage>=3&&!t.rem.contacted?'pri':''}" data-act="contact" data-v="${t.id}" ${t.rem.contacted?'disabled':''}>${ic('phone','s')}직접 연락 기록</button>`;}
+  if(e.k==='draft'){b=`${draftBar(t)}<div class="tl">${[['done','calendar','예약 · 목적지로 초안 작성',`${dl(t.d)} ${t.t1}~${t.t2} 예약 · 메일 2회 뒤에도 접수 없음`,t.est.at],['done','mail','운행자 확인','메일의 [맞아요] 1탭 · 다르면 목적지 · 거리를 고쳐서 제출',t.est.ack||'대기'],['now','ucheck','관리 담당자 확인','기록하면 운행일지에 \'추정\'으로 표시','지금']].map(x=>`<div class="ti ${x[0]}"><span class="tc">${ic(x[0]==='done'?'check':x[1],'s')}</span><div><b>${x[2]}</b><span>${x[3]}</span></div><span class="tw">${x[4]}</span></div>`).join('')}</div>
+    <div class="note info" style="margin-top:14px">${ic('info')}<div>초안은 저절로 기록되지 않습니다. 운행자와 관리 담당자가 모두 확인해야 기록됩니다 (BR-38).</div></div>`;
+    f=`<button class="btn" data-act="row" data-v="${t.id}">${ic('eye','s')}상세 보기</button><button class="btn" data-act="fixReq" data-v="${t.id}">${ic('mail','s')}운행자에게 다시 확인</button><button class="btn pri" data-act="confirm" data-v="${t.id}">${ic('check','s')}추정으로 기록</button>`;}
   if(e.k==='gap'){const prev=sortT(S.trips.filter(x=>x.car===t.car&&x.end===t.start))[0];
     b=`<div class="flow3"><div class="bx"><span>직전 도착 (${dl(prev.d)} ${prev.user})</span><b class="num">${fmt(t.start)} km</b></div><span class="muted">${ic('arrow','s')}</span><div class="bx to"><span>이번 판독 (${dl(t.d)})</span><b class="num">${fmt(t.end)} km</b></div></div>
-    <div class="dbmini"><div><span>운행거리</span><b class="num">${km(t)}km</b></div><div><span>예상 거리</span><b class="num">${t.exp}km</b></div><div><span>차이</span><b class="num" style="color:var(--danger-t)">+${km(t)-t.exp}km</b></div></div>
-    <div class="note danger" style="margin-top:14px">${ic('alert')}<div>12/11(금) 반납 뒤 주말 사이에 기록되지 않은 운행이 있었을 수 있습니다. 운행자에게 확인을 요청하거나, 사유를 메모하고 기록하세요. 확인 전에는 '확인 필요'로 남고, 남아 있으면 월 마감을 할 수 없습니다 (BR-17).</div></div>`;
+    <div class="dbmini"><div><span>운행거리</span><b class="num">${km(t)}km</b></div><div><span>${t.logi?'평소 하루 (최근 4주)':'예상 거리 (지도)'}</span><b class="num">${t.exp}km</b></div><div><span>차이</span><b class="num" style="color:var(--warn-t)">${sgn(km(t)-t.exp)}km</b></div></div>
+    <div class="note warn" style="margin-top:14px">${ic('route')}<div>${t.gapWhy?`운행자가 남긴 사유: <b>${t.gapWhy}</b><br/>`:''}우회 · 추가 방문 · 주유로 달라질 수 있어 잘못으로 보지 않고 확인할 건으로만 표시합니다. 사유를 메모하고 기록하거나 운행자에게 확인을 요청하세요. 남아 있으면 월 마감을 할 수 없습니다 (BR-04 · 17).</div></div>`;
     f=`<button class="btn" data-act="row" data-v="${t.id}">${ic('eye','s')}상세 보기</button><button class="btn" data-act="fixReq" data-v="${t.id}">${ic('mail','s')}운행자에게 확인 요청</button><button class="btn pri" data-act="confirm" data-v="${t.id}">${ic('check','s')}사유 메모 후 확정</button>`;}
   if(e.k==='seq'){const p=S.trips.filter(x=>x.car===t.car&&x.d<t.d&&x.status==='none').sort((x,y)=>y.d-x.d)[0]||trip('B14');
     b=`<div class="flow3"><div class="bx"><span>직전 운행 (${dl(p.d)} ${tt(p)})</span><b>${p.user} · 미접수</b></div><span class="muted">${ic('arrow','s')}</span><div class="bx to"><span>이번 운행 (${dl(t.d)} ${tt(t)})</span><b>출발누계 대기</b></div></div>
@@ -1859,7 +1931,7 @@ function vCars(){
   ${master}
   ${G.map(g=>`<div class="sec-t" style="margin:22px 2px 10px;font-size:13.5px;color:var(--text)">${DIVS[g.dv]}<span class="kd ${g.kd}">${KINDS[g.kd]}</span><span class="muted">${g.cars.length}대 · ${[...new Set(g.cars.map(x=>AREAS[CARS[x].area].name))].join(' · ')}</span></div><div class="g g3 g-veh">${g.cars.map(vCarCol).join('')}</div>`).join('')}
   <div class="note info mt16">${ic('key')}<div>키함 · 차량 QR이 없어 키는 직전 이용자가 다음 이용자에게 직접 건넵니다. 키 보유자는 인계 기록 → 이용 중인 사람 → 마지막 반납자 순으로 정하고, 다음 예약 30분 전에 두 사람에게 메일로 알립니다 (BR-36).</div></div>
-  <div class="note info mt12">${ic('info')}<div>주차 위치 값은 운행자가 직접 고르거나 입력합니다(주차장은 차량의 사용 위치에 있는 곳만 보기로 나옵니다). 사진은 다음 예약자 공유와 담당자 대조용이며, 기둥 번호를 읽을 수 있을 때만 입력값과 비교해 다르면 표시합니다. 누계가 끊기면 미기록 운행 의심으로 표시합니다.</div></div>`;
+  <div class="note info mt12">${ic('info')}<div>주차 위치 값은 운행자가 직접 고르거나 입력합니다(주차장은 차량의 사용 위치에 있는 곳만 보기로 나옵니다). 사진은 다음 예약자 공유와 담당자 대조용이며, 기둥 번호를 읽을 수 있을 때만 입력값과 비교해 다르면 표시합니다. 예상 거리와 차이가 크면 확인할 건으로 표시합니다 (BR-04).</div></div>`;
 }
 
 
@@ -1869,7 +1941,7 @@ function vNoti(){
   return `<div class="phead"><div><h1>알림 · 정기 작업</h1><p>사내 메신저는 폐쇄망이라 쓰지 않고, 회사 메일(필요하면 SMS)로 알립니다. 반복 작업은 Supabase가 정해진 시각에 처리합니다.</p></div></div>
   <div class="card"><div class="card-h"><div><h3>리마인드 정책 · 예약 운행</h3><p>사람이 연락하기 전에 시스템이 두 번 먼저 알립니다</p></div><span class="chip">${ic('moon','s')}야간 21:00~08:00 발송 안 함</span></div>
   <div class="card-b"><div class="policy"><div><i>0</i><b>예약 종료</b><span>반납 접수가 없으면 대기 시작</span></div><div><i>+30분</i><b>1차 메일</b><span>접수 링크 포함 · 회사 메일</span></div><div><i>익일 09:00</i><b>2차 메일</b><span>야간이면 다음 날로 미룸</span></div><div><i>2차 후</i><b>현황판 표시</b><span>담당자 미접수 목록에 고정</span></div><div class="ex"><i>예외만</i><b>담당자 직접 연락</b><span>연락 건수 KPI로 관리</span></div></div>
-  <div class="note info" style="margin-top:14px">${ic('info')}<div>예약 없이 이용한 운행(BR-23)은 예약 종료 시각이 없어 리마인드 대상이 아닙니다. 대신 누계 공백으로 미기록 운행을 찾아냅니다. 사내물류(상시 운행)는 그날 18:00까지 반납 접수가 없으면 그날 운행을 시작한 운전 담당(고정 또는 백업)에게 1차 메일을 보냅니다.</div></div></div></div>
+  <div class="note info" style="margin-top:14px">${ic('info')}<div>예약 없이 이용한 운행(BR-23)은 예약 종료 시각이 없어 리마인드 대상이 아닙니다. 대신 예상 거리와의 차이로 확인할 운행을 찾아냅니다. 예약에 목적지가 있는데 메일 2회 뒤에도 접수가 없으면, 다음 반납 사진이 들어올 때 빠진 운행 초안을 만들어 확인을 받습니다 (BR-38). 사내물류(상시 운행)는 그날 18:00까지 반납 접수가 없으면 그날 운행을 시작한 운전 담당(고정 또는 백업)에게 1차 메일을 보냅니다.</div></div></div></div>
   <div class="card mt16 tcard"><div class="card-h" style="padding-bottom:14px"><div><h3>자동 처리 목록</h3><p>바로 실행 4가지 · 정해진 시각 5가지 · API 키는 서버 함수에만 보관</p></div></div>
   <div class="tw"><table><thead><tr><th>실행 방식</th><th>이름</th><th>언제</th><th>하는 일</th><th>최근 실행</th><th>상태</th></tr></thead><tbody>${WF.map(w=>`<tr><td><span class="wf-id">${w[0]}</span></td><td><b>${w[1]}</b></td><td class="muted">${w[2]}</td><td>${w[3]}</td><td class="num">${w[4]}</td><td><span class="chip ok"><span class="dot"></span>정상</span></td></tr>`).join('')}</tbody></table></div></div>
   <div class="card mt16 tcard"><div class="card-h" style="padding-bottom:14px"><div><h3>알림 이력</h3><p>최근 발송 · 회사 메일 기준</p></div></div>
@@ -1897,15 +1969,15 @@ const spotOf=l=>l.zone?(l.zone+(l.num?'-'+l.num:'')):null;
 function ctxTrip(){return S.m.ctx.type==='res'?trip(S.m.ctx.id):null;}
 function intakeData(){
   const t=ctxTrip();
-  if(t)return {start:t.start,end:t.start+51,exp:t.exp,pspot:'A-04',fuel:fuelObj(15,'11','42','휘발유',45.2,'30012345'),t1:t.t1,t2:t.t2};
+  if(t)return {start:t.start,end:t.start+51,exp:expKm(S.m.dest||t.dest,S.m.via),pspot:'A-04',fuel:fuelObj(15,'11','42','휘발유',45.2,'30012345'),t1:t.t1,t2:t.t2};
   const st=S.trips.filter(x=>x.car==='S'&&x.end!=null).reduce((a,x)=>Math.max(a,x.end),0);
-  return {start:st,end:st+21,exp:20,pspot:'B-11',fuel:fuelObj(15,'15','52','휘발유',28.3,'30012461'),t1:S.m.unres.t,t2:S.clock};
+  return {start:st,end:st+expKm(S.m.unres.dest)+1,exp:expKm(S.m.dest||S.m.unres.dest,S.m.via),pspot:'B-11',fuel:fuelObj(15,'15','52','휘발유',28.3,'30012461'),t1:S.m.unres.t,t2:S.clock};
 }
 function kinds(){return S.m.only||['dash','park'].concat(S.m.fuelOn?['receipt']:[]);}
 function endOdo(){return S.m.odo!=null?S.m.odo:intakeData().end;}
 function minsOver(t){const [h,m]=t.t2.split(':').map(Number);const [H,M]=S.clock.split(':').map(Number);return H*60+M-(h*60+m);}
 function resetFlow(ctx){
-  const m=S.m;Object.assign(m,{ctx,step:'check',chk:[0,0,0,0],shots:{dash:0,park:0,receipt:0},ci:0,cst:'live',loc:{lot:LOT,floor:null,zone:null,num:''},odo:null,via:'없음',only:null,started:true});
+  const m=S.m;Object.assign(m,{ctx,step:'check',chk:[0,0,0,0],shots:{dash:0,park:0,receipt:0},ci:0,cst:'live',loc:{lot:LOT,floor:null,zone:null,num:''},odo:null,via:'없음',gapWhy:null,only:null,started:true});
   if(ctx.type==='res'){const t=trip(ctx.id);m.purpose=t.purpose;m.dest=t.dest;m.fuelOn=true;}else{m.purpose=m.unres.purpose;m.dest=m.unres.dest;m.fuelOn=false;}
 }
 /* 시연용: 지정한 단계 앞까지 채워 두기 */
@@ -1976,20 +2048,25 @@ function mHome(){
 /* ---------- 반납 흐름 ---------- */
 function fBar(){const i=FSTEPS.indexOf(S.m.step);const L=['확인','사진','위치','반납'];
   return `<div class="fbar">${L.map((l,j)=>`<div class="${j<i?'done':j===i?'on':''}"><i>${j<i?ic('check','s'):j+1}</i><span>${l}</span></div>`).join('')}</div>`;}
+function destChips(){const t=ctxTrip(),dst=S.m.dest,first=t?t.dest:S.m.unres.dest;const D=[first,'OO구청','고객사 B','본사','직접 입력'].filter((v,i,a)=>a.indexOf(v)===i);
+  return `<div class="ochips">${D.map((p,i)=>`<button class="${dst===p?'on':''}" data-act="dest" data-v="${p}">${p}${i===0?'<small>'+(t?'예약':'입력')+'</small>':''}</button>`).join('')}${D.includes(dst)?'':`<button class="on" data-act="dest" data-v="직접 입력">${dst}</button>`}</div>`;}
 function mCheck(){
   const t=ctxTrip();const d=intakeData();const n=S.m.chk.filter(Boolean).length;const k=kinds().length;
   return `${fBar()}
   <div class="fcar">${carSvg()}<div><b>셀토스<span>12가3456</span></b><em>${t?`예약 ${t.t1}~${t.t2} · ${t.purpose}`:`<span class="badge-unres" style="margin:0 4px 0 0">예약 없음</span>${S.m.unres.t} 시작 · ${S.m.unres.purpose}`}</em></div>${t?`<button data-act="otherRes">변경</button>`:''}</div>
   <div class="mlabel">반납 전에 확인해 주세요 <small>${n} / 4</small></div>
   <div class="chk">${CHK.map((c,i)=>{const sub=typeof c[2]==='function'?c[2]():c[2];return `<button class="${S.m.chk[i]?'on':''}" data-act="chk" data-v="${i}"><span class="ci">${ic(c[0])}</span><span class="ct"><b>${c[1]}</b>${sub?`<small>${sub}</small>`:''}</span><span class="cb">${ic('check','s')}</span></button>`;}).join('')}</div>
-  <div class="tgl">${ic('fuel','s')}<span style="flex:1">오늘 주유했어요<small>영수증 사진이 한 장 추가돼요</small></span><button class="sw ${S.m.fuelOn?'on':''}" data-act="fuelTgl" aria-label="주유 여부"></button></div>
+  <div class="mlabel">목적지 <small>${t?'예약할 때 적은 곳 · 다르면 바꿔 주세요':'앞에서 고른 곳'}</small></div>${destChips()}
+  <div class="expb" id="expb"><div><span>출발누계</span><b class="num">${fmt(d.start)}</b></div><i>+</i><div><span>예상 왕복</span><b class="num">${d.exp} km</b></div><i>=</i><div class="on"><span>예상 누계</span><b class="num">${fmt(d.start+d.exp)}</b></div></div>
+  <p class="exph">지도 API로 계산한 자동차 거리예요. 사진을 찍으면 사진값과 비교해요.</p>
+  <div class="tgl" style="margin-top:14px">${ic('fuel','s')}<span style="flex:1">오늘 주유했어요<small>영수증 사진이 한 장 추가돼요</small></span><button class="sw ${S.m.fuelOn?'on':''}" data-act="fuelTgl" aria-label="주유 여부"></button></div>
   <div class="note info" style="margin-top:12px">${ic('info')}<div>출발누계 <b>${fmt(d.start)} km</b>는 직전 운행에서 이어받아요. 사진은 비공개 저장소에만 보관돼요.</div></div>
   <div class="mfoot"><button class="btn pri lg block" data-act="fnext" ${n===4?'':'disabled'}>${n===4?`${ic('camera','s')}사진 찍기 · ${k}장`:`${4-n}개 더 확인해 주세요`}</button></div>`;
 }
 function camShot(k,d){return k==='dash'?shotDash(d.end):k==='park'?shotPillar(d.pspot):shotRcpt(d.fuel);}
 function mCam(){
   const K=kinds();if(S.m.ci>=K.length)S.m.ci=K.length-1;const i=S.m.ci,k=K[i],d=intakeData(),st=S.m.cst;
-  const res={dash:`도착누계 <b>${fmt(d.end)} km</b>로 읽었어요<br/><small>이번 운행 ${d.end-d.start}km · 다음 화면에서 고칠 수 있어요</small>`,
+  const res={dash:`도착누계 <b>${fmt(d.end)} km</b>로 읽었어요<br/><small>예상 ${fmt(d.start+d.exp)} km · 차이 ${sgn(d.end-d.start-d.exp)}km${overGap(d.end-d.start,d.exp)?' · 숫자가 맞는지 봐 주세요':' · 비슷해요'}</small>`,
     park:`사진이 선명해요<br/><small>층 · 구역 · 번호는 다음 화면에서 직접 골라요</small>`,
     receipt:`<b>${won(d.fuel.amt)}원</b> · 12/${d.fuel.d} ${d.fuel.hh}:${d.fuel.mm} 로 읽었어요<br/><small>${d.fuel.type} ${d.fuel.lit}L · 승인번호 ${d.fuel.appr.slice(-4)}</small>`}[k];
   return `<div class="camx">
@@ -2027,24 +2104,28 @@ function numSheet(){const L=S.m.loc;
 function mInfo(){
   const d=intakeData(),t=ctxTrip(),isRes=!!t,end=endOdo(),L=S.m.loc,pur=S.m.purpose,dst=S.m.dest;
   const PURS=[isRes?t.purpose:S.m.unres.purpose,'협력사 미팅','고객사 방문','현장 점검','물품 운반','기타'].filter((v,i,a)=>a.indexOf(v)===i);
-  const DSTS=[isRes?t.dest:S.m.unres.dest,'본사','고객사 B','직접 입력'].filter((v,i,a)=>a.indexOf(v)===i);
+  const act=end-d.start,df=act-d.exp,ov=overGap(act,d.exp);
   return `${fBar()}
   <div class="tsum"><div class="odo3"><div><span>출발</span><b class="num">${fmt(d.start)}</b><em>직전 운행에서</em></div><div class="ar">${ic('arrow')}<b>${end-d.start}km</b></div><div><span>도착</span><b class="num">${fmt(end)}</b><em class="${S.m.odo!=null?'ed':''}">${S.m.odo!=null?'직접 고침':'계기판 사진에서'}</em></div></div>
+    <div class="cx" id="cmpx"><div class="e"><span>예상 누계</span><b class="num">${fmt(d.start+d.exp)}</b><em>${d.exp}km${S.m.via!=='없음'?' · 경유 포함':''}</em></div><div class="a"><span>${S.m.odo!=null?'고친 값':'사진 판독'}</span><b class="num">${fmt(end)}</b><em>${act}km</em></div><div class="d ${ov?'over':'ok'}"><span>차이</span><b class="num">${sgn(df)} km</b><em>${ov?'차이가 커요':'비슷해요'}</em></div></div>
+  ${ov?`</div><div class="gapc" id="gapc"><b>예상보다 ${Math.abs(df)}km ${df>0?'많아요':'적어요'}</b><p>${df>0?'들른 곳이 있으면 추가해 주세요. 거리를 다시 계산해요.':'목적지가 달랐다면 바꿔 주세요. 거리를 다시 계산해요.'}</p>
+    <div class="g2x">${df>0?`<button class="btn" data-act="via" data-v="추가">${ic('plus','s')}들른 곳 추가</button>`:`<button class="btn" data-act="fgo" data-v="check">${ic('pin','s')}목적지 바꾸기</button>`}<button class="btn" data-act="camRe" data-v="dash">${ic('camera','s')}사진 다시 찍기</button></div>
+    <div class="ochips">${(df>0?['다른 업무로 더 이동','길이 막혀 돌아감','주유 · 세차']:['가까운 길로 이동','일정이 바뀜']).map(p=>`<button class="${S.m.gapWhy===p?'on':''}" data-act="gapWhy" data-v="${p}">${p}</button>`).join('')}</div>
+    <p style="margin:10px 0 0">사유를 고르거나 그대로 반납해도 돼요. 담당자가 사진을 보고 확인해요.</p></div><div class="tsum" style="margin-top:12px">`:''}
     <div class="tr"><span>${ic('gauge','s')}도착누계</span><b class="num">${fmt(end)} km</b><button data-act="odoEdit">고치기</button></div>
     <div class="tr"><span>${ic('parking','s')}반납 위치</span><b>${L.lot} ${L.floor||''}${spotOf(L)?' · '+spotOf(L):''}</b><button data-act="fgo" data-v="loc">변경</button></div>
-    <div class="tr"><span>${ic('fuel','s')}주유</span><b>${S.m.fuelOn?`${won(d.fuel.amt)}원 · ${d.fuel.hh}:${d.fuel.mm}`:'없음'}</b>${S.m.fuelOn?`<button data-act="camRe" data-v="receipt">다시 찍기</button>`:''}</div></div>
+    <div class="tr"><span>${ic('fuel','s')}주유</span><b>${S.m.fuelOn?`${won(d.fuel.amt)}원 · ${d.fuel.hh}:${d.fuel.mm}`:'없음'}</b>${S.m.fuelOn?`<button data-act="camRe" data-v="receipt">다시 찍기</button>`:''}</div>
+    <div class="tr"><span>${ic('pin','s')}목적지</span><b>${dst}${S.m.via!=='없음'?' · 경유 '+S.m.via:''}</b><button data-act="fgo" data-v="check">변경</button></div></div>
   <div class="mlabel">사용목적 <small>${isRes?'예약 사용 목적에서 추천':'입력한 값'}</small></div>
   <div class="ochips">${PURS.map((p,i)=>`<button class="${pur===p?'on':''}" data-act="purpose" data-v="${p}">${p}${i===0?'<small>'+(isRes?'예약':'입력')+'</small>':''}</button>`).join('')}</div>
-  <div class="mlabel">목적지 <small>${isRes?'예약에는 없는 항목 · 1탭 선택':'입력한 값'}</small></div>
-  <div class="ochips">${DSTS.map((p,i)=>`<button class="${dst===p?'on':''}" data-act="dest" data-v="${p}">${p}${i===0?'<small>'+(isRes?'최근':'입력')+'</small>':''}</button>`).join('')}${DSTS.includes(dst)?'':`<button class="on" data-act="dest" data-v="직접 입력">${dst}</button>`}</div>
-  <div class="mlabel">경유지 <small>선택</small></div>
+  <div class="mlabel">경유지 <small>선택 · 추가하면 예상 거리를 다시 계산해요</small></div>
   <div class="ochips">${['없음','추가'].map(p=>`<button class="${(S.m.via===p)||(p==='추가'&&S.m.via!=='없음')?'on':''}" data-act="via" data-v="${p}">${p==='추가'&&S.m.via!=='없음'?S.m.via:p}</button>`).join('')}</div>
   <div class="mfoot"><button class="btn pri lg block" data-act="retConfirm">${ic('key','s')}반납하기</button></div>`;
 }
 function confirmSheet(){
   const d=intakeData(),t=ctxTrip(),L=S.m.loc,end=endOdo();
   return `<div class="grab"></div><div class="sh-h"><b>반납할까요?</b><button class="icon-btn" data-act="closeSheet" style="width:32px;height:32px" aria-label="닫기">${ic('x','s')}</button></div>
-  <div class="sh-b"><div class="msum"><div><span>이용</span><b>${t?`${t.t1}~${t.t2}`:`${S.m.unres.t}~${S.clock} · 예약 없음`}</b></div><div><span>주행</span><b class="num">${end-d.start}km (${fmt(d.start)} → ${fmt(end)})</b></div><div><span>반납 위치</span><b>${L.lot} ${L.floor||''} ${spotOf(L)||''}</b></div><div><span>주유</span><b>${S.m.fuelOn?won(d.fuel.amt)+'원':'없음'}</b></div><div><span>사용목적 · 목적지</span><b>${S.m.purpose} · ${S.m.dest}</b></div></div>
+  <div class="sh-b"><div class="msum"><div><span>이용</span><b>${t?`${t.t1}~${t.t2}`:`${S.m.unres.t}~${S.clock} · 예약 없음`}</b></div><div><span>주행</span><b class="num">${end-d.start}km (${fmt(d.start)} → ${fmt(end)})</b></div><div><span>예상과 차이</span><b class="num">${sgn(end-d.start-d.exp)}km${overGap(end-d.start,d.exp)?` · ${S.m.gapWhy||'담당자 확인'}`:' · 비슷해요'}</b></div><div><span>반납 위치</span><b>${L.lot} ${L.floor||''} ${spotOf(L)||''}</b></div><div><span>주유</span><b>${S.m.fuelOn?won(d.fuel.amt)+'원':'없음'}</b></div><div><span>사용목적 · 목적지</span><b>${S.m.purpose} · ${S.m.dest}</b></div></div>
   <p class="muted" style="font-size:12.5px;line-height:1.55;margin-top:12px">반납하면 다음 예약자(${nextOf('S')})에게 위치와 사진이 공유되고, 규칙 확인을 통과하면 운행일지에 바로 기록돼요. 키는 직접 건넬 때까지 내가 보관하는 것으로 표시돼요.</p>
   <div style="display:grid;grid-template-columns:1fr 2fr;gap:8px;margin-top:14px"><button class="btn lg" data-act="closeSheet">취소</button><button class="btn pri lg" data-act="submit">${ic('key','s')}반납하기</button></div></div>`;
 }
@@ -2227,7 +2308,7 @@ const bkRow=b=>`<div class="mrow" data-act="bkOpen" data-v="${b.id}"><div class=
 function homeBook(){
   const nx=myBk()[0];
   return `<div class="msec">내 예약 <a data-act="mtab" data-v="book">전체</a></div>${nx?bkRow(nx)+keyFromLine(nx):''}
-  <button class="bkcta" data-act="mtab" data-v="book"><span class="ic">${ic('calendar')}</span><span class="tx"><b>차량 예약하기</b><small>빈 시간만 골라져요 · 날짜 · 시간 · 사용 목적만</small></span>${ic('chev')}</button>`;
+  <button class="bkcta" data-act="mtab" data-v="book"><span class="ic">${ic('calendar')}</span><span class="tx"><b>차량 예약하기</b><small>빈 시간만 골라져요 · 날짜 · 시간 · 사용 목적</small></span>${ic('chev')}</button>`;
 }
 const AREA_DEF={GH:'S',PT:'T',DT:'P'};
 function areaChips(act,mode){const cur=mode==='ride'?S.m.ride.area:S.m.area;return `<div class="achips" role="tablist" aria-label="사용 위치">${Object.keys(AREAS).map(a=>{const L=CAR_IDS.filter(x=>CARS[x].area===a);const dv=[...new Set(L.map(x=>CARS[x].div))].map(x=>x==='DS'?'DS지원':'ESOP').join('·');
@@ -2245,14 +2326,16 @@ function mBook(){
   <div class="mlabel">예약 현황 <span class="live"><i></i>실시간 · ${S.clock} 기준</span></div>
   ${days.map(d=>tlDay(k.car,d)).join('')}
   <div class="tll"><span><i class="bz"></i>예약됨</span><span><i class="past"></i>지난 시간</span><span><i class="sl"></i>내 선택</span><span class="muted" style="margin-left:auto">칸을 눌러도 골라져요</span></div>
-  <div class="mlabel">예약 정보 <small>날짜 · 시간 · 사용 목적만</small></div>
+  <div class="mlabel">예약 정보 <small>날짜 · 시간 · 사용 목적 · 목적지(선택)</small></div>
   <div class="bkf">
     <div class="bkr"><span class="bl">이용 시작</span><button class="dsel" data-act="bkSheet" data-v="sd"><span class="v">${ymd(k.sd)}</span><small>${dow(k.sd)}</small>${ic('chevd','s')}</button><button class="dsel t ${k.st?'':'ph'}" data-act="bkSheet" data-v="st"><span class="v">${k.st||'00:00'}</span>${ic('chevd','s')}</button></div>
     <div class="bkr"><span class="bl">이용 종료</span><button class="dsel" data-act="bkSheet" data-v="ed"><span class="v">${ymd(k.ed)}</span><small>${dow(k.ed)}</small>${ic('chevd','s')}</button><button class="dsel t ${k.et?'':'ph'}" data-act="bkSheet" data-v="et"><span class="v">${k.et||'00:00'}</span>${ic('chevd','s')}</button></div>
-    <div class="bkr col"><label class="bl" for="bkPurpose">사용 목적</label><input id="bkPurpose" class="bki" maxlength="40" placeholder="예) 협력사 미팅 (OO시청)" value="${esc(k.purpose)}" autocomplete="off"/></div>
+    <div class="bkr col"><label class="bl" for="bkPurpose">사용 목적</label><input id="bkPurpose" class="bki" maxlength="40" placeholder="예) 협력사 미팅" value="${esc(k.purpose)}" autocomplete="off"/></div>
+    <div class="bkr col"><span class="bl" style="width:auto">목적지 (선택)</span><div class="ochips" style="margin:0">${['OO시청','협력사 A','고객사 B'].concat(k.dest&&!['OO시청','협력사 A','고객사 B'].includes(k.dest)?[k.dest]:[]).map(p=>`<button class="${k.dest===p?'on':''}" data-act="bkDest" data-v="${esc(p)}">${esc(p)}</button>`).join('')}<button data-act="bkDest" data-v="직접 입력">장소 찾기</button></div>
+      <p class="exph" id="bkExp" style="margin-top:6px">${k.dest?`<b style="color:var(--primary-t)">왕복 약 ${expKm(k.dest)} km</b> · 반납할 때 예상 누계가 미리 채워져요`:'비워 두면 반납할 때 골라요'}</p></div>
     <div class="bkst ${chk.ok?'ok':chk.bad?'bad':''}" id="bkst">${bkStHTML(chk)}</div>
   </div>
-  <div class="note info" style="margin-top:12px">${ic('info')}<div>다른 정보는 입력하지 않아요. 예약은 이 앱에 바로 확정되고, 그룹웨어에는 따로 입력하지 않아요.</div></div>
+  <div class="note info" style="margin-top:12px">${ic('info')}<div>목적지는 비워도 돼요. 예약은 이 앱에 바로 확정되고, 그룹웨어에는 따로 입력하지 않아요.</div></div>
   ${my.length?`<div class="msec">내 예약 <small>${my.length}건</small></div>${my.map(bkRow).join('')}`:''}
   <div class="mfoot"><button class="btn pri lg block" id="bkGo" data-act="bkConfirm" ${chk.ok?'':'disabled'}>${ic('calendar','s')}예약하기</button></div>`;
 }
@@ -2284,7 +2367,8 @@ function bkConfirmSheet(){
     <div class="gr"><span>차량</span><b>${c.name} ${c.plate}</b></div>
     <div class="gr"><span>이용 시작</span><b><em>${ymd(k.sd)}</em><em>${k.st}</em></b></div>
     <div class="gr"><span>이용 종료</span><b><em>${ymd(k.ed)}</em><em>${k.et}</em></b></div>
-    <div class="gr"><span>사용 목적</span><b>${esc(k.purpose.trim())}</b></div></div>
+    <div class="gr"><span>사용 목적</span><b>${esc(k.purpose.trim())}</b></div>
+    <div class="gr"><span>목적지</span><b>${k.dest?`${esc(k.dest)} · 왕복 약 ${expKm(k.dest)} km`:'반납할 때 고르기'}</b></div></div>
   <p class="muted" style="font-size:12.5px;line-height:1.55;margin-top:12px">${chk.dt||''} · 예약하면 이 시간은 다른 사람이 고를 수 없어요. 확인 메일이 회사 메일로 가요.</p>
   <div style="display:grid;grid-template-columns:1fr 2fr;gap:8px;margin-top:14px"><button class="btn lg" data-act="closeSheet">취소</button><button class="btn pri lg" data-act="bkSubmit">${ic('calendar','s')}예약하기</button></div></div>`;
 }
@@ -2296,7 +2380,7 @@ function bkSubmit(){
   document.querySelectorAll('#mprog div').forEach((el,i)=>setTimeout(()=>el.classList.add('on'),250+i*330));
   setTimeout(()=>{
     const c2=bkCheck();if(!c2.ok){bkSubmit();return;}
-    S.bkN++;const b={id:'KN'+S.bkN,car:k.car,sd:k.sd,st:k.st,ed:k.ed,et:k.et,user:ME,purpose:k.purpose.trim(),at:'12/15 '+S.clock};
+    S.bkN++;const b={id:'KN'+S.bkN,car:k.car,sd:k.sd,st:k.st,ed:k.ed,et:k.et,user:ME,purpose:k.purpose.trim(),dest:k.dest,at:'12/15 '+S.clock};
     S.bk.push(b);
     log('calendar','db',`앱 예약 · ${CARS[b.car].name} ${ymd(b.sd)} ${b.st}~${b.ed!==b.sd?ymd(b.ed)+' ':''}${b.et} · ${ME}`);
     mmail({ic:'calendar',c:'db',t:`[업무차량] ${CARS[b.car].name} 예약 완료`,s:`${ymd(b.sd)} ${b.st} ~ ${ymd(b.ed)} ${b.et} · ${b.purpose}`,unread:false});
@@ -2310,13 +2394,13 @@ function mBookDone(){
   return `<div class="mdone"><div class="big">${ic('check','l')}</div><h2>예약됐어요</h2><p>키는 직전 이용자에게 직접 받고,<br/>반납은 이 앱 홈에서 해요.</p></div>
   <div class="bkt"><div class="bkt-h">${carSvg(c.fg==='#0E7066'?'#14A394':c.fg)}<div><b>${c.name}</b><span>${c.plate} · ${KINDS[c.kind]} · ${AREAS[c.area].name}</span></div></div>
     <div class="bkt-r"><div><span>이용 시작</span><b>${ymd(b.sd)}</b><em>${b.st}</em></div><div class="ar">${ic('arrow')}</div><div><span>이용 종료</span><b>${ymd(b.ed)}</b><em>${b.et}</em></div></div>
-    <div class="bkt-p"><span>사용 목적</span><b>${esc(b.purpose)}</b></div>
+    <div class="bkt-p"><span>사용 목적</span><b>${esc(b.purpose)}${b.dest?` · ${esc(b.dest)} (왕복 약 ${expKm(b.dest)} km)`:''}</b></div>
     <div class="bkt-s">${st.map(x=>`<div class="${x[0]?'ok':'wait'}">${ic(x[0]?'checkc':'hourglass','s')}<span><b>${x[1]}</b><small>${x[2]}</small></span></div>`).join('')}</div></div>
   <div class="mfoot" style="display:grid;gap:8px"><button class="btn pri lg block" data-act="bkAgain">확인</button></div>`;
 }
 function bkDetailSheet(id){
   const b=S.bk.find(x=>x.id===id),c=CARS[b.car];
-  return shHead(`${c.name} · 내 예약`)+`<div class="sh-b"><div class="msum"><div><span>차량</span><b>${c.name} ${c.plate}</b></div><div><span>이용 시작</span><b class="num">${ymd(b.sd)} ${b.st}</b></div><div><span>이용 종료</span><b class="num">${ymd(b.ed)} ${b.et}</b></div><div><span>사용 목적</span><b>${esc(b.purpose)}</b></div><div><span>예약한 때</span><b>${b.at||'—'}</b></div></div>
+  return shHead(`${c.name} · 내 예약`)+`<div class="sh-b"><div class="msum"><div><span>차량</span><b>${c.name} ${c.plate}</b></div><div><span>이용 시작</span><b class="num">${ymd(b.sd)} ${b.st}</b></div><div><span>이용 종료</span><b class="num">${ymd(b.ed)} ${b.et}</b></div><div><span>사용 목적</span><b>${esc(b.purpose)}</b></div><div><span>목적지</span><b>${b.dest?`${esc(b.dest)} · 왕복 약 ${expKm(b.dest)} km`:'반납할 때 고르기'}</b></div><div><span>예약한 때</span><b>${b.at||'—'}</b></div></div>
   ${keyRecvBox(b)}
   <button class="btn block lg" style="margin-top:14px;color:var(--danger-t)" data-act="bkCancel" data-v="${b.id}">예약 취소</button>
   <p class="muted" style="font-size:12px;line-height:1.5;margin-top:10px">취소하면 이 시간은 바로 다른 사람이 고를 수 있어요.</p></div>`;
@@ -2364,7 +2448,7 @@ function vBook(){
     ${gantt}</div>
   <div class="g g-37 mt16"><div><div class="sec-t">${ic('list','s')}${day}일 (${dow(day)}) 예약 ${up.length}건</div><div class="queue">${up.map(b=>`<div class="q ${bE(b)<=nt?'dim':''}" data-act="bkWSel" data-v="${b.id}">${vehCell({car:b.car})}<div class="qt" style="margin-left:4px"><b>${b.sd}일 (${dow(b.sd)}) ${b.st}~${b.ed!==b.sd?b.ed+'일 ':''}${b.et}${String(b.at).startsWith('12/15')?' <span class="chip info" style="margin-left:4px">오늘 예약</span>':''}</b><span>${b.user} · ${esc(b.purpose)}</span></div></div>`).join('')||'<div class="muted" style="font-size:13px;padding:10px 2px">이날 예약이 없습니다</div>'}</div></div>
   <div><div class="card"><div class="card-h"><div><h3>예약 운영 원칙</h3><p>기준 정보 › 운영 정책의 값</p></div><span class="chip">오늘 새 예약 ${recent.length}건</span></div><div class="card-b"><div class="kv" style="margin-top:0">
-    <div><span>예약 원본</span><b>이 앱 (그룹웨어 입력 없음)</b></div><div><span>예약 대상</span><b>업무차량 · 본부 직원</b></div><div><span>사내물류</span><b>예약 없음 · 상시 운행 · 업무 이동 불가</b></div><div><span>시간 단위</span><b>08:00~20:00 · 30분</b></div><div><span>입력 항목</span><b>시작 · 종료(날짜 · 시간) · 사용 목적</b></div></div>
+    <div><span>예약 원본</span><b>이 앱 (그룹웨어 입력 없음)</b></div><div><span>예약 대상</span><b>업무차량 · 본부 직원</b></div><div><span>사내물류</span><b>예약 없음 · 상시 운행 · 업무 이동 불가</b></div><div><span>시간 단위</span><b>08:00~20:00 · 30분</b></div><div><span>입력 항목</span><b>시작 · 종료 · 사용 목적 · 목적지(선택)</b></div></div>
     <div class="note info mt16">${ic('info')}<div>운행자 화면에는 다른 사람의 예약을 이름 없이 '예약됨'으로만 보여 줍니다. 다른 사업부 · 다른 위치 차량 예약을 허용할지는 정책값으로 둡니다 (D21).</div></div></div></div></div></div>`;
 }
 function bkDayList(RC,day){const a=absT(day,'00:00'),z=a+1440;return S.bk.filter(b=>!b.cancel&&RC.includes(b.car)&&bS(b)<z&&bE(b)>a).sort((x,y)=>bS(x)-bS(y));}
@@ -2375,6 +2459,7 @@ function bookAct(a,v,el,e){
     case 'bkArea':{S.m.area=v;const L=areaCars(v);if(!L.includes(k.car)){k.car=AREA_DEF[v]||L[0];k.alert=null;if(k.st&&!startState(k.car,k.sd,k.st).ok)k.st=null;bkFixEnd();}rerenderKeepScroll();return true;}
     case 'parkArea':S.m.area=v;rerenderKeepScroll();return true;
     case 'bkCar':k.car=v;k.alert=null;if(k.st&&!startState(v,k.sd,k.st).ok)k.st=null;bkFixEnd();rerenderKeepScroll();return true;
+    case 'bkDest':{let d=v;if(v==='직접 입력'){d=prompt('장소 이름을 입력하세요','OO산업단지');if(!d)return true;d=d.trim().slice(0,30);}k.dest=k.dest===d&&v!=='직접 입력'?null:d;rerenderKeepScroll();return true;}
     case 'bkSheet':openBk(v);return true;
     case 'bkPick':{const [w,x]=v.split('|');k.alert=null;
       if(w==='sd'){k.sd=+x;if(k.st&&!startState(k.car,k.sd,k.st).ok)k.st=null;bkFixEnd();closeSheet();}
@@ -2388,14 +2473,14 @@ function bookAct(a,v,el,e){
       rerenderKeepScroll();return true;}
     case 'bkConfirm':{const c=bkCheck();if(!c.ok){updBk();return true;}openSheet(bkConfirmSheet());return true;}
     case 'bkSubmit':bkSubmit();return true;
-    case 'bkAgain':Object.assign(k,{step:'form',st:null,et:null,purpose:'',lastId:null,alert:null});rerenderKeepScroll();document.getElementById('mview').scrollTop=0;return true;
+    case 'bkAgain':Object.assign(k,{step:'form',st:null,et:null,purpose:'',dest:null,lastId:null,alert:null});rerenderKeepScroll();document.getElementById('mview').scrollTop=0;return true;
     case 'bkOpen':openSheet(bkDetailSheet(v));return true;
     case 'bkCancel':{const b=S.bk.find(x=>x.id===v);if(!confirm(`${CARS[b.car].name} ${ymd(b.sd)} ${b.st}~${b.et} 예약을 취소할까요?`))return true;
       b.cancel=true;log('calendar','db',`예약 취소 · ${CARS[b.car].name} ${ymd(b.sd)} ${b.st}~${b.et} · ${b.user}`);
       closeSheet();rerenderKeepScroll();toast('예약을 취소했어요 · 그 시간은 바로 다른 사람이 고를 수 있어요');return true;}
     case 'bkDay':S.w.bkDay=+v;renderWeb();return true;
     case 'bkWSel':{const b=S.bk.find(x=>x.id===v);if(b)toast(`${b.user} · ${ymd(b.sd)} ${b.st}~${b.et} · ${b.purpose} · 예약한 때 ${b.at||'—'}`);return true;}
-    case 'g_book':ensureMobile(el);if(k.step==='done')Object.assign(k,{step:'form',st:null,et:null,purpose:'',alert:null});mGo('book');return true;
+    case 'g_book':ensureMobile(el);if(k.step==='done')Object.assign(k,{step:'form',st:null,et:null,purpose:'',dest:null,alert:null});mGo('book');return true;
     case 'g_live':ensureMobile(el);if(S.m.tab!=='book'){if(k.step==='done')k.step='form';mGo('book');}else if(k.step==='done'){k.step='form';}liveBook();return true;
     case 'g_bookweb':S.w.view='book';setMode('web');render();return true;
     case 'g_rideweb':S.w.view='ride';S.w.rideArea=S.m.ride.area==='PT'?'PT':'GH';setMode('web');render();return true;
@@ -2561,7 +2646,7 @@ function vLog(){
   <div class="card mt16 tcard"><div class="card-h"><div><h3>${c.name} ${c.plate} · ${KINDS[c.kind]} · ${AREAS[c.area].name}</h3><p>${c.kind==='logi'?'하루 한 줄(차량-일) · 목적지 = 그날 거점 도착 기록 · ':''}${T.length}건 · ${fmt(tkm)}km · 주유 ${won(tf)}원 · 기존 그룹웨어 일지 항목과 같은 순서</p></div>
     <div class="lchips">${C.map(k=>`<button class="${k===car?'on':''}" data-act="logCar" data-v="${k}">${CARS[k].name}</button>`).join('')}</div></div>
     <div class="tw" style="max-height:700px"><table><thead><tr><th>사용일자</th><th>운행 시간</th><th>운행자</th><th>사용목적</th><th>목적지</th><th class="r">출발누계</th><th class="r">도착누계</th><th class="r">거리</th><th>주차</th><th class="r">주유</th><th>상태</th></tr></thead>
-    <tbody>${T.map(t=>`<tr class="click" data-act="row" data-v="${t.id}"><td class="num" style="white-space:nowrap">${dl(t.d)}</td><td class="num" style="white-space:nowrap">${tt(t)}</td><td style="white-space:nowrap">${t.user}${unresB(t)}</td><td style="white-space:nowrap">${t.purpose}</td><td>${t.dest}</td><td class="r num">${fmt(t.start)}</td><td class="r num">${fmt(t.end)}</td><td class="r num">${km(t)!=null?km(t)+'km':'—'}</td><td class="muted" style="white-space:nowrap">${t.floor?`${lotOf(t).split(' ')[0]} ${t.floor} ${t.spot||''}`:'—'}</td><td class="r num">${t.fuel?won(t.fuel.amt):'—'}</td><td>${stChip(t)}</td></tr>`).join('')}</tbody></table></div></div>
+    <tbody>${T.map(t=>`<tr class="click" data-act="row" data-v="${t.id}"><td class="num" style="white-space:nowrap">${dl(t.d)}</td><td class="num" style="white-space:nowrap">${tt(t)}</td><td style="white-space:nowrap">${t.user}${unresB(t)}</td><td style="white-space:nowrap">${t.purpose}</td><td>${t.dest}</td><td class="r num">${fmt(t.start)}</td><td class="r num">${fmt(t.end)}</td><td class="r num">${km(t)!=null?km(t)+'km':'—'}</td><td class="muted" style="white-space:nowrap">${t.floor?`${lotOf(t).split(' ')[0]} ${t.floor} ${t.spot||''}`:'—'}</td><td class="r num">${t.fuel?won(t.fuel.amt):'—'}</td><td>${stChip(t)}${t.est?' <span class="chip sq">추정</span>':''}</td></tr>`).join('')}</tbody></table></div></div>
   <div class="g g-73 mt16"><div class="note info">${ic('info')}<div><b>내보내기 양식</b> · 운행일지와 주유대장은 기존 그룹웨어 화면과 같은 항목 순서로 내보내, 나중에 총무타임으로 옮기거나 감사 · 보고 자료로 쓸 수 있게 합니다. 셀토스 · 티볼리 · 스포티지 같은 승용차는 <b>업무용승용차 운행기록부</b>(사용일자 · 사용자 · 주행 전후 계기판 거리 · 업무용 사용거리) 양식으로도 내보냅니다 — 대상은 업무차량 4대(셀토스 · 티볼리 · 스포티지 2)로 확정. 업무차량은 출퇴근에 쓰지 않으므로 출퇴근용 거리는 0, 일반 업무용 = 주행거리. 세부 양식은 재무 · 세무 담당 확인.</div></div>
   <div class="note warn">${ic('alert')}<div><b>월 마감</b> · 확인 필요 · 미접수 · 보완 요청이 0건이어야 마감할 수 있고, 마감한 달은 고칠 때 사유를 남깁니다 (BR-29). 마감하면 그달 파일을 한 번 더 내보내 보관합니다.</div></div></div>`;
 }
@@ -2581,7 +2666,7 @@ function vSetup(){
     ${card('user','운전 담당 (사내물류)',`${Object.keys(LOGI_DRV).length}대`,'가상 명단 · 정식 진행 때 받은 명단으로 교체 · 연차 때 백업이 운행',Object.keys(LOGI_DRV).map(k=>[CARS[k].name,`${LOGI_DRV[k][0]} · 백업 ${LOGI_DRV[k][1]}`]))}
     ${card('gauge','기록 시작','차량별 시작일','단체톡방 공유 → 시작일부터 이 시스템에 기록',[['판독 테스트','사전 테스트 완료 → 실차 2회 + 파일럿 사진 1회'],['기록 시작일','파일럿 첫날 (설정값)'],['첫 출발누계','차량별 계기판 사진 1장 · 첫 운행 전'],['지난 공유 내용','옮기지 않음 · 기준 누계 확인에만 참고'],['자동 기록','첫 2주 끔 → 전수 확인 후 켬'],['거점 도착 1탭','내부 검토(노사 · 법무) 후 켜는 설정값']])}
     ${card('list','사용목적 옵션','5개','운행일지 사용목적 · 예약 텍스트에서 추천',[['업무차량','대외 협의 · 고객사 방문 · 협력사 미팅 · 현장 점검'],['사내물류','물품 운반 (고정 · 자동)'],['기타','직접 입력 · 담당자 확인'],['초기값','기존 그룹웨어 일지 옵션 (기록은 없었음)']])}
-    ${card('shield','운영 정책','정책값','본부마다 다르게 둘 수 있는 값',[['예약 시간 · 단위','08:00~20:00 · 30분'],['키 인계','직전 → 다음 이용자 직접 · 30분 전 메일'],['예약 대상','업무차량 · 본부 직원'],['운행기록부 대상','업무차량 4대 · 출퇴근용 0'],['리마인드','종료 +30분 · 익일 09:00 · 야간 미발송'],['자동 기록','규칙 통과 건 (파일럿 첫 2주는 전수 확인)'],['사진 · 거점 기록 보관','1년 · 90일 (가정)']])}
+    ${card('shield','운영 정책','정책값','본부마다 다르게 둘 수 있는 값',[['예약 시간 · 단위','08:00~20:00 · 30분'],['키 인계','직전 → 다음 이용자 직접 · 30분 전 메일'],['예약 대상','업무차량 · 본부 직원'],['운행기록부 대상','업무차량 4대 · 출퇴근용 0'],['리마인드','종료 +30분 · 익일 09:00 · 야간 미발송'],['자동 기록','규칙 통과 건 (파일럿 첫 2주는 전수 확인)'],['예상 거리','지도 API · 같은 목적지 3회 이상이면 지난 기록'],['거리 확인 기준','차이 20 km와 30% 중 큰 값 초과'],['사진 · 거점 기록 보관','1년 · 90일 (가정)']])}
   </div>
   <div class="card mt16"><div class="card-h"><div><h3>역할</h3><p>로그인은 사내 계정(메일) 기준 · 역할은 기준 정보에서 지정</p></div></div><div class="card-b"><div class="opt3 o4">
     <div><b>운행자</b><span>업무차량 예약 · 반납 · 예약 없이 이용 기록 · 탑승 안내 보기</span></div>
@@ -2616,17 +2701,18 @@ function renderMobile(){
   const V=flow?({check:mCheck,cam:mCam,loc:mLoc,info:mInfo,done:mDone}[m.step]||mCheck):({home:mHome,book:mBook,trips:mTrips,park:mPark,mail:mMail,ride:mRide}[m.tab]||mHome);
   document.getElementById('mview').innerHTML=V();
   document.getElementById('mguide').innerHTML=[
-    ['g_book','차량 예약 (업무차량)','빈 시간만 선택 · 날짜 · 시간 · 사용 목적'],
+    ['g_book','차량 예약 (업무차량)','빈 시간만 선택 · 목적지는 선택 입력'],
     ['g_home','이용 중인 차량 → 반납하기','메일 링크 · 홈에서 바로 열림'],
-    ['g_check','반납 전 확인','소지품 · 등 · 문 · 키 챙기기 + 주유 여부'],
+    ['g_check','반납 전 확인','챙길 것 4가지 · 목적지 → 예상 누계 계산'],
     ['g_cam','가이드 촬영','계기판 → 주차 위치 → 영수증(주유 시)'],
     ['g_loc','반납 위치 선택','층 · 구역 · 번호는 직접 고르고 입력'],
-    ['g_info','운행 정보 확인 → 반납','읽은 누계 확인 · 목적지 1탭'],
+    ['g_info','예상 누계와 비교 → 반납','예상 · 사진 · 차이를 보고 확정'],
+    ['g_gap','예상과 차이가 클 때 (BR-04)','들른 곳 추가 · 다시 찍기 · 사유 1탭'],
     ['g_unres','예약 없이 이용 (BR-23)','시작 시각 30분 단위 + 목적지'],
     ['g_key','실물 키 인계 (BR-36)','직전 → 다음 이용자 직접 · 30분 전 메일'],
     ['g_ride','사내물류 탑승 안내','거점별 보통 도착 · 대기 권장 시각'],
   ].map(([k,t,d],i)=>`<div data-act="${k}"><i>${i+1}</i><span><b>${t}</b>${d}</span></div>`).join('');
-  document.getElementById('mguide2').innerHTML=`<div data-act="mode" data-v="web"><i>→</i><span><b>웹 화면으로 전환</b>담당자 시점에서 반영 결과 확인</span></div><div data-act="g_live"><i class="lv">●</i><span><b>실시간 반영 보기</b>다른 사람이 같은 시간을 먼저 예약하면</span></div><div data-act="g_bookweb"><i>▦</i><span><b>담당자 예약 현황</b>업무차량 예약 · 실시간</span></div><div data-act="g_rideweb"><i>⇄</i><span><b>담당자 사내물류 운행</b>거점 도착 기록 · 회차별 통계</span></div><div data-act="g_park"><i>P</i><span><b>다음 예약자 화면</b>반납 위치 · 사진 공유</span></div><div data-act="g_mail"><i>✉</i><span><b>리마인드 메일 보기</b>예약 종료 +30분 · 익일 09:00</span></div>`;
+  document.getElementById('mguide2').innerHTML=`<div data-act="mode" data-v="web"><i>→</i><span><b>웹 화면으로 전환</b>담당자 시점에서 반영 결과 확인</span></div><div data-act="g_live"><i class="lv">●</i><span><b>실시간 반영 보기</b>다른 사람이 같은 시간을 먼저 예약하면</span></div><div data-act="g_bookweb"><i>▦</i><span><b>담당자 예약 현황</b>업무차량 예약 · 실시간</span></div><div data-act="g_rideweb"><i>⇄</i><span><b>담당자 사내물류 운행</b>거점 도착 기록 · 회차별 통계</span></div><div data-act="g_dist"><i>≒</i><span><b>담당자 거리 비교 · 초안</b>차이 큰 운행 · 빠진 운행만 확인</span></div><div data-act="g_park"><i>P</i><span><b>다음 예약자 화면</b>반납 위치 · 사진 공유</span></div><div data-act="g_mail"><i>✉</i><span><b>리마인드 메일 보기</b>예약 종료 +30분 · 익일 09:00</span></div>`;
 }
 function render(){renderWeb();renderMobile();}
 function rerenderKeepScroll(){const w=document.getElementById('wview'),m=document.getElementById('mview');const a=w.scrollTop,b=m.scrollTop;render();w.scrollTop=a;m.scrollTop=b;}
@@ -2653,12 +2739,12 @@ function confirmTrip(t,memo){
 }
 function submitIntake(){
   const d=intakeData();const ctx=S.m.ctx;const L=S.m.loc;const sp=spotOf(L);const end=endOdo();
-  const flags=[];if(ALL_LOTS.includes(L.lot)&&sp&&d.pspot&&sp!==d.pspot)flags.push('loc');if(S.m.odo!=null)flags.push('odo');
-  const steps=['사진 업로드 (비공개 저장소)','사진 판독 · 도착누계'+(S.m.fuelOn?' · 영수증':''),'반납 위치 기록 (운행자 입력) · 사진 대조','규칙 검증 (BR-01 · 04 · 14 · 15)','통과하면 운행일지 자동 기록','다음 예약자에게 위치 · 사진 공유'];
+  const flags=[];if(ALL_LOTS.includes(L.lot)&&sp&&d.pspot&&sp!==d.pspot)flags.push('loc');if(S.m.odo!=null)flags.push('odo');const gp=overGap(end-d.start,d.exp);if(gp)flags.push('gap');
+  const steps=['사진 업로드 (비공개 저장소)','사진 판독 · 도착누계'+(S.m.fuelOn?' · 영수증':''),'반납 위치 기록 (운행자 입력) · 사진 대조','예상 거리와 비교 · 규칙 검증 (BR-01 · 04 · 14 · 15)','통과하면 운행일지 자동 기록','다음 예약자에게 위치 · 사진 공유'];
   openSheet(`<div class="grab"></div><div class="sh-h"><b>반납 처리 중</b></div><div class="sh-b"><div class="mprog" id="mprog">${steps.map(s=>`<div><span class="ck">${ic('check','s')}</span>${s}</div>`).join('')}</div></div>`);
   document.querySelectorAll('#mprog div').forEach((el,i)=>setTimeout(()=>el.classList.add('on'),300+i*380));
   setTimeout(()=>{
-    let t;const base={end,lot:L.lot,floor:L.floor,spot:sp,pspot:d.pspot,odoRead:S.m.odo!=null?d.end:null,fuel:S.m.fuelOn?d.fuel:null,purpose:S.m.purpose,dest:S.m.dest,via:S.m.via==='없음'?'':S.m.via,status:flags.length?'review':'reg',auto:!flags.length,sub:S.clock,conf:98};
+    let t;const base={end,lot:L.lot,floor:L.floor,spot:sp,pspot:d.pspot,odoRead:S.m.odo!=null?d.end:null,fuel:S.m.fuelOn?d.fuel:null,purpose:S.m.purpose,dest:S.m.dest,via:S.m.via==='없음'?'':S.m.via,exp:d.exp,gapWhy:gp?S.m.gapWhy:null,status:flags.length?'review':'reg',auto:!flags.length,sub:S.clock,conf:98};
     const nP=1+1+(S.m.fuelOn?1:0);
     if(ctx.type==='res'){t=trip(ctx.id);const resub=t.status==='fix';
       Object.assign(t,base,{flags});
@@ -2681,7 +2767,8 @@ function runCheck(){
     ['rule','list','반납 접수 여부 확인','접수 기록과 예약 대조',`미접수 ${c.none}건`],
     ['rule','clock','리마인드 단계 판단','종료 +30분 · 익일 09:00 · 야간 보류',send1?'1차 1건':'추가 없음'],
     ['ok','mail','회사 메일 발송','접수 링크 포함 · SMS 선택',send1?'1건':'0건'],
-    ['rule','route','누계 연속성 검사','BR-15 순서 · 누계 공백',`대기 ${seq} · 의심 ${gap}`],
+    ['rule','route','누계 · 거리 검사','BR-15 순서 · BR-04 예상 거리와 차이',`대기 ${seq} · 차이 ${gap}`],
+    ['db','file','빠진 운행 초안 작성','BR-38 · 메일 2회 뒤 미접수 + 목적지',`${c.draft}건`],
     ['human','dash','현황판 갱신','2차 메일 후 미접수만 담당자에게',`${board}건`],
   ];
   const col={rule:'var(--rule)',db:'var(--db)',ai:'var(--ai)',human:'var(--human)',ok:'var(--ok)'};
@@ -2705,7 +2792,7 @@ function runCheck(){
 }
 function fixModal(id){
   const t=trip(id),c=CARS[t.car];
-  const R=['계기판 사진 다시 찍기','주차 위치 다시 확인','영수증 확인','운행 내용 확인 (누계 공백)'];
+  const R=['계기판 사진 다시 찍기','주차 위치 다시 확인','영수증 확인','운행 내용 확인 (거리 차이)'];
   const def=t.flags.includes('gap')?3:t.flags.includes('fuel')?2:t.flags.includes('loc')?1:t.flags.includes('odo')?0:0;
   openModal(`<div class="mdl"><div class="mc-h"><h3>보완 요청 메일</h3><button class="icon-btn" data-act="closeModal" style="width:32px;height:32px">${ic('x','s')}</button></div><div class="mc-b">
   <div class="kv" style="margin-top:0"><div><span>받는 사람</span><b>${t.user}</b></div><div><span>운행</span><b>${c.name} ${dl(t.d)} ${t.t1}~${t.t2}</b></div><div><span>채널</span><b>회사 메일</b></div></div>
@@ -2733,7 +2820,7 @@ document.addEventListener('click',e=>{
     case 'closeModal':closeModal();break;
     case 'runCheck':runCheck();break;
     case 'checkDone':closeModal();S.w.exSel=null;wGo('except');break;
-    case 'confirm':{const t=trip(v);let memo=null;if(t.flags.includes('gap')){memo=prompt('기록 사유를 메모하세요 (운행 기록에 남습니다)','주말 행사 지원 이동 · 운행자 확인함');if(memo===null)break;}
+    case 'confirm':{const t=trip(v);let memo=null;if(t.flags.includes('gap')){memo=prompt('기록 사유를 메모하세요 (운행 기록에 남습니다)',t.gapWhy?`${t.gapWhy} · 운행자가 남긴 사유 확인함`:'추가 운반 1회 · 운전 담당 확인함');if(memo===null)break;}
       if(t.flags.includes('fuel')&&!confirm('영수증 유종(휘발유)이 차량 유종(경유)과 다릅니다.\n영수증 사진을 확인했고 오판독으로 보고 기록할까요?'))break;
       confirmTrip(t,memo);closeDrawer();S.w.exSel=null;rerenderKeepScroll();toast(`확인했습니다 · 운행일지에 기록됐습니다`);break;}
     case 'remind':{const t=trip(v);noti({to:t.user,car:t.car,trip:`${dl(t.d)} ${tt(t)}`,kind:'수동 리마인드'});log('mail','rule',`리마인드 재발송 · ${t.user}`);if(t.user===ME)mmail({ic:'mail',c:'rule',t:'[업무차량] 셀토스 반납 접수를 부탁드려요',s:'담당자가 다시 보낸 알림이에요',act:'startReturn',actL:'반납하기 열기'});rerenderKeepScroll();toast(`${t.user}에게 리마인드 메일을 다시 보냈습니다`);break;}
@@ -2807,6 +2894,7 @@ document.addEventListener('click',e=>{
       S.m.odo=x===d.end?null:x;rerenderKeepScroll();if(S.m.odo!=null)toast('고친 값으로 접수돼요 · 담당자 화면에 사진 판독값과 함께 표시돼요');break;}
     case 'purpose':S.m.purpose=v;rerenderKeepScroll();break;
     case 'dest':if(v==='직접 입력'){const n=prompt('목적지를 입력하세요','OO산업단지');if(n){S.m.dest=n;}}else S.m.dest=v;rerenderKeepScroll();break;
+    case 'gapWhy':S.m.gapWhy=S.m.gapWhy===v?null:v;rerenderKeepScroll();break;
     case 'via':if(v==='추가'){const n=prompt('경유지를 입력하세요','협력사 A');if(n)S.m.via=n;}else S.m.via='없음';rerenderKeepScroll();break;
     case 'retConfirm':openSheet(confirmSheet());break;
     case 'submit':submitIntake();break;
@@ -2827,6 +2915,8 @@ document.addEventListener('click',e=>{
     case 'closeSheet':closeSheet();break;
     /* guide shortcuts */
     case 'g_home':ensureMobile(el);mGo('home');break;
+    case 'g_gap':ensureMobile(el);closeSheet();if(trip('S15').status!=='none'){toast('초기화한 뒤 다시 볼 수 있어요');break;}resetFlow({type:'res',id:'S15'});autoFill('info');S.m.fuelOn=false;S.m.dest='OO구청';S.m.step='info';mGo('ret');break;
+    case 'g_dist':S.w.view='except';S.w.exSel='T11mdraft';setMode('web');render();break;
     case 'g_check':case 'g_cam':case 'g_loc':case 'g_info':{ensureMobile(el);const st={g_check:'check',g_cam:'cam',g_loc:'loc',g_info:'info'}[a];
       if(trip('S15').status!=='none'){toast('이미 반납한 예약이에요 · 시연 초기화 후 다시 볼 수 있어요');mGo('home');break;}
       if(!(S.m.started&&S.m.ctx.type==='res'&&!S.m.only))resetFlow({type:'res',id:'S15'});
@@ -2852,7 +2942,8 @@ window.addEventListener('resize',fitPhone);
   {const k=S.m.bk;if(p.get('car')&&CARS[p.get('car')]){k.car=p.get('car');S.m.area=CARS[k.car].area;}if(p.get('sd')){k.sd=+p.get('sd');k.ed=k.sd;}if(p.get('ed'))k.ed=+p.get('ed');if(p.get('st'))k.st=p.get('st');if(p.get('et'))k.et=p.get('et');if(p.get('p'))k.purpose=p.get('p');}
   const tab=p.get('tab');if(tab)S.m.tab=tab==='intake'?'ret':tab;
   if(p.get('role'))S.m.ride.role=p.get('role');if(p.get('from'))S.m.ride.from=p.get('from');if(p.get('to'))S.m.ride.to=p.get('to');if(p.get('rarea')){S.m.ride.area=p.get('rarea');S.w.rideArea=p.get('rarea');}if(p.get('clock'))S.clock=p.get('clock');
-  if(S.m.tab==='ret'){resetFlow({type:'res',id:'S15'});const st=FSTEPS.includes(p.get('step'))?p.get('step'):'check';autoFill(st);S.m.step=st;
+  if(p.get('dest')&&S.m.bk)S.m.bk.dest=p.get('dest');
+  if(S.m.tab==='ret'){resetFlow({type:'res',id:'S15'});if(p.get('dest'))S.m.dest=p.get('dest');const st=FSTEPS.includes(p.get('step'))?p.get('step'):'check';autoFill(st);S.m.step=st;
     if(st==='cam'){const K=kinds();const ci=+(p.get('ci')||0);S.m.ci=Math.min(ci,K.length-1);for(let j=0;j<S.m.ci;j++)S.m.shots[K[j]]=2;S.m.shots[K[S.m.ci]]=0;for(let j=S.m.ci+1;j<K.length;j++)S.m.shots[K[j]]=0;S.m.cst=p.get('cst')||'live';}}
   render();setMode(p.get('mode')==='mobile'?'mobile':'web');if(p.get('row'))openDrawer(p.get('row'));})();
 
