@@ -1,0 +1,295 @@
+{
+  "name": "AI 뉴스 수집·선정",
+  "nodes": [
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "cronExpression",
+              "expression": "10 8 * * 1-5"
+            }
+          ]
+        }
+      },
+      "id": "2e580a47-4cfd-5707-916c-2a95b5d22cf0",
+      "name": "평일 08:10",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [
+        0,
+        0
+      ]
+    },
+    {
+      "parameters": {},
+      "id": "869fcfa4-20dc-588b-b9f9-72be75e8942f",
+      "name": "직접 실행",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        200
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "// [수집 대상] 오늘 받아올 주소 목록을 만든다.\n// 사이트를 추가할 때: 아래 목록에 한 줄 추가 + [기사 추출] 노드의 PARSERS 에 같은 id 로 추출 함수 추가.\n\n// 특정 날짜로 다시 돌려 볼 때만 채운다. 예: '2026-12-21'. 비워 두면 오늘(한국 시간).\nconst RUN_DATE = '';\n\nconst DAY = 86400000;\nconst fmt = (ms) => new Date(ms).toISOString().slice(0, 10);\nconst today = RUN_DATE || fmt(Date.now() + 9 * 3600000); // 한국 시간 기준 날짜\nconst base = Date.parse(today + 'T00:00:00Z');\n\n// 평일은 하루치, 월요일은 토·일·월 3일치를 모은다.\nconst days = new Date(base).getUTCDay() === 1 ? 3 : 1;\nconst dates = [];\nfor (let i = 0; i < days; i++) dates.push(fmt(base - i * DAY));\nconst oldest = dates[dates.length - 1];\n\n// AI Lounge 는 발행 날짜 대신 등록 시각이 있어서 시간 범위로 고른다 (전날 08시 ~ 당일 24시, 한국 시간).\nconst from = new Date(Date.parse(oldest + 'T08:00:00+09:00') - DAY).toISOString();\nconst to = new Date(Date.parse(today + 'T00:00:00+09:00') + DAY).toISOString();\n\nconst targets = [\n  { site: 'nextworks', name: 'Nextworks', region: '국내', url: 'https://blog.nextworks.dev/rss.xml' },\n  { site: 'baeksang', name: 'Mrbaeksang', region: '국내', url: 'https://baeksang.dev/rss.xml' },\n  { site: 'dailyaithread', name: 'Daily AI Thread', region: '국내', url: 'https://www.dailyaithread.com/feed.xml' },\n  // TLDR 은 미국 날짜로 발행되어 한국 아침에는 전날 호가 최신이다.\n  ...dates.map((d) => {\n    const issue = fmt(Date.parse(d + 'T00:00:00Z') - DAY);\n    return { site: 'tldr', name: 'TLDR AI', region: '해외', url: 'https://tldr.tech/ai/' + issue, issue };\n  }),\n  // AI Lounge 기사 페이지는 자동 접속을 막아 두어, 공개 사이트맵에서 제목과 시각만 쓴다.\n  { site: 'ailounge', name: 'AI Lounge', region: '해외', url: 'https://ai.lounge.ai/sitemap.xml' },\n];\n\nreturn targets.map((t) => ({ json: { ...t, today, dates, from, to } }));\n"
+      },
+      "id": "0f35bc6b-9c23-5fee-9836-cae6b3d425b8",
+      "name": "수집 대상",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        240,
+        100
+      ]
+    },
+    {
+      "parameters": {
+        "url": "={{ $json.url }}",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "User-Agent",
+              "value": "DailyAIBrief/1.0 (n8n)"
+            }
+          ]
+        },
+        "options": {
+          "batching": {
+            "batch": {
+              "batchSize": 1,
+              "batchInterval": 1000
+            }
+          },
+          "redirect": {
+            "redirect": {
+              "followRedirects": false
+            }
+          },
+          "response": {
+            "response": {
+              "fullResponse": true,
+              "neverError": true,
+              "responseFormat": "text",
+              "outputPropertyName": "data"
+            }
+          },
+          "timeout": 30000
+        }
+      },
+      "id": "6d4aeb69-0bd3-5d9e-acea-173c32444289",
+      "name": "페이지 받기",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        480,
+        100
+      ],
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 5000,
+      "onError": "continueRegularOutput"
+    },
+    {
+      "parameters": {
+        "jsCode": "// [기사 추출] 받아온 페이지에서 기사를 뽑아 사이트당 1줄로 정리한다.\n// 결과: 사이트별 상태(정상/미발행/차단/오류/구조 변경 의심), 건수, 기사 목록(articles)\nconst PAST_DAYS = 5; // 이미 다룬 소식인지 비교할 지난 호의 범위(일)\n\nconst targets = $('수집 대상').all().map((i) => i.json);\nconst pages = $input.all().map((i) => i.json);\nif (targets.length !== pages.length) {\n  throw new Error(`요청 ${targets.length}건인데 응답이 ${pages.length}건입니다.`);\n}\n\n// ───────── 공통 도구 ─────────\nconst NAMED = { amp: '&', lt: '<', gt: '>', quot: '\"', apos: \"'\", nbsp: ' ' };\nconst decode = (s) =>\n  String(s || '').replace(/&(#x[0-9a-f]+|#\\d+|[a-z]+);/gi, (m, c) => {\n    if (c[0] === '#') {\n      const n = /^#x/i.test(c) ? parseInt(c.slice(2), 16) : parseInt(c.slice(1), 10);\n      return n > 0 && n <= 0x10ffff ? String.fromCodePoint(n) : m;\n    }\n    return NAMED[c.toLowerCase()] || m;\n  });\nconst text = (h) => decode(String(h || '').replace(/<[^>]+>/g, ' ')).replace(/\\s+/g, ' ').trim();\nconst first = (s, re) => { const m = re.exec(s || ''); return m ? m[1] : ''; };\nconst all = (s, re) => [...String(s || '').matchAll(re)];\nconst TRACK = /^(utm_\\w+|ref|ref_src|fbclid|gclid|mc_cid|mc_eid|st|reflink|sp)$/i;\n\n// 추적용 꼬리표를 뗀 원문 주소\nfunction cleanUrl(raw) {\n  let u = String(raw || '').trim();\n  for (let i = 0; i < 2; i++) u = decode(u); // &amp;amp; 처럼 두 번 바뀐 주소 대응\n  u = u.replace(/#.*$/, '');\n  const [path, query] = u.split('?');\n  const kept = (query || '').split('&').filter((p) => p && !TRACK.test(p.split('=')[0]));\n  return path + (kept.length ? '?' + kept.join('&') : '');\n}\nconst rssItems = (xml) => all(xml, /<item>([\\s\\S]*?)<\\/item>/g).map((m) => m[1]);\nconst cdata = (s) => (/^\\s*<!\\[CDATA\\[/.test(s) ? s.replace(/^\\s*<!\\[CDATA\\[|\\]\\]>\\s*$/g, '') : decode(s));\nconst issueDate = (item) => first(first(item, /<link>([\\s\\S]*?)<\\/link>/), /(\\d{4}-\\d{2}-\\d{2})/);\n// 제목 태그(h3) 기준으로 나누고, 바로 앞의 분류(h2)를 붙인다.\nfunction byHeading(html) {\n  const out = [];\n  let category = '';\n  for (const part of html.split(/(?=<h[23][^>]*>)/)) {\n    if (/^<h2/.test(part)) category = text(first(part, /<h2[^>]*>([\\s\\S]*?)<\\/h2>/));\n    else if (/^<h3/.test(part)) out.push({ category, head: first(part, /<h3[^>]*>([\\s\\S]*?)<\\/h3>/), body: part.replace(/<h3[\\s\\S]*?<\\/h3>/, '') });\n  }\n  return out;\n}\n\n// ───────── 사이트별 추출 함수 ─────────\n// 각 함수는 호(issue) 목록을 돌려준다: [{ date, url, articles: [{ title, url, summary, note, category }] }]\nconst PARSERS = {\n  nextworks: (body) => rssItems(body).map((it) => ({\n    date: issueDate(it),\n    url: first(it, /<link>([\\s\\S]*?)<\\/link>/),\n    articles: byHeading(cdata(first(it, /<description>([\\s\\S]*?)<\\/description>/))).map((a) => {\n      const paras = all(a.body, /<p>([\\s\\S]*?)<\\/p>/g).map((m) => m[1]);\n      const src = paras.find((p) => /^\\s*출처/.test(p)) || '';\n      return {\n        title: text(a.head),\n        url: cleanUrl(first(src, /href=\"([^\"]+)\"/)),\n        summary: text(paras.find((p) => !/^\\s*(출처|<strong>)/.test(p))),\n        note: text(paras.find((p) => /^\\s*<strong>한계/.test(p))).replace(/^한계\\.?\\s*/, ''),\n        category: a.category,\n      };\n    }),\n  })),\n\n  baeksang: (body) => rssItems(body).map((it) => ({\n    date: issueDate(it),\n    url: first(it, /<link>([\\s\\S]*?)<\\/link>/),\n    articles: byHeading(cdata(first(it, /<content:encoded>([\\s\\S]*?)<\\/content:encoded>/))).map((a) => {\n      const paras = all(a.body, /<p>([\\s\\S]*?)<\\/p>/g).map((m) => m[1]);\n      return {\n        title: text(a.head),\n        url: cleanUrl(first(a.head, /href=\"([^\"]+)\"/)),\n        summary: text(paras.find((p) => !/^\\s*<(strong|em|small)>/.test(p))),\n        note: text(paras.find((p) => /^\\s*<strong>얻는 것/.test(p))).replace(/^얻는 것:?\\s*/, ''),\n        category: a.category,\n      };\n    }),\n  })),\n\n  dailyaithread: (body) => rssItems(body).map((it) => ({\n    date: issueDate(it),\n    url: first(it, /<link>([\\s\\S]*?)<\\/link>/),\n    articles: all(cdata(first(it, /<description>([\\s\\S]*?)<\\/description>/)), /<li>([\\s\\S]*?)<\\/li>/g).map((m) => ({\n      title: text(first(m[1], /<a [^>]*>([\\s\\S]*?)<\\/a>/)),\n      url: cleanUrl(first(m[1], /href=\"([^\"]+)\"/)),\n      summary: text(first(m[1], /<br\\s*\\/?>([\\s\\S]*)$/)),\n      note: '',\n      category: '',\n    })),\n  })),\n\n  tldr: (body, t) => {\n    let category = '';\n    const articles = [];\n    for (const m of all(body, /<header>([\\s\\S]*?)<\\/header>|<article[^>]*>([\\s\\S]*?)<\\/article>/g)) {\n      if (m[1] !== undefined) { category = text(first(m[1], /<h3[^>]*>([\\s\\S]*?)<\\/h3>/)); continue; }\n      const title = text(first(m[2], /<h3[^>]*>([\\s\\S]*?)<\\/h3>/));\n      if (!title || /\\(Sponsor\\)/i.test(title)) continue; // 광고 제외\n      articles.push({\n        title: title.replace(/\\s*\\((\\d+ minute read|GitHub Repo|Website|Tool|Video|Thread)\\)\\s*$/i, ''),\n        url: cleanUrl(first(m[2], /href=\"([^\"]+)\"/)),\n        summary: text(first(m[2], /<div class=\"newsletter-html\">([\\s\\S]*)<\\/div>/)),\n        note: '',\n        category,\n      });\n    }\n    return [{ date: t.today && t.dates.find((d) => Date.parse(d) - 86400000 === Date.parse(t.issue)), url: t.url, articles }];\n  },\n\n  // 본문이 없으므로 제목만. 여러 곳에서 다룬 소식인지 판단하는 데만 쓴다.\n  ailounge: (body, t) => {\n    const articles = all(body, /<url>([\\s\\S]*?)<\\/url>/g)\n      .map((m) => ({ loc: first(m[1], /<loc>([^<]*)<\\/loc>/), at: first(m[1], /<lastmod>([^<]*)<\\/lastmod>/) }))\n      .filter((u) => /\\/news\\/[^/]+$/.test(u.loc));\n    const pick = articles.filter((u) => u.at >= t.from && u.at < t.to).sort((a, b) => (a.at < b.at ? 1 : -1));\n    if (!articles.length) return [];\n    return [{\n      date: pick.length ? t.today : '',\n      url: 'https://ai.lounge.ai/news',\n      articles: pick.map((u) => ({ title: u.loc.split('/').pop().replace(/-/g, ' '), url: u.loc, summary: '', note: '', category: '', title_only: true })),\n    }];\n  },\n};\n\n// ───────── 응답 상태 확인 ─────────\nfunction problem(p) {\n  if (p.error) return ['오류', String(p.error.message || p.error.description || p.error).slice(0, 200)];\n  const code = Number(p.statusCode);\n  if (/Security Checkpoint|Just a moment\\.\\.\\./.test(String(p.data || '').slice(0, 5000))) return ['차단', `자동 접속 차단 화면 (HTTP ${code})`];\n  if (code >= 400) return [code === 403 || code === 429 ? '차단' : '오류', `HTTP ${code}`];\n  return null;\n}\n\nconst { today, dates } = targets[0];\nconst pastFrom = new Date(Date.parse(dates[dates.length - 1]) - PAST_DAYS * 86400000).toISOString().slice(0, 10);\nconst out = [];\nfor (const site of [...new Set(targets.map((t) => t.site))]) {\n  const row = { site, name: '', region: '', status: '정상', alert: false, count: 0, message: '', articles: [], past: [] };\n  let issuesSeen = 0;\n  let latest = '';\n  const bad = [];\n  const empty = [];\n  targets.forEach((t, i) => {\n    if (t.site !== site) return;\n    row.name = t.name;\n    row.region = t.region;\n    const p = pages[i];\n    const err = problem(p);\n    if (err) { bad.push(err); return; }\n    if (Number(p.statusCode) >= 300) return; // TLDR 은 발행하지 않은 날 다른 페이지로 넘긴다\n    for (const issue of PARSERS[site](String(p.data || ''), t)) {\n      issuesSeen++;\n      if (issue.date > latest && issue.date <= today) latest = issue.date;\n      const list = issue.articles.filter((a) => a.title && a.url);\n      const inRange = dates.includes(issue.date);\n      if (inRange && !list.length) empty.push(issue.url);\n      const target = inRange ? row.articles : issue.date >= pastFrom && issue.date < dates[dates.length - 1] ? row.past : null;\n      if (target) list.forEach((a, k) => target.push({ ...a, site, site_name: t.name, issue_date: issue.date, issue_url: issue.url, order: k + 1, of: list.length }));\n    }\n  });\n  row.count = row.articles.length;\n  if (bad.length) [row.status, row.message] = bad[0];\n  else if (empty.length) { row.status = '구조 변경 의심'; row.message = '페이지는 받았지만 기사를 찾지 못함: ' + empty.join(', '); }\n  else if (!row.count) {\n    // 피드 형식은 멀쩡한데 해당 날짜 호가 없으면 미발행. 피드에서 아무 호도 못 찾으면 구조가 바뀐 것.\n    const ok = site === 'tldr' || issuesSeen > 0;\n    row.status = ok ? '미발행' : '구조 변경 의심';\n    row.message = ok ? (latest ? `최근 발행 ${latest}` : '해당 날짜에 발행된 호 없음') : '발행 목록을 찾지 못함';\n  }\n  row.alert = !['정상', '미발행'].includes(row.status);\n  out.push({ json: { date: today, ...row } });\n}\nreturn out;\n"
+      },
+      "id": "36b2c9d6-aac2-51c8-8f7a-70ea4cb2a397",
+      "name": "기사 추출",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        720,
+        100
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "// [중복 통합·점수] 같은 소식을 하나로 묶고 점수순으로 정렬한다. 결과는 소식 1건당 1줄.\n// ───────── 조정값 ─────────\nconst TOP_N = 5; // 핵심 기사 수\nconst SAME = 0.18; // 같은 소식으로 볼 유사도. 엉뚱하게 묶이면 올리고, 덜 묶이면 내린다 (0.15~0.30)\nconst SAME_ISSUE = 0.25; // 같은 사이트의 같은 호 안에서는 더 엄격하게 본다\nconst SAME_PAST = 0.3; // 지난 호에서 이미 다룬 소식으로 볼 유사도\nconst SCORE = { site: 30, order: 20, official: 10 }; // 사이트 1곳 추가 언급 / 실린 순서(위쪽일수록) / 공식 발표 원문\n\nconst sites = $input.all().map((i) => i.json);\nconst today = sites[0].date;\nconst articles = sites.flatMap((s) => s.articles);\nconst past = sites.flatMap((s) => s.past);\n\n// ───────── 단어 정리: 한글 표기와 영문 표기를 같은 단어로 맞춘다 ─────────\nconst ALIAS = {\n  오픈ai: 'openai', 오픈에이아이: 'openai', 챗gpt: 'chatgpt', 앤트로픽: 'anthropic', 앤스로픽: 'anthropic', 클로드: 'claude', 오퍼스: 'opus',\n  소넷: 'sonnet', 하이쿠: 'haiku', 구글: 'google', 딥마인드: 'deepmind', 제미나이: 'gemini', 제미니: 'gemini', 메타: 'meta', 뮤즈: 'muse',\n  마이크로소프트: 'microsoft', 코파일럿: 'copilot', 엔비디아: 'nvidia', 애플: 'apple', 아마존: 'amazon', 퍼플렉시티: 'perplexity',\n  미스트랄: 'mistral', 딥시크: 'deepseek', 알리바바: 'alibaba', 큐웬: 'qwen', 허깅페이스: 'huggingface', 깃허브: 'github', 코덱스: 'codex',\n  그록: 'grok', 테슬라: 'tesla', 네이버: 'naver', 카카오: 'kakao', 삼성전자: 'samsung', 삼성: 'samsung', 유튜브: 'youtube', 크롬: 'chrome',\n  에이전트: 'agent', 모델: 'model', 보안: 'security', 연구: 'research', 음성: 'voice', 영상: 'video', 수학: 'math',\n};\n// 본문에 \"보이저(Voyager)\"처럼 병기된 표기는 자동으로 짝을 배운다.\nfor (const a of [...articles, ...past]) {\n  for (const m of `${a.title} ${a.summary}`.matchAll(/((?:[가-힣A-Za-z0-9.\\-]+ ){0,3}[가-힣A-Za-z0-9.\\-]+)\\(([A-Za-z][A-Za-z0-9 .\\-]*)\\)/g)) {\n    const en = m[2].toLowerCase().split(/[\\s\\-]+/);\n    const ko = m[1].toLowerCase().split(/[\\s\\-]+/).slice(-en.length);\n    if (ko.length === en.length) ko.forEach((k, i) => { if (/^[가-힣]{2,}$/.test(k) && /^[a-z]/.test(en[i]) && !ALIAS[k]) ALIAS[k] = en[i]; });\n  }\n}\nconst STOP = new Set(('the a an of to in for and or with on at by is are was be its it as from that this new how what why can will has have into you your ' +\n  'ai 있는 없는 위한 대한 통해 이번 올해 지난 가장 모두 함께 직접 새로 따르면 밝혔다 공개했다 출시했다 공개 출시 발표 했다 한다 에서 으로 까지 부터 또는 그리고 모델을 기능을').split(' '));\nconst JOSA = /(으로부터|에게서|이라고|에서는|으로는|에서|에게|으로|이라|라고|까지|부터|처럼|보다|와의|과의|은|는|이|가|을|를|의|에|도|로|와|과)$/;\nfunction words(s) {\n  const out = [];\n  for (let w of String(s || '').toLowerCase().replace(/[’‘']s\\b/g, '').match(/[a-z]+|\\d+(?:\\.\\d+)*|[가-힣]+(?:ai|gpt)?|챗gpt/g) || []) {\n    if (/[가-힣]/.test(w) && !ALIAS[w]) { const cut = w.replace(JOSA, ''); if (cut.length >= 2) w = cut; }\n    w = ALIAS[w] || w;\n    if (/^[a-z]{4,}s$/.test(w)) w = w.replace(/s$/, ''); // 영어 복수형\n    if (w.length < 2 && !/\\d/.test(w)) continue;\n    if (STOP.has(w) || /^20\\d\\d$/.test(w)) continue;\n    // 제품명+버전(\"opus 5.6\", \"gpt 6.2\")은 한 단어로도 넣어 강한 단서로 쓴다\n    if (/^\\d/.test(w) && /^[a-z]/.test(out[out.length - 1] || '')) out.push(out[out.length - 1] + ' ' + w);\n    out.push(w);\n  }\n  return out;\n}\n\n// ───────── 유사도: 드문 단어가 겹칠수록 높다 (TF-IDF 코사인) ─────────\nconst docs = [...articles, ...past].map((a) => {\n  const title = a.title_only ? a.title.replace(/\\b(\\d) (\\d)\\b/g, '$1.$2') : a.title; // 주소에서 온 \"5 6\" → \"5.6\"\n  const w = {};\n  for (const t of words(title)) w[t] = Math.max(w[t] || 0, 1);\n  for (const t of words(a.summary.slice(0, 220))) w[t] = Math.max(w[t] || 0, 0.5);\n  return { a, w, url: a.url.toLowerCase().replace(/^https?:\\/\\/(www\\.)?/, '').replace(/\\/$/, '') };\n});\nconst df = {};\ndocs.forEach((d) => Object.keys(d.w).forEach((t) => { df[t] = (df[t] || 0) + 1; }));\ndocs.forEach((d) => {\n  let sum = 0;\n  for (const t of Object.keys(d.w)) { d.w[t] *= Math.log(1 + docs.length / df[t]); sum += d.w[t] ** 2; }\n  d.len = Math.sqrt(sum) || 1;\n});\nfunction similar(x, y) {\n  if (x.url === y.url) return 1;\n  let dot = 0;\n  for (const t of Object.keys(x.w)) if (y.w[t]) dot += x.w[t] * y.w[t];\n  return dot / (x.len * y.len);\n}\n\n// ───────── 묶기: 가장 비슷한 묶음부터 차례로 합친다 ─────────\nconst now = docs.slice(0, articles.length);\nconst before = docs.slice(articles.length);\nlet groups = now.map((d) => [d]);\nconst sameIssue = (x, y) => x.url !== y.url && x.a.site === y.a.site && x.a.issue_date === y.a.issue_date;\nfunction link(g, h) {\n  let sum = 0;\n  let within = true; // 비교하는 기사가 모두 같은 호인지\n  for (const x of g) for (const y of h) {\n    const s = similar(x, y);\n    if (s === 1) return 1;\n    if (!sameIssue(x, y)) within = false;\n    sum += s;\n  }\n  const avg = sum / (g.length * h.length);\n  return within && avg < SAME_ISSUE ? 0 : avg;\n}\nfor (;;) {\n  let best = [SAME, -1, -1];\n  for (let i = 0; i < groups.length; i++) for (let j = i + 1; j < groups.length; j++) {\n    const s = link(groups[i], groups[j]);\n    if (s >= best[0]) best = [s, i, j];\n  }\n  if (best[1] < 0) break;\n  groups[best[1]] = [...groups[best[1]], ...groups[best[2]]];\n  groups.splice(best[2], 1);\n}\n\n// ───────── 점수와 결과 ─────────\nconst OFFICIAL = /(^|\\.)(openai\\.com|anthropic\\.com|claude\\.com|blog\\.google|deepmind\\.google|antigravity\\.google|google\\.com|meta\\.ai|fb\\.com|microsoft\\.com|nvidia\\.com|apple\\.com|amazon\\.com|mistral\\.ai|deepseek\\.com|x\\.ai|perplexity\\.ai|huggingface\\.co|navercorp\\.com|kakaocorp\\.com|samsung\\.com|korea\\.kr|go\\.kr)$/;\nconst host = (u) => u.replace(/^https?:\\/\\//, '').split('/')[0].replace(/^www\\./, '');\nconst PREFER = ['nextworks', 'dailyaithread', 'baeksang', 'tldr', 'ailounge']; // 대표 제목을 고르는 순서\nconst stories = groups.map((g) => {\n  const list = g.map((d) => d.a).sort((a, b) => PREFER.indexOf(a.site) - PREFER.indexOf(b.site) || a.order - b.order);\n  const names = [...new Set(list.map((a) => a.site_name))];\n  const urls = [...new Set(list.filter((a) => !a.title_only).map((a) => a.url))];\n  const official = urls.find((u) => OFFICIAL.test(host(u))) || '';\n  const order = Math.max(0, ...list.filter((a) => !a.title_only).map((a) => 1 - (a.order - 1) / a.of));\n  const old = before.filter((p) => g.some((d) => similar(d, p) >= SAME_PAST)).map((p) => p.a.issue_date).sort()[0] || '';\n  const main = list[0];\n  return {\n    date: today,\n    rank: 0,\n    selected: false,\n    score: Math.round(SCORE.site * (names.length - 1) + SCORE.order * order + (official ? SCORE.official : 0)),\n    mentions: names.length,\n    sites: names.join(', '),\n    title: main.title,\n    summary: (list.find((a) => a.summary) || {}).summary || '',\n    note: (list.find((a) => a.note && a.site === 'nextworks') || {}).note || '',\n    official_url: official,\n    original_urls: urls,\n    already_covered: old, // 지난 호에서 이미 다룬 소식이면 그 날짜\n    title_only: list.every((a) => a.title_only),\n    sources: list.map((a) => ({ site: a.site_name, title: a.title, summary: a.summary, url: a.url, issue_url: a.issue_url, issue_date: a.issue_date })),\n  };\n});\n// 이미 다룬 소식과 본문 없는 소식은 목록에는 남기되 핵심 기사로는 고르지 않는다.\nconst ok = (s) => !s.already_covered && !s.title_only;\nstories.sort((a, b) => ok(b) - ok(a) || b.score - a.score || b.mentions - a.mentions);\nstories.forEach((s, i) => { s.rank = i + 1; s.selected = i < TOP_N && ok(s); });\nreturn stories.map((s) => ({ json: s }));\n"
+      },
+      "id": "4c36a625-f878-54f8-9708-ad0d78648991",
+      "name": "중복 통합·점수",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        960,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "combinator": "and",
+          "conditions": [
+            {
+              "id": "15629ea3-9604-5383-94e8-f703d1002d56",
+              "leftValue": "={{ $json.selected }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "4c998b8d-66ab-53f8-a2d0-d1028b935d6c",
+      "name": "핵심 5건",
+      "type": "n8n-nodes-base.filter",
+      "typeVersion": 2.2,
+      "position": [
+        1200,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "combinator": "and",
+          "conditions": [
+            {
+              "id": "81b1c5ff-8548-540d-a82c-86110d40fb22",
+              "leftValue": "={{ $json.alert }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "b51231db-338c-58df-8588-f8cfecce1034",
+      "name": "수집 이상 확인",
+      "type": "n8n-nodes-base.filter",
+      "typeVersion": 2.2,
+      "position": [
+        960,
+        240
+      ]
+    },
+    {
+      "parameters": {
+        "errorMessage": "=수집 이상: {{ $input.all().map(i => i.json.name + ' - ' + i.json.status + ' (' + i.json.message + ')').join(' / ') }}"
+      },
+      "id": "b924eda0-651f-52ee-a5cd-b60125cfbfe9",
+      "name": "이상 알림",
+      "type": "n8n-nodes-base.stopAndError",
+      "typeVersion": 1,
+      "position": [
+        1200,
+        240
+      ],
+      "executeOnce": true
+    }
+  ],
+  "connections": {
+    "평일 08:10": {
+      "main": [
+        [
+          {
+            "node": "수집 대상",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "직접 실행": {
+      "main": [
+        [
+          {
+            "node": "수집 대상",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "수집 대상": {
+      "main": [
+        [
+          {
+            "node": "페이지 받기",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "페이지 받기": {
+      "main": [
+        [
+          {
+            "node": "기사 추출",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "기사 추출": {
+      "main": [
+        [
+          {
+            "node": "중복 통합·점수",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "수집 이상 확인",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "중복 통합·점수": {
+      "main": [
+        [
+          {
+            "node": "핵심 5건",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "수집 이상 확인": {
+      "main": [
+        [
+          {
+            "node": "이상 알림",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1",
+    "timezone": "Asia/Seoul"
+  },
+  "active": false,
+  "pinData": {}
+}

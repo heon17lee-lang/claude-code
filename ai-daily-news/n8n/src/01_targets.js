@@ -1,0 +1,35 @@
+// [수집 대상] 오늘 받아올 주소 목록을 만든다.
+// 사이트를 추가할 때: 아래 목록에 한 줄 추가 + [기사 추출] 노드의 PARSERS 에 같은 id 로 추출 함수 추가.
+
+// 특정 날짜로 다시 돌려 볼 때만 채운다. 예: '2026-12-21'. 비워 두면 오늘(한국 시간).
+const RUN_DATE = '';
+
+const DAY = 86400000;
+const fmt = (ms) => new Date(ms).toISOString().slice(0, 10);
+const today = RUN_DATE || fmt(Date.now() + 9 * 3600000); // 한국 시간 기준 날짜
+const base = Date.parse(today + 'T00:00:00Z');
+
+// 평일은 하루치, 월요일은 토·일·월 3일치를 모은다.
+const days = new Date(base).getUTCDay() === 1 ? 3 : 1;
+const dates = [];
+for (let i = 0; i < days; i++) dates.push(fmt(base - i * DAY));
+const oldest = dates[dates.length - 1];
+
+// AI Lounge 는 발행 날짜 대신 등록 시각이 있어서 시간 범위로 고른다 (전날 08시 ~ 당일 24시, 한국 시간).
+const from = new Date(Date.parse(oldest + 'T08:00:00+09:00') - DAY).toISOString();
+const to = new Date(Date.parse(today + 'T00:00:00+09:00') + DAY).toISOString();
+
+const targets = [
+  { site: 'nextworks', name: 'Nextworks', region: '국내', url: 'https://blog.nextworks.dev/rss.xml' },
+  { site: 'baeksang', name: 'Mrbaeksang', region: '국내', url: 'https://baeksang.dev/rss.xml' },
+  { site: 'dailyaithread', name: 'Daily AI Thread', region: '국내', url: 'https://www.dailyaithread.com/feed.xml' },
+  // TLDR 은 미국 날짜로 발행되어 한국 아침에는 전날 호가 최신이다.
+  ...dates.map((d) => {
+    const issue = fmt(Date.parse(d + 'T00:00:00Z') - DAY);
+    return { site: 'tldr', name: 'TLDR AI', region: '해외', url: 'https://tldr.tech/ai/' + issue, issue };
+  }),
+  // AI Lounge 기사 페이지는 자동 접속을 막아 두어, 공개 사이트맵에서 제목과 시각만 쓴다.
+  { site: 'ailounge', name: 'AI Lounge', region: '해외', url: 'https://ai.lounge.ai/sitemap.xml' },
+];
+
+return targets.map((t) => ({ json: { ...t, today, dates, from, to } }));
