@@ -1244,7 +1244,7 @@ td.c,th.c{text-align:center}
     <div><b>업무차량 운행일지 자동화</b><span>Prototype Mock-up · 화면의 인물·차량·수치는 가상 데이터입니다 (주차장 이름만 실제 기준)</span></div>
   </div>
   <div class="seg" id="seg">
-    <button data-mode="web" class="on"><svg class="i s" viewBox="0 0 24 24"><rect width="20" height="14" x="2" y="3" rx="2"/><path d="M8 21h8M12 17v4"/></svg>웹 화면 <small>정산 담당자</small></button>
+    <button data-mode="web" class="on"><svg class="i s" viewBox="0 0 24 24"><rect width="20" height="14" x="2" y="3" rx="2"/><path d="M8 21h8M12 17v4"/></svg>웹 화면 <small>관리 담당자</small></button>
     <button data-mode="mobile"><svg class="i s" viewBox="0 0 24 24"><rect width="14" height="20" x="5" y="2" rx="2"/><path d="M12 18h.01"/></svg>모바일 화면 <small>운행자</small></button>
   </div>
   <div class="demo-actions"><button data-act="reset" title="시연 데이터를 처음 상태로 되돌립니다"><svg class="i s" viewBox="0 0 24 24"><path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16"/><path d="M8 16H3v5"/></svg>시연 초기화</button></div>
@@ -1267,7 +1267,7 @@ td.c,th.c{text-align:center}
     <div class="m-guide">
       <span class="chip dark">운행자 모바일 화면</span>
       <h3 style="margin-top:12px">차량 공유 앱처럼<br/>예약하고, 찍고, 반납</h3>
-      <p>지금은 9대 모두 운행일지가 없어서, 이 앱이 본부의 차량 예약 · 운행일지를 처음부터 기록하는 원본이 됩니다(그룹웨어 병행 없음). 운행자는 사용 위치에서 업무차량을 골라 빈 시간만 예약하고, 반납할 때 안내대로 계기판·주차 위치 사진을 찍고 주차장·층·구역·번호를 고릅니다. 사내물류 차량은 예약 없이 상시 운행하고 차량마다 고정 운전 담당(연차 때는 백업)이 기록하며, 거점 간 이동하는 직원은 '탑승' 탭에서 보통 도착 시각을 봅니다. 앱 설치는 없습니다 (모바일 웹).</p>
+      <p>지금 단체톡방으로 공유하는 마지막 주행거리 등을 반납 화면에서 사진과 선택으로 받아, 운행일지까지 자동으로 정리합니다. 운행자는 사용 위치에서 업무차량을 골라 빈 시간만 예약하고, 반납할 때 안내대로 계기판·주차 위치 사진을 찍고 주차장·층·구역·번호를 고릅니다. 사내물류 차량은 예약 없이 상시 운행하고 차량마다 고정 운전 담당(연차 때는 백업)이 기록하며, 거점 간 이동하는 직원은 '탑승' 탭에서 보통 도착 시각을 봅니다. 앱 설치는 없습니다 (모바일 웹).</p>
       <div class="gl" id="mguide"></div>
     </div>
     <div class="pwrap" id="pwrap">
@@ -1476,19 +1476,19 @@ function genTrips(){
 }
 const ACT0=[
   {ic:'pin',c:'db',t:'거점 도착 기록 · 카니발 1 · 기흥 OO동 하역장 13:33 (오후 1회)',w:'13:33'},
-  {ic:'workflow',c:'rule',t:'WF-03 정기 점검 · 셀토스 예약 종료(13:30) 확인 → 14:00 1차 메일 예약',w:'13:30'},
-  {ic:'camera',c:'ai',t:'WF-01 접수 후처리 · 스타리아 2 오전 운행 반납 · 판독 완료, 출발누계 대기(BR-15)',w:'12:41'},
-  {ic:'camera',c:'ai',t:'WF-01 접수 후처리 · 스포티지 1(동탄 · ESOP) · 규칙 모두 통과 → 운행일지 자동 기록',w:'11:41'},
-  {ic:'mail',c:'rule',t:'WF-06 예약 알림 · 셀토스 12/16 09:30~12:00 · 예약자에게 확인 메일',w:'11:20'},
-  {ic:'mail',c:'human',t:'WF-03 2차 메일 · 서OO 프로(스타리아 2 · 12/14 하루 끝 반납 미접수) → 현황판 표시',w:'09:00'},
-  {ic:'list',c:'db',t:'WF-04 일일 요약 메일 · 확인 필요 3 · 미접수 1 · 보완 1',w:'08:50'},
+  {ic:'workflow',c:'rule',t:'정기 점검 · 셀토스 예약 종료(13:30) 확인 → 14:00 1차 메일 예약',w:'13:30'},
+  {ic:'camera',c:'ai',t:'반납 판독 · 스타리아 2 오전 운행 반납 · 판독 완료, 출발누계 대기(BR-15)',w:'12:41'},
+  {ic:'camera',c:'ai',t:'반납 판독 · 스포티지 1(동탄 · ESOP) · 규칙 모두 통과 → 운행일지 자동 기록',w:'11:41'},
+  {ic:'mail',c:'rule',t:'예약 알림 · 셀토스 12/16 09:30~12:00 · 예약자에게 확인 메일',w:'11:20'},
+  {ic:'mail',c:'human',t:'2차 메일 · 서OO 프로(스타리아 2 · 12/14 하루 끝 반납 미접수) → 현황판 표시',w:'09:00'},
+  {ic:'list',c:'db',t:'일일 요약 메일 · 확인 필요 3 · 미접수 1 · 보완 1',w:'08:50'},
 ];
 const NOTI0=[
   {w:'12/15 09:00',to:'서OO 프로',car:'B',trip:'12/14 하루 운행 (반납 없음)',kind:'2차 리마인드',ch:'회사 메일',res:'발송'},
-  {w:'12/15 08:50',to:'정산 담당자',car:'',trip:'일일 요약',kind:'일일 요약',ch:'회사 메일',res:'발송'},
+  {w:'12/15 08:50',to:'관리 담당자',car:'',trip:'일일 요약',kind:'일일 요약',ch:'회사 메일',res:'발송'},
   {w:'12/14 18:00',to:'서OO 프로',car:'B',trip:'12/14 하루 운행 (반납 없음)',kind:'1차 리마인드',ch:'회사 메일',res:'발송'},
   {w:'12/14 17:52',to:'강OO 팀장',car:'T',trip:'12/14 13:00~16:00',kind:'보완 요청',ch:'회사 메일',res:'발송'},
-  {w:'12/14 08:50',to:'정산 담당자',car:'',trip:'일일 요약',kind:'일일 요약',ch:'회사 메일',res:'발송'},
+  {w:'12/14 08:50',to:'관리 담당자',car:'',trip:'일일 요약',kind:'일일 요약',ch:'회사 메일',res:'발송'},
 ];
 const MAIL0=[
   {id:'m2',ic:'checkc',c:'ok',t:'12/11 예약 없이 이용한 운행이 기록됐어요',s:'담당자 확인 완료 · 운행일지에 기록됨',w:'12/14 10:12'},
@@ -1588,14 +1588,14 @@ function shotRcpt(f){if(!f)return shotEmpty('receipt','주유 없음');return `<
 function shotEmpty(i,l){return `<div class="shot empty"><div>${ic(i==='receipt'?'receipt':i==='pillar'?'parking':'gauge')}${l}</div></div>`;}
 
 /* =========================================================
-   Web — 정산 담당자 검토 콘솔
+   Web — 관리 담당자 검토 콘솔
 ========================================================= */
 const WNAV=[
   {g:'개요',items:[['dash','dash','대시보드']]},
   {g:'운행',items:[['book','calendar','예약 현황'],['review','ucheck','운행 검토'],['except','alert','미접수 · 예외'],['cars','car','차량 · 주차 현황'],['ride','bus','사내물류 운행']]},
-  {g:'기록 · 운영',items:[['log','file','운행일지 · 마감'],['noti','workflow','알림 · 워크플로'],['setup','layers','기준 정보']]},
+  {g:'기록 · 운영',items:[['log','file','운행일지 · 마감'],['noti','workflow','알림 · 정기 작업'],['setup','layers','기준 정보']]},
 ];
-const WTITLE={dash:'대시보드',book:'예약 현황',review:'운행 검토',except:'미접수 · 예외',cars:'차량 · 주차 현황',ride:'사내물류 운행',log:'운행일지 · 마감',noti:'알림 · 워크플로',setup:'기준 정보'};
+const WTITLE={dash:'대시보드',book:'예약 현황',review:'운행 검토',except:'미접수 · 예외',cars:'차량 · 주차 현황',ride:'사내물류 운행',log:'운행일지 · 마감',noti:'알림 · 정기 작업',setup:'기준 정보'};
 function wSide(){
   const c=counts();
   const cnt={review:[c.review,''],except:[c.exc,'warn']};
@@ -1603,7 +1603,7 @@ function wSide(){
   ${WNAV.map(g=>`<div class="wnav-t">${g.g}</div><div class="wnav">${g.items.map(([k,i,l])=>`<button class="${S.w.view===k?'on':''}" data-act="wv" data-v="${k}">${ic(i)}${l}${cnt[k]?`<span class="cnt ${cnt[k][0]?cnt[k][1]:'zero'}">${cnt[k][0]}</span>`:''}</button>`).join('')}</div>`).join('')}
   <div class="wside-foot">
     <div class="legend4"><div><i style="background:var(--db)"></i>예약·차량 DB</div><div><i style="background:var(--ai)"></i>사진 판독</div><div><i style="background:var(--rule)"></i>규칙 검증</div><div><i style="background:var(--human)"></i>담당자 확인</div></div>
-    <div class="wprof"><div class="av">정</div><div><b>정산 담당자</b><span>GA센터 1팀 · 확인 · 마감 권한</span></div></div>
+    <div class="wprof"><div class="av">관</div><div><b>관리 담당자</b><span>확인 · 마감 권한 · 9대 전체</span></div></div>
   </div>`;
 }
 function wTop(){
@@ -1643,14 +1643,14 @@ function vDash(){
     {t:'월 마감 · 내보내기',s:`12월 마감 12/31 이후 · 미해결 ${c.review+c.none+c.fix}건`,d:0,now:!c.review},
   ];
   const todo=sortT(S.trips.filter(t=>['review','none','fix'].includes(t.status)&&inScope(t.car)));
-  return `<div class="phead"><div><h1>12월 운행일지 현황</h1><p>반납 사진으로 값이 채워지고 규칙을 통과하면 바로 운행일지에 기록됩니다. 담당자는 경고가 있는 운행만 확인하고 월말에 마감합니다. 지금까지 9대 모두 일지가 없었으므로 기록 시작일부터 이 시스템에만 기록합니다(그룹웨어 병행 없음).</p></div>
+  return `<div class="phead"><div><h1>12월 운행일지 현황</h1><p>반납 사진으로 값이 채워지고 규칙을 통과하면 바로 운행일지에 기록됩니다. 담당자는 경고가 있는 운행만 확인하고 월말에 마감합니다. 차량별 기록 시작일부터 같은 양식으로 쌓입니다.</p></div>
   <div class="r"><button class="btn" data-act="wv" data-v="cars">${ic('parking','s')}주차 현황</button><button class="btn soft" data-act="wv" data-v="review">${ic('ucheck','s')}확인 필요 ${c.review}건 보기</button></div></div>
   <div class="card stepper">${st.map((s,i)=>`<div class="stp ${s.d?'done':s.now?'now':''}"><div class="c">${s.d?ic('check','s'):i+1}</div><div class="t"><b>${s.t}</b><span>${s.s}</span></div></div>`).join('')}</div>
   <div class="g g4 mt16">
     ${kpi('route','var(--primary-s)','var(--primary)','이번 달 운행',c.total,'건',`사내물류 ${S.trips.filter(t=>inScope(t.car)&&CARS[t.car].kind==='logi').length} · 업무차량 ${S.trips.filter(t=>inScope(t.car)&&CARS[t.car].kind==='biz').length}`)}
     ${kpi('ucheck','var(--ai-s)','var(--ai)','확인 필요',c.review,'건',`자동 기록 ${c.reg}건 · 확인 후 기록 ${c.done}건`)}
     ${kpi('alert','var(--warn-s)','var(--warn)','미접수 · 예외',c.exc,'건',`미접수 ${c.none} · 의심 ${c.susp} · 보완 ${c.fix}`,c.exc?'var(--warn-t)':'')}
-    ${kpi('checkc','var(--ok-s)','var(--ok)','운행일지 기록률',c.total?Math.round((c.reg+c.done)/c.total*100):0,'%',`<span class="chip sq ok">이전 0% · 일지 없음</span> 목표 95% · 담당자 연락 ${S.contacts}건`)}
+    ${kpi('checkc','var(--ok-s)','var(--ok)','운행일지 기록률',c.total?Math.round((c.reg+c.done)/c.total*100):0,'%',`<span class="chip sq ok">목표 95%</span> 자동 + 확인 후 기록 · 담당자 연락 ${S.contacts}건`)}
   </div>
   <div class="msec" style="margin:24px 2px 12px;font-size:14px">차량 · 주차 위치 <small style="font-weight:600;color:var(--muted);font-size:12.5px;margin-left:6px">${scopeName()} · ${scopeCars().length}대</small><a data-act="wv" data-v="cars">차량 현황 전체 보기</a></div>
   ${fleetTable()}
@@ -1661,7 +1661,7 @@ function vDash(){
   </div>
   <div class="g g-73 mt16">
     <div class="card"><div class="card-h"><div><h3>운영 지표</h3><p>시스템이 챙기는 구조로 바뀌었는지 확인하는 기준</p></div><span class="chip info">파일럿</span></div><div class="card-b">${kpiList()}</div></div>
-    <div class="card"><div class="card-h"><div><h3>활동 로그</h3><p>n8n 워크플로 · 담당자 조치</p></div></div><div class="card-b act" style="padding-top:8px">${S.act.map(a=>`<div class="ai-row"><span class="ai-ic" style="${actStyle(a.c)}">${ic(a.ic,'s')}</span><div><b>${a.t}</b><span>${a.w}</span></div></div>`).join('')}</div></div>
+    <div class="card"><div class="card-h"><div><h3>활동 로그</h3><p>자동 처리 · 담당자 조치</p></div></div><div class="card-b act" style="padding-top:8px">${S.act.map(a=>`<div class="ai-row"><span class="ai-ic" style="${actStyle(a.c)}">${ic(a.ic,'s')}</span><div><b>${a.t}</b><span>${a.w}</span></div></div>`).join('')}</div></div>
   </div>`;
 }
 function fleetTable(){
@@ -1842,7 +1842,7 @@ function exDetail(e){
     b=`<div class="flow3"><div class="bx"><span>직전 운행 (${dl(p.d)} ${tt(p)})</span><b>${p.user} · 미접수</b></div><span class="muted">${ic('arrow','s')}</span><div class="bx to"><span>이번 운행 (${dl(t.d)} ${tt(t)})</span><b>출발누계 대기</b></div></div>
     <div class="note info">${ic('hourglass')}<div>운행 순서대로만 누계를 확정합니다 (BR-15). 직전 운행이 접수되면 출발누계가 채워지고 이 건은 자동으로 검토 대기로 돌아옵니다.</div></div>`;
     f=`<button class="btn" data-act="exSel" data-v="${p.id}|none">직전 운행 보기</button><button class="btn" data-act="row" data-v="${t.id}">${ic('eye','s')}상세 보기</button>`;}
-  if(e.k==='fix'){b=`<div class="mailv"><div class="mh"><b>[업무차량] 운행일지 보완 요청 · ${c.name} ${dl(t.d)}</b>받는 사람: ${t.user} · 보낸 시각: ${t.fixAt} · WF-02</div><div class="mb">${t.user}님, ${dl(t.d)} ${t.t1}~${t.t2} ${c.name} 운행일지에 아래 보완이 필요합니다.<br/><b>· ${(t.fixWhat||[]).join('<br/>· ')}</b><br/>메일의 [보완하기] 버튼을 누르면 해당 촬영 화면이 바로 열립니다.</div></div>`;
+  if(e.k==='fix'){b=`<div class="mailv"><div class="mh"><b>[업무차량] 운행일지 보완 요청 · ${c.name} ${dl(t.d)}</b>받는 사람: ${t.user} · 보낸 시각: ${t.fixAt}</div><div class="mb">${t.user}님, ${dl(t.d)} ${t.t1}~${t.t2} ${c.name} 운행일지에 아래 보완이 필요합니다.<br/><b>· ${(t.fixWhat||[]).join('<br/>· ')}</b><br/>메일의 [보완하기] 버튼을 누르면 해당 촬영 화면이 바로 열립니다.</div></div>`;
     f=`<button class="btn" data-act="row" data-v="${t.id}">${ic('eye','s')}상세 보기</button><button class="btn" data-act="fixReq" data-v="${t.id}">${ic('mail','s')}다시 요청</button>`;}
   return `<div class="card aid"><div class="card-h"><div><h3>${EXT[e.k][0]} · ${c.name} ${c.plate}</h3><p>${dl(t.d)} ${tt(t)} · ${t.user} · ${t.purpose} → ${t.dest}</p></div>${stChip(t)}</div><div class="card-b">${b}<div style="display:flex;gap:8px;justify-content:flex-end;margin-top:18px">${f}</div></div></div>`;
 }
@@ -1863,15 +1863,15 @@ function vCars(){
 }
 
 
-/* ---------- 알림 · 워크플로 ---------- */
+/* ---------- 알림 · 정기 작업 ---------- */
 function vNoti(){
-  const WF=[['WF-01','접수 후처리','접수 완료 시 (Webhook)','사진 판독 → 규칙 검증 → 자동 기록 또는 확인 필요 → 주차 위치 공유','~170','12:41'],['WF-02','보완 요청 메일','담당자 [보완 요청] 버튼','회사 메일로 보완 링크 발송','~25','12/14 17:52'],['WF-03','정기 점검','30분마다 · 08~21시','예약 종료 · 미접수 확인 → 리마인드 · 현황판 · 다음 예약 30분 전 키 인계 안내','~570',S.checked?S.clock:'13:30'],['WF-04','일일 요약','영업일 08:50','담당자에게 검토 · 미접수 요약 메일','22','08:50'],['WF-05','보관 정리','매일 03:00','보관 기간 지난 사진 · 거점 원천 기록 삭제','30','03:00'],['WF-06','예약 알림','예약 · 취소 시 (Webhook)','예약자에게 확인 · 취소 메일','~80','11:20'],['WF-07','거점 도착 통계','매일 02:00','최근 4주 거점 도착 기록 → 회차별 보통 도착 · 대기 권장 시각','30','02:00'],['WF-08','월 마감 안내','매월 말일 · 1일','미해결 건 · 마감 안내 메일 (담당자)','2','11/30']];
-  return `<div class="phead"><div><h1>알림 · 워크플로</h1><p>사내 메신저는 폐쇄망이라 쓰지 않고, 회사 메일(필요하면 SMS)로 알립니다. 반복 작업은 n8n 워크플로가 처리합니다.</p></div></div>
+  const WF=[['바로 실행','사진 판독','사진 업로드 확인 시','사진에서 값을 읽어 반납 화면에 바로 표시','12:41'],['바로 실행','반납 처리','[반납] 버튼','규칙 검사 → 자동 기록 또는 확인 필요 → 다음 예약자에게 주차 위치 메일','12:41'],['바로 실행','예약 알림','예약 · 취소 시','예약자에게 확인 · 취소 메일','11:20'],['바로 실행','보완 요청 메일','담당자 [보완 요청] 버튼','회사 메일로 보완 링크 발송','12/14 17:52'],['정해진 시각','정기 점검','평일 30분마다 · 08:00~20:30','예약 종료 · 미접수 확인 → 리마인드 · 현황판 · 다음 예약 30분 전 키 인계 안내',S.checked?S.clock:'13:30'],['정해진 시각','일일 요약','평일 08:50','담당자에게 확인 필요 · 미접수 요약 메일','08:50'],['정해진 시각','보관 정리','매일 03:00','보관 기간 지난 사진 · 거점 원천 기록 삭제','03:00'],['정해진 시각','거점 도착 통계','매일 02:00','최근 4주 거점 도착 기록 → 회차별 보통 도착 · 대기 권장 시각','02:00'],['정해진 시각','월 마감 안내','매월 말일 · 1일','미해결 건 · 마감 안내 메일 (담당자)','11/30']];
+  return `<div class="phead"><div><h1>알림 · 정기 작업</h1><p>사내 메신저는 폐쇄망이라 쓰지 않고, 회사 메일(필요하면 SMS)로 알립니다. 반복 작업은 Supabase가 정해진 시각에 처리합니다.</p></div></div>
   <div class="card"><div class="card-h"><div><h3>리마인드 정책 · 예약 운행</h3><p>사람이 연락하기 전에 시스템이 두 번 먼저 알립니다</p></div><span class="chip">${ic('moon','s')}야간 21:00~08:00 발송 안 함</span></div>
   <div class="card-b"><div class="policy"><div><i>0</i><b>예약 종료</b><span>반납 접수가 없으면 대기 시작</span></div><div><i>+30분</i><b>1차 메일</b><span>접수 링크 포함 · 회사 메일</span></div><div><i>익일 09:00</i><b>2차 메일</b><span>야간이면 다음 날로 미룸</span></div><div><i>2차 후</i><b>현황판 표시</b><span>담당자 미접수 목록에 고정</span></div><div class="ex"><i>예외만</i><b>담당자 직접 연락</b><span>연락 건수 KPI로 관리</span></div></div>
   <div class="note info" style="margin-top:14px">${ic('info')}<div>예약 없이 이용한 운행(BR-23)은 예약 종료 시각이 없어 리마인드 대상이 아닙니다. 대신 누계 공백으로 미기록 운행을 찾아냅니다. 사내물류(상시 운행)는 그날 18:00까지 반납 접수가 없으면 그날 운행을 시작한 운전 담당(고정 또는 백업)에게 1차 메일을 보냅니다.</div></div></div></div>
-  <div class="card mt16 tcard"><div class="card-h" style="padding-bottom:14px"><div><h3>n8n 워크플로</h3><p>월 실행 합계 약 930회 · 키는 n8n 자격증명 저장소에만 보관 · 그룹웨어 연동 워크플로 없음</p></div></div>
-  <div class="tw"><table><thead><tr><th>ID</th><th>이름</th><th>트리거</th><th>하는 일</th><th class="r">월 실행</th><th>최근 실행</th><th>상태</th></tr></thead><tbody>${WF.map(w=>`<tr><td><span class="wf-id">${w[0]}</span></td><td><b>${w[1]}</b></td><td class="muted">${w[2]}</td><td>${w[3]}</td><td class="r num">${w[4]}</td><td class="num">${w[5]}</td><td><span class="chip ok"><span class="dot"></span>정상</span></td></tr>`).join('')}</tbody></table></div></div>
+  <div class="card mt16 tcard"><div class="card-h" style="padding-bottom:14px"><div><h3>자동 처리 목록</h3><p>바로 실행 4가지 · 정해진 시각 5가지 · API 키는 서버 함수에만 보관</p></div></div>
+  <div class="tw"><table><thead><tr><th>실행 방식</th><th>이름</th><th>언제</th><th>하는 일</th><th>최근 실행</th><th>상태</th></tr></thead><tbody>${WF.map(w=>`<tr><td><span class="wf-id">${w[0]}</span></td><td><b>${w[1]}</b></td><td class="muted">${w[2]}</td><td>${w[3]}</td><td class="num">${w[4]}</td><td><span class="chip ok"><span class="dot"></span>정상</span></td></tr>`).join('')}</tbody></table></div></div>
   <div class="card mt16 tcard"><div class="card-h" style="padding-bottom:14px"><div><h3>알림 이력</h3><p>최근 발송 · 회사 메일 기준</p></div></div>
   <div class="tw"><table><thead><tr><th>시각</th><th>받는 사람</th><th>차량 · 운행</th><th>종류</th><th>채널</th><th>결과</th></tr></thead><tbody>${S.noti.map(n=>`<tr><td class="num">${n.w}</td><td><b>${n.to}</b></td><td>${n.car?CARS[n.car].name+' · ':''}${n.trip}</td><td><span class="chip sq ${n.kind.includes('보완')?'warn':n.kind.includes('리마인드')?'info':n.kind.includes('확정')||n.kind.includes('등록')?'ok':''}">${n.kind}</span></td><td>${ic('mail','s')} ${n.ch}</td><td class="res-ok">${ic('check','s')}${n.res}</td></tr>`).join('')}</tbody></table></div></div>`;
 }
@@ -2562,33 +2562,33 @@ function vLog(){
     <div class="lchips">${C.map(k=>`<button class="${k===car?'on':''}" data-act="logCar" data-v="${k}">${CARS[k].name}</button>`).join('')}</div></div>
     <div class="tw" style="max-height:700px"><table><thead><tr><th>사용일자</th><th>운행 시간</th><th>운행자</th><th>사용목적</th><th>목적지</th><th class="r">출발누계</th><th class="r">도착누계</th><th class="r">거리</th><th>주차</th><th class="r">주유</th><th>상태</th></tr></thead>
     <tbody>${T.map(t=>`<tr class="click" data-act="row" data-v="${t.id}"><td class="num" style="white-space:nowrap">${dl(t.d)}</td><td class="num" style="white-space:nowrap">${tt(t)}</td><td style="white-space:nowrap">${t.user}${unresB(t)}</td><td style="white-space:nowrap">${t.purpose}</td><td>${t.dest}</td><td class="r num">${fmt(t.start)}</td><td class="r num">${fmt(t.end)}</td><td class="r num">${km(t)!=null?km(t)+'km':'—'}</td><td class="muted" style="white-space:nowrap">${t.floor?`${lotOf(t).split(' ')[0]} ${t.floor} ${t.spot||''}`:'—'}</td><td class="r num">${t.fuel?won(t.fuel.amt):'—'}</td><td>${stChip(t)}</td></tr>`).join('')}</tbody></table></div></div>
-  <div class="g g-73 mt16"><div class="note info">${ic('info')}<div><b>내보내기 양식</b> · 운행일지와 주유대장은 기존 그룹웨어 화면과 같은 항목 순서로 내보내, 나중에 본사 총무 앱으로 옮기거나 감사 · 정산 자료로 쓸 수 있게 합니다. 셀토스 · 티볼리 · 스포티지 같은 승용차는 <b>업무용승용차 운행기록부</b>(사용일자 · 사용자 · 주행 전후 계기판 거리 · 업무용 사용거리) 양식으로도 내보냅니다 — 대상은 업무차량 4대(셀토스 · 티볼리 · 스포티지 2)로 확정. 업무차량은 출퇴근에 쓰지 않으므로 출퇴근용 거리는 0, 일반 업무용 = 주행거리. 세부 양식은 재무 · 세무 담당 확인.</div></div>
+  <div class="g g-73 mt16"><div class="note info">${ic('info')}<div><b>내보내기 양식</b> · 운행일지와 주유대장은 기존 그룹웨어 화면과 같은 항목 순서로 내보내, 나중에 총무타임으로 옮기거나 감사 · 보고 자료로 쓸 수 있게 합니다. 셀토스 · 티볼리 · 스포티지 같은 승용차는 <b>업무용승용차 운행기록부</b>(사용일자 · 사용자 · 주행 전후 계기판 거리 · 업무용 사용거리) 양식으로도 내보냅니다 — 대상은 업무차량 4대(셀토스 · 티볼리 · 스포티지 2)로 확정. 업무차량은 출퇴근에 쓰지 않으므로 출퇴근용 거리는 0, 일반 업무용 = 주행거리. 세부 양식은 재무 · 세무 담당 확인.</div></div>
   <div class="note warn">${ic('alert')}<div><b>월 마감</b> · 확인 필요 · 미접수 · 보완 요청이 0건이어야 마감할 수 있고, 마감한 달은 고칠 때 사유를 남깁니다 (BR-29). 마감하면 그달 파일을 한 번 더 내보내 보관합니다.</div></div></div>`;
 }
 
 /* ---------- 웹: 기준 정보 (본부 템플릿) ---------- */
 function vSetup(){
   const card=(i,t,n,sub,rows)=>`<div class="card scard"><div class="card-h"><div><h3><span class="si">${ic(i,'s')}</span>${t}</h3><p>${sub}</p></div><span class="chip">${n}</span></div><div class="card-b"><div class="kv" style="margin-top:0">${rows.map(r=>`<div><span>${r[0]}</span><b>${r[1]}</b></div>`).join('')}</div></div></div>`;
-  return `<div class="phead"><div><h1>기준 정보 · 본부 템플릿</h1><p>이 시스템은 본부 하나를 한 단위로 씁니다. 다른 본부 · 사업장으로 넓힐 때는 아래 기준 정보만 새로 넣으면 되고, 화면 · 규칙 · 워크플로는 그대로 씁니다.</p></div>
+  return `<div class="phead"><div><h1>기준 정보 · 본부 템플릿</h1><p>이 시스템은 본부 하나를 한 단위로 씁니다. 다른 본부 · 사업장으로 넓힐 때는 아래 기준 정보만 새로 넣으면 되고, 화면 · 규칙은 그대로 씁니다.</p></div>
   <div class="r"><button class="btn" data-act="expo" data-v="기준 정보 양식">${ic('download','s')}양식 내려받기 (CSV)</button><button class="btn pri" data-act="toast" data-v="목업 화면입니다 · 가져오기 전에 미리보기와 검증(필수값 · 중복 · 참조)을 거칩니다">${ic('upload','s')}가져오기</button></div></div>
   <div class="card stepper s5">${[['기준 정보 채우기','양식(CSV)에 조직 · 위치 · 차량 · 사람'],['가져오기 · 검증','필수값 · 중복 · 참조 오류 미리보기'],['키 보유자 지정','차량별 현재 키 보유자 · 인계 방법 안내'],['기록 시작','차량별 계기판 사진 1장 = 첫 출발누계'],['안내 · 운영','운행자 · 운전 담당 안내 · 2주 파일럿']].map((x,i)=>`<div class="stp ${i===0?'now':''}"><div class="c">${i+1}</div><div class="t"><b>${x[0]}</b><span>${x[1]}</span></div></div>`).join('')}</div>
   <div class="g g3 mt16">
-    ${card('users','조직','OO본부','테넌트 1개 = 본부 1개',[['사업부',Object.values(DIVS).join(' · ')],['확인 · 마감 담당','GA센터 1팀 정산 담당 1명 (9대 전체)'],['관리자','2명 이상 (조직 계정)']])}
+    ${card('users','조직','OO본부','테넌트 1개 = 본부 1개',[['사업부',Object.values(DIVS).join(' · ')],['관리 담당자','1명 지정 필요 (9대 확인 · 마감)'],['시스템 관리자','2명 이상 (조직 계정)']])}
     ${card('pin','사용 위치 · 사업장',`${Object.keys(AREAS).length}곳 · ${Object.values(AREAS).reduce((a,x)=>a+x.sites.length,0)}곳`,'위치 그룹 → 사업장',Object.keys(AREAS).map(a=>[AREAS[a].name,AREAS[a].sites.join(' · ')]))}
     ${card('parking','주차장',`${ALL_LOTS.length}곳`,'이름은 실제 기준 · 층 · 기둥은 가상',Object.keys(SITE_LOTS).map(k=>[k,SITE_LOTS[k].join(' · ')]))}
     ${card('bus','거점 (사내물류)',`${Object.keys(STOPS).length}곳`,'탑승 위치 안내 문구 포함',Object.values(STOPS).map(x=>[x.name,x.spot]))}
     ${card('car','차량',`${CAR_IDS.length}대`,'사업부 · 구분 · 위치 · 유종 · 운영 방식',GROUPS.map(([dv,kd])=>[`${DIVS[dv]} · ${KINDS[kd]}`,carsOf(dv,kd).map(x=>CARS[x].name).join(', ')]))}
     ${card('user','운전 담당 (사내물류)',`${Object.keys(LOGI_DRV).length}대`,'가상 명단 · 정식 진행 때 받은 명단으로 교체 · 연차 때 백업이 운행',Object.keys(LOGI_DRV).map(k=>[CARS[k].name,`${LOGI_DRV[k][0]} · 백업 ${LOGI_DRV[k][1]}`]))}
-    ${card('gauge','기록 시작','병행 없음','지금은 9대 모두 일지가 없음 · 시작일부터 이 시스템에만',[['판독 테스트','사전 테스트 완료 → 실차 2회 + 그림자 판독'],['기록 시작일','파일럿 첫날 (설정값)'],['첫 출발누계','차량별 계기판 사진 1장 · 첫 운행 전'],['기존 기록 · 이관','없음 · 그룹웨어 병행하지 않음'],['자동 기록','첫 2주 끔 → 전수 확인 후 켬'],['거점 도착 1탭','내부 검토(노사 · 법무) 후 켜는 설정값']])}
+    ${card('gauge','기록 시작','차량별 시작일','단체톡방 공유 → 시작일부터 이 시스템에 기록',[['판독 테스트','사전 테스트 완료 → 실차 2회 + 파일럿 사진 1회'],['기록 시작일','파일럿 첫날 (설정값)'],['첫 출발누계','차량별 계기판 사진 1장 · 첫 운행 전'],['지난 공유 내용','옮기지 않음 · 기준 누계 확인에만 참고'],['자동 기록','첫 2주 끔 → 전수 확인 후 켬'],['거점 도착 1탭','내부 검토(노사 · 법무) 후 켜는 설정값']])}
     ${card('list','사용목적 옵션','5개','운행일지 사용목적 · 예약 텍스트에서 추천',[['업무차량','대외 협의 · 고객사 방문 · 협력사 미팅 · 현장 점검'],['사내물류','물품 운반 (고정 · 자동)'],['기타','직접 입력 · 담당자 확인'],['초기값','기존 그룹웨어 일지 옵션 (기록은 없었음)']])}
     ${card('shield','운영 정책','정책값','본부마다 다르게 둘 수 있는 값',[['예약 시간 · 단위','08:00~20:00 · 30분'],['키 인계','직전 → 다음 이용자 직접 · 30분 전 메일'],['예약 대상','업무차량 · 본부 직원'],['운행기록부 대상','업무차량 4대 · 출퇴근용 0'],['리마인드','종료 +30분 · 익일 09:00 · 야간 미발송'],['자동 기록','규칙 통과 건 (파일럿 첫 2주는 전수 확인)'],['사진 · 거점 기록 보관','1년 · 90일 (가정)']])}
   </div>
   <div class="card mt16"><div class="card-h"><div><h3>역할</h3><p>로그인은 사내 계정(메일) 기준 · 역할은 기준 정보에서 지정</p></div></div><div class="card-b"><div class="opt3 o4">
     <div><b>운행자</b><span>업무차량 예약 · 반납 · 예약 없이 이용 기록 · 탑승 안내 보기</span></div>
     <div><b>운전 담당 (사내물류)</b><span>차량별 고정 1명 + 백업 · 운행 시작 · 거점 도착 1탭 · 반납</span></div>
-    <div><b>정산 담당</b><span>확인 필요 처리 · 보완 요청 · 월 마감 · 내보내기 (담당 범위 안에서)</span></div>
+    <div><b>관리 담당</b><span>확인 필요 처리 · 보완 요청 · 월 마감 · 내보내기 (담당 범위 안에서)</span></div>
     <div><b>관리자</b><span>기준 정보 · 정책값 · 사용자 · 역할 관리</span></div></div>
-    <div class="note info mt16">${ic('info')}<div>본사 부서는 별도 총무 앱을 씁니다. 나중에 총무 앱으로 옮기게 되면 운행일지 · 주유대장 · 예약 · 기준 정보를 표준 파일(CSV · Excel)로 내보내 넘깁니다. 이 시스템은 그 전까지 본부 단위 기록 시스템 역할을 합니다.</div></div></div></div>`;
+    <div class="note info mt16">${ic('info')}<div>파일럿 동안은 총무타임과 연동하지 않고 따로 운영합니다. 효과가 확인된 기능은 기업부설연구소와 협의해 총무타임으로 옮기고, 운행일지 · 주유대장 · 예약 · 기준 정보는 표준 파일(CSV · Excel)로 넘깁니다.</div></div></div></div>`;
 }
 
 S=fresh();
@@ -2662,10 +2662,10 @@ function submitIntake(){
     const nP=1+1+(S.m.fuelOn?1:0);
     if(ctx.type==='res'){t=trip(ctx.id);const resub=t.status==='fix';
       Object.assign(t,base,{flags});
-      log('camera','ai',`WF-01 반납 ${resub?'재처리':'후처리'} · 셀토스 ${ME} · 사진 ${nP}장 · 위치 ${L.floor||''} ${sp||''} (운행자 입력)${flags.includes('loc')?' · 사진 대조 다름':''}`);
+      log('camera','ai',`반납 ${resub?'재처리':'후처리'} · 셀토스 ${ME} · 사진 ${nP}장 · 위치 ${L.floor||''} ${sp||''} (운행자 입력)${flags.includes('loc')?' · 사진 대조 다름':''}`);
       if(!resub)log('pin','db',`반납 위치 공유 · 셀토스 ${L.floor||''} ${sp||''} + 사진 → 다음 예약자 ${nextOf('S').split(' ').slice(-2).join(' ')}`);
     }else{S.unresN++;t=Object.assign({id:'SU'+S.unresN,car:'S',d:15,t1:S.m.unres.t,t2:S.clock,user:ME,exp:d.exp,start:d.start,reserved:false},base,{conf:97,flags:['unres'].concat(flags)});
-      S.trips.push(t);log('camera','ai',`WF-01 반납 후처리 · 셀토스 ${ME} · 예약 없음(BR-23) · ${t.t1}~${t.t2}`);}
+      S.trips.push(t);log('camera','ai',`반납 후처리 · 셀토스 ${ME} · 예약 없음(BR-23) · ${t.t1}~${t.t2}`);}
     S.m.lastId=t.id;S.m.started=false;
     mmail({ic:'checkc',c:'ok',t:`셀토스 반납 완료${t.reserved?'':' (예약 없음)'}`,s:`${t.status==='reg'?'운행일지에 기록됐어요':'담당자 확인 후 기록돼요'} · 반납 위치 ${t.floor||''} ${t.spot||''} 공유됨`,unread:false});
     closeSheet();S.m.step='done';rerenderKeepScroll();document.getElementById('mview').scrollTop=0;
@@ -2685,8 +2685,8 @@ function runCheck(){
     ['human','dash','현황판 갱신','2차 메일 후 미접수만 담당자에게',`${board}건`],
   ];
   const col={rule:'var(--rule)',db:'var(--db)',ai:'var(--ai)',human:'var(--human)',ok:'var(--ok)'};
-  openModal(`<div class="mdl"><div class="mc-h"><h3>정기 점검 실행 <span class="wf-id" style="margin-left:6px">WF-03</span></h3><button class="icon-btn" data-act="closeModal" style="width:32px;height:32px">${ic('x','s')}</button></div>
-  <div class="mc-b"><p class="muted" style="font-size:13px;margin-bottom:14px">평소에는 30분마다 자동으로 돕니다(08~21시). 시연을 위해 지금 한 번 실행합니다${send1?' — 14:00 회차로 가정':''}.</p>
+  openModal(`<div class="mdl"><div class="mc-h"><h3>정기 점검 실행</h3><button class="icon-btn" data-act="closeModal" style="width:32px;height:32px">${ic('x','s')}</button></div>
+  <div class="mc-b"><p class="muted" style="font-size:13px;margin-bottom:14px">평소에는 30분마다 자동으로 돕니다(08:00~20:30). 시연을 위해 지금 한 번 실행합니다${send1?' — 14:00 회차로 가정':''}.</p>
   <div class="vsteps">${steps.map((s,i)=>`<div class="vs" id="vs${i}"><span class="vi" data-c="${col[s[0]]}">${ic(s[1],'s')}</span><div><b>${s[2]}</b><span>${s[3]}</span></div><span class="vr">${s[4]}</span></div>`).join('')}</div>
   <div id="vsum" style="display:none"><div class="vsum"><div style="background:var(--primary-s);color:var(--primary-t)"><span>메일 발송</span><b class="num">${send1?1:0}</b></div><div style="background:var(--warn-s);color:var(--warn-t)"><span>현황판</span><b class="num">${board}</b></div><div style="background:var(--danger-s);color:var(--danger-t)"><span>누계 확인</span><b class="num">${seq+gap}</b></div></div>
   <button class="btn pri block lg" style="margin-top:16px" data-act="checkDone">미접수 · 예외 보기 ${ic('arrow','s')}</button></div></div></div>`);
@@ -2698,8 +2698,8 @@ function runCheck(){
     S.checked=true;if(S.clock<'14:00')S.clock='14:00';
     if(send1){s15.rem.stage=1;noti({to:ME,car:'S',trip:'12/15 09:00~13:30',kind:'1차 리마인드'});
       mmail({ic:'mail',c:'rule',t:'[업무차량] 셀토스 반납 접수를 부탁드려요 (1차)',s:'예약 09:00~13:30 · 사진 찍고 위치만 고르면 끝나요',body:`${ME}님, 오늘 09:00~13:30 셀토스 예약이 끝났어요.<br/>아래 버튼을 눌러 반납해 주세요. 안내대로 <b>계기판 · 주차 위치 사진</b>을 찍고 <b>층 · 구역</b>만 고르면 끝나요. 주유했다면 영수증도 함께요.<br/><br/>· 반납하면 다음 예약자에게 반납 위치와 사진이 공유돼요<br/>· 밤 9시~아침 8시에는 알림을 보내지 않아요`,act:'startReturn',actL:'반납하기 열기'});
-      log('mail','rule','WF-03 1차 메일 · 셀토스 '+ME+' (예약 종료 +30분)');}
-    else log('workflow','rule','WF-03 정기 점검 · 추가 발송 없음');
+      log('mail','rule','1차 메일 · 셀토스 '+ME+' (예약 종료 +30분)');}
+    else log('workflow','rule','정기 점검 · 추가 발송 없음');
     rerenderKeepScroll();
   },steps.length*400+400);
 }
@@ -2707,7 +2707,7 @@ function fixModal(id){
   const t=trip(id),c=CARS[t.car];
   const R=['계기판 사진 다시 찍기','주차 위치 다시 확인','영수증 확인','운행 내용 확인 (누계 공백)'];
   const def=t.flags.includes('gap')?3:t.flags.includes('fuel')?2:t.flags.includes('loc')?1:t.flags.includes('odo')?0:0;
-  openModal(`<div class="mdl"><div class="mc-h"><h3>보완 요청 메일 <span class="wf-id" style="margin-left:6px">WF-02</span></h3><button class="icon-btn" data-act="closeModal" style="width:32px;height:32px">${ic('x','s')}</button></div><div class="mc-b">
+  openModal(`<div class="mdl"><div class="mc-h"><h3>보완 요청 메일</h3><button class="icon-btn" data-act="closeModal" style="width:32px;height:32px">${ic('x','s')}</button></div><div class="mc-b">
   <div class="kv" style="margin-top:0"><div><span>받는 사람</span><b>${t.user}</b></div><div><span>운행</span><b>${c.name} ${dl(t.d)} ${t.t1}~${t.t2}</b></div><div><span>채널</span><b>회사 메일</b></div></div>
   <div class="sec-t" style="margin-top:16px">요청 항목 (여러 개 선택 가능)</div>
   <div class="ochips" id="fixr">${R.map((r,i)=>`<button class="${i===def?'on':''}" data-act="fixr">${r}</button>`).join('')}</div>
@@ -2742,7 +2742,7 @@ document.addEventListener('click',e=>{
     case 'fixReq':fixModal(v);break;
     case 'fixr':el.classList.toggle('on');break;
     case 'fixSend':{const t=trip(v);const what=[...document.querySelectorAll('#fixr button.on')].map(b=>b.textContent);if(!what.length){toast('요청 항목을 하나 이상 고르세요');break;}
-      t.status='fix';t.fixAt='12/15 '+S.clock;t.fixWhat=what;noti({to:t.user,car:t.car,trip:`${dl(t.d)} ${tt(t)}`,kind:'보완 요청'});log('mail','human',`WF-02 보완 요청 · ${t.user} · ${what.join(', ')}`);
+      t.status='fix';t.fixAt='12/15 '+S.clock;t.fixWhat=what;noti({to:t.user,car:t.car,trip:`${dl(t.d)} ${tt(t)}`,kind:'보완 요청'});log('mail','human',`보완 요청 · ${t.user} · ${what.join(', ')}`);
       if(t.user===ME)mmail({ic:'alert',c:'human',t:'[업무차량] 운행일지 보완 요청',s:what.join(', '),body:`${ME}님, ${dl(t.d)} 셀토스 운행일지에 보완이 필요해요.<br/><b>· ${what.join('<br/>· ')}</b>`,act:'startResub',actL:'보완하기'});
       closeModal();closeDrawer();rerenderKeepScroll();toast(`${t.user}에게 보완 요청 메일을 보냈습니다`);break;}
     case 'toast':toast(v);break;
