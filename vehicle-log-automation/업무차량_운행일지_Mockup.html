@@ -2,6 +2,8 @@
 <html lang="ko">
 <head>
 <meta charset="UTF-8" />
+<!-- 외부 통신 차단: 이 파일 안에 든 스크립트·스타일·이미지·글꼴만 쓰고, 서버 호출·외부 파일 불러오기·양식 전송은 브라우저가 막는다 -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; form-action 'none'; base-uri 'none'" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <title>업무차량 운행일지 자동화 · Prototype Mock-up</title>
 <style>
