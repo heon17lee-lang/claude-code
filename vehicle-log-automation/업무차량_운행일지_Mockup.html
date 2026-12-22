@@ -1040,8 +1040,43 @@ td.c,th.c{text-align:center}
 .gantt .gt i.gb span{font-size:11px;white-space:nowrap;opacity:.85;margin-top:1px}
 .gantt .gt i.now{width:2px;margin-left:-1px;background:var(--danger);z-index:2}
 .gantt .gt i.now span{position:absolute;top:-17px;left:50%;transform:translateX(-50%);font-size:10px;font-weight:800;color:#fff;background:var(--danger);border-radius:5px;padding:0 4px}
-.gantt .gr:nth-child(2) .gt i.now span{display:block}
-.gantt .gr:not(:nth-child(2)) .gt i.now span{display:none}
+.gantt .gt i.now span{display:none}
+.gantt .gr.first .gt i.now span{display:block}
+
+/* ---------- 차량 구성 (사업부 · 구분 · 사용 위치) ---------- */
+.kd{display:inline-flex;align-items:center;height:20px;padding:0 7px;border-radius:6px;font-size:11px;font-weight:800;letter-spacing:-.1px}
+.kd.logi{background:#FFF4E5;color:#B54708}
+.kd.biz{background:#E6F6F4;color:#0E7066}
+.achips{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;background:#EEF0F4;border-radius:14px;padding:4px;margin-bottom:12px}
+.achips button{border:0;background:none;border-radius:11px;padding:7px 4px 6px;display:flex;flex-direction:column;align-items:center;gap:1px;color:var(--text2)}
+.achips button b{font-size:13.5px;font-weight:800}
+.achips button small{font-size:10.5px;font-weight:600;color:var(--muted)}
+.achips button.on{background:#fff;box-shadow:0 1px 3px rgba(16,24,40,.12);color:var(--text)}
+.achips button.on small{color:var(--primary)}
+.bkgl{display:flex;align-items:center;gap:7px;margin:4px 2px 8px}
+.bkgl small{font-size:11.5px;color:var(--muted);font-weight:600}
+.bkgl+.bkcars{margin-bottom:12px}
+.bkgl+.mpark{margin-top:0}
+.ftab tr.gh td{background:#F9FAFB;padding-top:9px;padding-bottom:9px;font-size:12.5px}
+.ftab tr.gh td b{margin-right:8px}
+.ftab tr.gh td .kd{margin-right:8px}
+.ftab td{vertical-align:middle}
+.mtab td.gcell{background:#FCFCFD;vertical-align:top;border-right:1px solid var(--line)}
+.mtab td.gcell small{display:block;font-size:11.5px;color:var(--muted);margin-top:5px;font-weight:600}
+.sec-t .kd{margin-left:2px}
+.gantt .gg{display:flex;align-items:center;gap:8px;font-size:12.5px;margin-top:6px;padding:0 2px}
+.gantt .gg:first-of-type{margin-top:0}
+.gantt .gg .muted{font-size:12px}
+
+/* 차량이 많아져 예약 차량 카드를 가로형으로 */
+.bkcars{grid-template-columns:repeat(2,1fr);gap:7px}
+.bkcars button{flex-direction:row;align-items:center;text-align:left;gap:9px;padding:9px 10px;border-radius:14px;min-width:0}
+.bkcars button .ci{width:32px;height:32px;margin:0;flex:none}
+.bkcars button .tx{display:flex;flex-direction:column;min-width:0;flex:1}
+.bkcars button .tx b{font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bkcars button .tx small{font-size:11px}
+.bkcars button em{margin:0;flex:none;align-self:center}
+.bkcars button .tx small{white-space:nowrap}
 
 </style>
 </head>
@@ -1075,7 +1110,7 @@ td.c,th.c{text-align:center}
     <div class="m-guide">
       <span class="chip dark">운행자 모바일 화면</span>
       <h3 style="margin-top:12px">차량 공유 앱처럼<br/>예약하고, 찍고, 반납</h3>
-      <p>운행자는 빈 시간만 골라 예약하고(그룹웨어와 같은 항목), 반납할 때 화면 안내대로 계기판·주차 위치 사진을 찍고 층·구역·번호는 직접 고릅니다. 누계·주유는 사진에서 읽어 채우고 운행자가 확인합니다. 앱 설치는 없습니다 (모바일 웹).</p>
+      <p>운행자는 사용 위치(기흥/화성 · 평택 · 동탄)에서 차량을 고르고 빈 시간만 골라 예약하고(그룹웨어와 같은 항목), 반납할 때 화면 안내대로 계기판·주차 위치 사진을 찍고 주차장·층·구역·번호는 직접 고릅니다. 누계·주유는 사진에서 읽어 채우고 운행자가 확인합니다. 앱 설치는 없습니다 (모바일 웹).</p>
       <div class="gl" id="mguide"></div>
     </div>
     <div class="pwrap" id="pwrap">
@@ -1180,12 +1215,29 @@ const ic=(n,c='')=>`<svg class="i ${c}" viewBox="0 0 24 24">${IC[n]||''}</svg>`;
 /* =========================================================
    가상 데이터 (전부 가상 · 2026년 12월 15일 화요일 기준)
 ========================================================= */
+/* 차량 구성 (사업부 · 구분 · 사용 위치) — 차량 번호 · 유종 · 인물은 가상 */
+const DIVS={DS:'DS지원사업부',ESOP:'ESOP사업부'};
+const KINDS={logi:'사내물류',biz:'업무차량'};
+const AREAS={GH:{name:'기흥/화성',sites:['기흥','화성']},PT:{name:'평택',sites:['평택']},DT:{name:'동탄',sites:['동탄']}};
+const LOTS={기흥:'기흥 OO주차장',화성:'화성 OO주차장',평택:'평택 OO주차장',동탄:'동탄 OO주차장'};
 const CARS={
-  S:{id:'S',name:'셀토스',plate:'12가3456',fuel:'휘발유',use:'주 2~3회 · 보직자 중심',bg:'#E6F6F4',fg:'#0E7066',icon:'car',next:'12/16 (수) 09:30 이OO 매니저'},
-  A:{id:'A',name:'스타리아 1',plate:'34나5678',fuel:'경유',use:'매일 · 실무 담당자 예약',bg:'#EEF1FF',fg:'#2D3FBF',icon:'van',next:'12/16 (수) 08:30 김OO 매니저'},
-  B:{id:'B',name:'스타리아 2',plate:'56다7890',fuel:'경유',use:'매일 · 실무 담당자 예약',bg:'#F2EEFF',fg:'#5925DC',icon:'van',next:'12/16 (수) 09:00 박OO 팀장'},
+  C:{id:'C',name:'카니발 1',plate:'23라4567',fuel:'경유',div:'DS',kind:'logi',area:'GH',bg:'#FFF4E5',fg:'#B54708',icon:'van'},
+  D:{id:'D',name:'카니발 2',plate:'45마6789',fuel:'경유',div:'DS',kind:'logi',area:'GH',bg:'#FFF4E5',fg:'#B54708',icon:'van'},
+  A:{id:'A',name:'스타리아 1',plate:'34나5678',fuel:'경유',div:'DS',kind:'logi',area:'GH',use:'매일 · 담당자 직접 입력',bg:'#EEF1FF',fg:'#2D3FBF',icon:'van'},
+  B:{id:'B',name:'스타리아 2',plate:'56다7890',fuel:'경유',div:'DS',kind:'logi',area:'GH',use:'매일 · 담당자 직접 입력',bg:'#F2EEFF',fg:'#5925DC',icon:'van'},
+  R:{id:'R',name:'레이',plate:'67바8901',fuel:'휘발유',div:'DS',kind:'logi',area:'PT',bg:'#FEF6E7',fg:'#93370D',icon:'car'},
+  S:{id:'S',name:'셀토스',plate:'12가3456',fuel:'휘발유',div:'DS',kind:'biz',area:'GH',use:'주 2~3회 · 이용마다 연락',bg:'#E6F6F4',fg:'#0E7066',icon:'car'},
+  T:{id:'T',name:'티볼리',plate:'78사9012',fuel:'휘발유',div:'DS',kind:'biz',area:'PT',bg:'#E0F2FE',fg:'#026AA2',icon:'car'},
+  P:{id:'P',name:'스포티지 1',plate:'89아0123',fuel:'휘발유',div:'ESOP',kind:'biz',area:'DT',bg:'#FDF2FA',fg:'#C11574',icon:'car',tbd:true},
+  Q:{id:'Q',name:'스포티지 2',plate:'90자1234',fuel:'휘발유',div:'ESOP',kind:'biz',area:'DT',bg:'#FDF2FA',fg:'#C11574',icon:'car',tbd:true},
 };
-const LOT='OO주차장';
+const CAR_IDS=Object.keys(CARS);
+const GROUPS=[['DS','logi'],['DS','biz'],['ESOP','biz']];
+const carsOf=(dv,kd)=>CAR_IDS.filter(x=>CARS[x].div===dv&&CARS[x].kind===kd);
+const areaCars=a=>{const L=CAR_IDS.filter(x=>CARS[x].area===a);return L.filter(x=>CARS[x].kind==='biz').concat(L.filter(x=>CARS[x].kind==='logi'));};
+const homeLot=car=>LOTS[AREAS[CARS[car].area].sites[0]];
+const lotOf=t=>t.lot||homeLot(t.car);
+const LOT=LOTS['기흥'];
 const ME='홍길동 실장';
 const dow=d=>['화','수','목','금','토','일','월'][(d-1)%7];
 const dl=d=>`12/${d} (${dow(d)})`;
@@ -1211,7 +1263,7 @@ function genTrips(){
         const st=odo[car];odo[car]+=km;
         const sp=SPOTS[(d+si*2+ci*3)%SPOTS.length];
         const fu=((d+si+ci)%4===0)?fuelObj(d,String(10+(d%5)).padStart(2,'0'),String((d*7)%60).padStart(2,'0'),'경유',+(38+(d%5)*3.5).toFixed(1),'3001'+String(4100+d*13+ci*7+si)):null;
-        T.push({id:car+d+(si?'p':'a'),car,d,t1:s[0],t2:s[1],user:users[car][si],purpose:pur,dest,via:'',exp,start:st,end:st+km,floor:sp[0],spot:sp[1],fuel:fu,status:'reg',reserved:true,sub:`12/${d} ${si?'17:4':'16:2'}${d%10}`,conf:96+(d%4),flags:[],regAt:`12/${nextBiz(d)}`});
+        T.push({id:car+d+(si?'p':'a'),car,d,t1:s[0],t2:s[1],user:users[car][si],purpose:pur,dest,via:'',exp,start:st,end:st+km,lot:(d+si)%3===0?LOTS['화성']:LOT,floor:sp[0],spot:sp[1],fuel:fu,status:'reg',reserved:true,sub:`12/${d} ${si?'17:4':'16:2'}${d%10}`,conf:96+(d%4),flags:[],regAt:`12/${nextBiz(d)}`});
       });
     });
   });
@@ -1234,6 +1286,29 @@ function genTrips(){
   ];
   S.forEach(x=>T.push(Object.assign({car:'S',via:'',fuel:null,status:'reg',reserved:true,sub:`12/${x.d} 17:05`,conf:98,flags:[],regAt:`12/${nextBiz(x.d)}`},x)));
   T.push({id:'S11',car:'S',d:11,t1:'10:00',t2:'12:40',user:ME,purpose:'현장 점검',dest:'고객사 B',via:'',exp:62,start:12276,end:12340,floor:'B2',spot:'C-08',fuel:null,status:'done',reserved:false,sub:'12/11 12:46',conf:97,flags:['unres'],doneAt:'12/14 10:12'});
+  // 나머지 차량 (가상) — 사내물류는 평일 매일, 업무차량은 주 2~3회로 가정
+  const DL={GH:[['화성 사업장',24,'사내 물류'],['기흥 사업장',24,'사내 물류'],['OO물류센터',46,'물품 운반'],['협력사 D',41,'물품 운반']],PT:[['평택 사업장 내',14,'사내 물류'],['OO물류센터',52,'물품 운반'],['협력사 E',33,'물품 운반']]};
+  const NEW={
+    C:{odo:41200,users:['한OO 주임','오OO 사원'],days:BIZ,slot:['08:30','17:00']},
+    D:{odo:28750,users:['백OO 주임','신OO 사원'],days:BIZ,slot:['09:00','16:30']},
+    R:{odo:15320,users:['장OO 주임'],days:BIZ,slot:['09:30','15:00']},
+    T:{odo:9870,users:['강OO 팀장','조OO 실장'],days:[2,7,10],slot:['10:00','15:00']},
+    P:{odo:22410,users:['임OO 그룹장','문OO 팀장'],days:[1,4,8,10],slot:['09:30','14:30']},
+    Q:{odo:18030,users:['권OO 매니저'],days:[3,9],slot:['13:00','17:30']},
+  };
+  Object.keys(NEW).forEach((car,ci)=>{const n=NEW[car],c=CARS[car];
+    n.days.forEach((d,j)=>{
+      const [dest,exp,pur]=c.kind==='logi'?DL[c.area][(d+ci)%DL[c.area].length]:DESTS[(d*3+ci*2)%DESTS.length];
+      const k=exp+[2,-1,3,0,4,1,-2,2][(d+ci)%8];const st=n.odo;n.odo+=k;const sp=SPOTS[(d+ci*3)%SPOTS.length];
+      const fu=((d+ci)%4===0)?fuelObj(d,String(10+(d%5)).padStart(2,'0'),String((d*11)%60).padStart(2,'0'),c.fuel,+(30+(d%5)*3.5).toFixed(1),'3002'+String(4100+d*17+ci*5)):null;
+      T.push({id:car+d+'a',car,d,t1:n.slot[0],t2:n.slot[1],user:n.users[j%n.users.length],purpose:pur,dest,via:'',exp,start:st,end:st+k,lot:c.area==='GH'&&d%3===0?LOTS['화성']:homeLot(car),floor:sp[0],spot:sp[1],fuel:fu,status:'reg',reserved:true,sub:`12/${d} ${n.slot[1].slice(0,2)}:1${d%10}`,conf:96+(d%4),flags:[],regAt:`12/${nextBiz(d)}`});
+    });
+  });
+  const nx=(car,k,o)=>{const n=NEW[car];const st=n.odo;n.odo+=k;T.push(Object.assign({car,via:'',start:st,end:st+k,lot:homeLot(car),fuel:null,reserved:true,conf:98,flags:[]},o));};
+  nx('C',25,{id:'C15a',d:15,t1:'08:30',t2:'12:00',user:'한OO 주임',purpose:'사내 물류',dest:'화성 사업장',exp:24,floor:'B1',spot:'B-04',status:'review',sub:'12:06'});
+  nx('R',53,{id:'R14a',d:14,t1:'09:30',t2:'15:00',user:'장OO 주임',purpose:'물품 운반',dest:'OO물류센터',exp:52,floor:'B1',spot:'A-03',status:'review',sub:'12/14 15:08'});
+  nx('T',63,{id:'T14a',d:14,t1:'13:00',t2:'16:00',user:'강OO 팀장',purpose:'고객사 방문',dest:'고객사 B',exp:62,floor:'B2',spot:'C-05',status:'done',sub:'12/14 16:11',doneAt:'12/15 09:20'});
+  nx('P',49,{id:'P15a',d:15,t1:'09:00',t2:'11:30',user:'임OO 그룹장',purpose:'대외 협의',dest:'OO시청',exp:48,floor:'B1',spot:'D-02',status:'review',sub:'11:41'});
   T.push({id:'S15',car:'S',d:15,t1:'09:00',t2:'13:30',user:ME,purpose:'대외 협의',dest:'OO시청',via:'',exp:48,start:12340,end:null,floor:null,spot:null,fuel:null,status:'none',reserved:true,flags:[],rem:{stage:0,contacted:false}});
   return T;
 }
@@ -1241,6 +1316,8 @@ const ACT0=[
   {ic:'workflow',c:'rule',t:'WF-03 정기 점검 · 셀토스 예약 종료(13:30) 확인 → 14:00 1차 메일 예약',w:'13:30'},
   {ic:'camera',c:'ai',t:'WF-01 접수 후처리 · 스타리아 2 박OO 팀장 · 판독 완료, 출발누계 대기(BR-15)',w:'12:41'},
   {ic:'camera',c:'ai',t:'WF-01 접수 후처리 · 스타리아 1 김OO 매니저 · 판독 완료, 규칙 모두 통과',w:'12:14'},
+  {ic:'camera',c:'ai',t:'WF-01 접수 후처리 · 카니발 1(기흥/화성) 한OO 주임 · 판독 완료, 규칙 모두 통과',w:'12:06'},
+  {ic:'camera',c:'ai',t:'WF-01 접수 후처리 · 스포티지 1(동탄 · ESOP) 임OO 그룹장 · 판독 완료, 규칙 모두 통과',w:'11:41'},
   {ic:'mail',c:'human',t:'WF-03 2차 메일 · 서OO 매니저(스타리아 2 · 12/14 오후) → 현황판 표시',w:'09:00'},
   {ic:'list',c:'db',t:'WF-04 일일 요약 메일 · 검토 대기 2 · 미접수 1 · 보완 1',w:'08:50'},
 ];
@@ -1293,6 +1370,27 @@ const BK0=[
   ['B',23,'13:00',23,'17:30','박OO 팀장','고객사 방문','gw'],
   ['S',24,'10:00',24,'15:00','이OO 매니저','고객사 방문','gw'],
   ['A',24,'08:30',24,'12:00','윤OO 매니저','협력사 미팅','gw'],
+  ['C',15,'08:30',15,'12:00','한OO 주임','사내 물류 (기흥→화성)','gw'],
+  ['C',16,'08:30',16,'17:00','한OO 주임','사내 물류','gw'],
+  ['C',17,'08:30',17,'12:00','오OO 사원','물품 운반','gw'],
+  ['C',18,'08:30',18,'17:00','한OO 주임','사내 물류','gw'],
+  ['C',21,'08:30',21,'17:00','한OO 주임','사내 물류','gw'],
+  ['D',15,'09:00',15,'16:30','백OO 주임','물품 운반','gw'],
+  ['D',16,'13:00',16,'17:30','신OO 사원','사내 물류','gw'],
+  ['D',17,'09:00',17,'16:30','백OO 주임','물품 운반','gw'],
+  ['D',18,'09:00',18,'12:00','신OO 사원','사내 물류','gw'],
+  ['R',15,'09:30',15,'15:00','장OO 주임','사내 물류','gw'],
+  ['R',16,'09:30',16,'15:00','장OO 주임','사내 물류','gw'],
+  ['R',17,'09:30',17,'15:00','장OO 주임','물품 운반','gw'],
+  ['R',18,'09:30',18,'15:00','장OO 주임','사내 물류','gw'],
+  ['T',16,'10:00',16,'15:00','강OO 팀장','협력사 미팅','gw'],
+  ['T',18,'13:30',18,'17:00','조OO 실장','고객사 방문','app','wait','12/15 11:05'],
+  ['T',22,'09:00',22,'12:00','강OO 팀장','대외 협의','gw'],
+  ['P',15,'09:00',15,'11:30','임OO 그룹장','대외 협의','gw'],
+  ['P',17,'14:00',17,'18:00','문OO 팀장','고객사 방문','gw'],
+  ['P',21,'10:00',21,'15:00','임OO 그룹장','협력사 미팅','gw'],
+  ['Q',16,'09:30',16,'12:30','권OO 매니저','협력사 미팅','gw'],
+  ['Q',22,'10:00',22,'16:00','임OO 그룹장','현장 점검','app','done','12/14 15:30'],
 ];
 function genBk(){return BK0.map((x,i)=>({id:'K'+(i+1),car:x[0],sd:x[1],st:x[2],ed:x[3],et:x[4],user:x[5],purpose:x[6],src:x[7],gw:x[8]||'done',at:x[9]||''}));}
 
@@ -1301,8 +1399,8 @@ function fresh(){
   return {
     trips:genTrips(),bk:genBk(),bkN:0,act:JSON.parse(JSON.stringify(ACT0)),noti:JSON.parse(JSON.stringify(NOTI0)),
     clock:'13:42',contacts:1,checked:false,unresN:0,
-    w:{view:'dash',drawer:null,f:'all',car:'all',q:'',onlyUnres:false,exSel:null,regSel:null,copied:{},bkDay:16,bkSel:null},
-    m:{tab:'home',step:'check',ctx:{type:'res',id:'S15'},chk:[0,0,0,0],shots:{dash:0,park:0,receipt:0},ci:0,cst:'live',loc:{lot:LOT,floor:null,zone:null,num:''},odo:null,only:null,started:false,fuelOn:true,purpose:'대외 협의',dest:'OO시청',via:'없음',
+    w:{view:'dash',drawer:null,f:'all',car:'all',scope:'all',q:'',onlyUnres:false,exSel:null,regSel:null,copied:{},bkDay:16,bkSel:null},
+    m:{tab:'home',area:'GH',step:'check',ctx:{type:'res',id:'S15'},chk:[0,0,0,0],shots:{dash:0,park:0,receipt:0},ci:0,cst:'live',loc:{lot:LOT,floor:null,zone:null,num:''},odo:null,only:null,started:false,fuelOn:true,purpose:'대외 협의',dest:'OO시청',via:'없음',
        unres:{t:null,dest:null,purpose:null},mails:JSON.parse(JSON.stringify(MAIL0)),lastId:null,mode:null,
        bk:{car:'S',sd:16,st:null,ed:16,et:null,purpose:'',step:'form',lastId:null,alert:null,flash:null,sheet:null}},
     mode:'web',
@@ -1324,7 +1422,7 @@ const FLAG={
   unres:{lv:'unres',t:'예약 없음',d:'BR-23 · 사후 예약 필요'},
 };
 function counts(){
-  const T=S.trips;const by=s=>T.filter(t=>t.status===s).length;
+  const T=S.trips.filter(t=>inScope(t.car));const by=s=>T.filter(t=>t.status===s).length;
   const susp=T.filter(t=>t.flags.includes('gap')&&t.status==='review').length;
   return {total:T.length,none:by('none'),review:by('review'),fix:by('fix'),done:by('done'),reg:by('reg'),susp,
     exc:by('none')+susp+by('fix'),
@@ -1334,8 +1432,8 @@ function counts(){
 function lastTrip(car){return sortT(S.trips.filter(t=>t.car===car&&t.status!=='none'))[0];}
 function carState(car){
   const T=S.trips.filter(t=>t.car===car);const pend=T.find(t=>t.status==='none'&&t.d===15);
-  const lt=lastTrip(car);
-  if(car==='A')return {st:['운행 중','info'],loc:null,sub:'윤OO 매니저 · 13:30~17:00 운행 중',last:lt};
+  const lt=lastTrip(car),nt=nowT();const run=bkLive(car).find(b=>bS(b)<=nt&&bE(b)>nt);
+  if(run&&!pend)return {st:['운행 중','info'],loc:null,run:true,ret:run.et,sub:`${run.user} · ${run.st}~${run.et} 운행 중`,last:lt};
   if(pend)return {st:['반납 접수 대기','warn'],loc:null,sub:`${pend.user} · 예약 ${pend.t1}~${pend.t2} 종료`,last:lt};
   return {st:['주차 중','ok'],loc:lt,sub:`${lt.user} · ${dl(lt.d)} ${lt.t2} 반납`,last:lt};
 }
@@ -1365,7 +1463,7 @@ const WNAV=[
 const WTITLE={dash:'대시보드',book:'예약 현황',review:'운행 검토',except:'미접수 · 예외',cars:'차량 · 주차 현황',reg:'그룹웨어 등록',noti:'알림 · 워크플로'};
 function wSide(){
   const c=counts();
-  const cnt={book:[bkPend().length,'info'],review:[c.review,''],except:[c.exc,'warn'],reg:[c.done,'info']};
+  const cnt={book:[bkPend().filter(b=>inScope(b.car)).length,'info'],review:[c.review,''],except:[c.exc,'warn'],reg:[c.done,'info']};
   return `<div class="wlogo"><div class="mk car">${ic('car')}</div><div><b>업무차량 운행일지</b><span>GA센터 1팀 · 검토 콘솔</span></div></div>
   ${WNAV.map(g=>`<div class="wnav-t">${g.g}</div><div class="wnav">${g.items.map(([k,i,l])=>`<button class="${S.w.view===k?'on':''}" data-act="wv" data-v="${k}">${ic(i)}${l}${cnt[k]?`<span class="cnt ${cnt[k][0]?cnt[k][1]:'zero'}">${cnt[k][0]}</span>`:''}</button>`).join('')}</div>`).join('')}
   <div class="wside-foot">
@@ -1376,7 +1474,7 @@ function wSide(){
 function wTop(){
   const c=counts();
   return `<div class="crumb">업무차량 운행일지 ${ic('chev','s')} <b>${WTITLE[S.w.view]}</b></div>
-  <div class="wtop-r"><span class="chip">${ic('clock','s')}기준 12/15 (화) ${S.clock}</span><select class="sel"><option>2026년 12월</option><option>2026년 11월</option></select>
+  <div class="wtop-r">${scopeSel()}<span class="chip">${ic('clock','s')}기준 12/15 (화) ${S.clock}</span><select class="sel"><option>2026년 12월</option><option>2026년 11월</option></select>
   <button class="icon-btn" data-act="wv" data-v="except" title="미접수 · 예외">${ic('bell')}${c.exc?`<span class="badge">${c.exc}</span>`:''}</button>
   <button class="btn pri" data-act="runCheck">${ic('play','s')}정기 점검 실행</button></div>`;
 }
@@ -1390,7 +1488,13 @@ function flagChips(t,full){
   return `<div class="flags">${f.map(x=>`<span class="chip sq ${FLAG[x].lv}">${FLAG[x].t}</span>`).join('')}</div>`;
 }
 function remLabel(t){const r=t.rem||{};if(r.contacted)return '직접 연락함';return ['1차 메일 14:00 예정','1차 메일 발송','2차 메일 발송','현황판 · 연락 필요'][Math.min(r.stage,3)];}
-function vehCell(t){const c=CARS[t.car];return `<div class="vehc"><span class="dot" style="background:${c.bg};color:${c.fg}">${ic(c.icon,'s')}</span><div><b>${c.name}</b><span>${c.plate}</span></div></div>`;}
+function vehCell(t,noArea){const c=CARS[t.car];return `<div class="vehc"><span class="dot" style="background:${c.bg};color:${c.fg}">${ic(c.icon,'s')}</span><div><b>${c.name}</b><span>${c.plate}${noArea?'':' · '+AREAS[c.area].name}</span></div></div>`;}
+const SCOPES=[['전체',[['all',`전체 차량 (${CAR_IDS.length}대)`]]],['사업부 · 구분',GROUPS.map(([dv,kd])=>[`g:${dv}-${kd}`,`${DIVS[dv]} · ${KINDS[kd]} (${carsOf(dv,kd).length}대)`])],['사용 위치',Object.keys(AREAS).map(a=>[`a:${a}`,`${AREAS[a].name} (${CAR_IDS.filter(x=>CARS[x].area===a).length}대)`])]];
+function inScope(car){const v=(S&&S.w&&S.w.scope)||'all';if(v==='all')return true;const c=CARS[car],[k,x]=v.split(':');return k==='a'?c.area===x:`${c.div}-${c.kind}`===x;}
+const scopeCars=()=>CAR_IDS.filter(inScope);
+const scopeGroups=()=>GROUPS.map(([dv,kd])=>({dv,kd,cars:carsOf(dv,kd).filter(inScope)})).filter(g=>g.cars.length);
+const scopeName=()=>{const v=S.w.scope;for(const [,L] of SCOPES)for(const [k,l] of L)if(k===v)return l.replace(/ \(\d+대\)/,'');return '전체 차량';};
+function scopeSel(){return `<select class="sel" data-act="scope" title="차량 범위" aria-label="차량 범위">${SCOPES.map(([g,L])=>`<optgroup label="${g}">${L.map(([k,l])=>`<option value="${k}" ${S.w.scope===k?'selected':''}>${l}</option>`).join('')}</optgroup>`).join('')}</select>`;}
 const unresB=t=>t.reserved?'':`<span class="badge-unres">예약 없음</span>`;
 
 /* ---------- 대시보드 ---------- */
@@ -1402,18 +1506,18 @@ function vDash(){
     {t:'담당자 확정',s:c.review?`검토 대기 ${c.review}건`:'검토 완료',d:c.review?0:1,now:c.review>0},
     {t:'그룹웨어 등록',s:c.done?`등록 대기 ${c.done}건 · 입력 도우미`:'등록 완료',d:(!c.review&&!c.done)?1:0,now:!c.review&&c.done>0},
   ];
-  const todo=sortT(S.trips.filter(t=>['review','none','fix'].includes(t.status)));
+  const todo=sortT(S.trips.filter(t=>['review','none','fix'].includes(t.status)&&inScope(t.car)));
   return `<div class="phead"><div><h1>12월 운행일지 현황</h1><p>운행자가 반납 사진을 올리면 값은 자동으로 채워지고, 담당자는 확인 · 확정 · 등록만 합니다.</p></div>
   <div class="r"><button class="btn" data-act="wv" data-v="cars">${ic('parking','s')}주차 현황</button><button class="btn soft" data-act="wv" data-v="review">${ic('ucheck','s')}검토 대기 ${c.review}건 보기</button></div></div>
   <div class="card stepper">${st.map((s,i)=>`<div class="stp ${s.d?'done':s.now?'now':''}"><div class="c">${s.d?ic('check','s'):i+1}</div><div class="t"><b>${s.t}</b><span>${s.s}</span></div></div>`).join('')}</div>
   <div class="g g4 mt16">
-    ${kpi('route','var(--primary-s)','var(--primary)','이번 달 운행',c.total,'건',`셀토스 ${S.trips.filter(t=>t.car==='S').length} · 스타리아 ${S.trips.filter(t=>t.car!=='S').length}`)}
+    ${kpi('route','var(--primary-s)','var(--primary)','이번 달 운행',c.total,'건',`사내물류 ${S.trips.filter(t=>inScope(t.car)&&CARS[t.car].kind==='logi').length} · 업무차량 ${S.trips.filter(t=>inScope(t.car)&&CARS[t.car].kind==='biz').length}`)}
     ${kpi('ucheck','var(--ai-s)','var(--ai)','검토 대기',c.review,'건',`<span class="chip sq ok">평균 48초/건</span> 목표 1분 이내`)}
     ${kpi('alert','var(--warn-s)','var(--warn)','미접수 · 예외',c.exc,'건',`미접수 ${c.none} · 의심 ${c.susp} · 보완 ${c.fix}`,c.exc?'var(--warn-t)':'')}
-    ${kpi('phone','var(--ok-s)','var(--ok)','담당자 연락 건수',S.contacts,'건',`<span class="chip sq ok">기준 월 9~13건</span> 90% 이상 감소 목표`)}
+    ${kpi('phone','var(--ok-s)','var(--ok)','담당자 연락 건수',S.contacts,'건',`<span class="chip sq ok">기준 월 36~52건(추정)</span> 90% 이상 감소`)}
   </div>
-  <div class="msec" style="margin:24px 2px 12px;font-size:14px">차량 · 주차 위치 <a data-act="wv" data-v="cars">차량 현황 전체 보기</a></div>
-  <div class="g g3 g-veh">${['S','A','B'].map(vehCard).join('')}</div>
+  <div class="msec" style="margin:24px 2px 12px;font-size:14px">차량 · 주차 위치 <small style="font-weight:600;color:var(--muted);font-size:12.5px;margin-left:6px">${scopeName()} · ${scopeCars().length}대</small><a data-act="wv" data-v="cars">차량 현황 전체 보기</a></div>
+  ${fleetTable()}
   <div class="g g-73 mt16">
     <div class="card"><div class="card-h"><div><h3>지금 처리할 운행</h3><p>검토 대기 · 미접수 · 보완 요청만 모았습니다</p></div><button class="btn sm" data-act="wv" data-v="review">전체 목록</button></div>
       <div class="card-b" style="padding-top:8px"><div class="tw" style="max-height:none"><table><tbody>${todo.map(t=>`<tr class="click" data-act="row" data-v="${t.id}"><td style="padding-left:0">${vehCell(t)}</td><td><div class="dt"><b>${dl(t.d)} ${t.t1}~${t.t2}</b><span>${t.user}${unresB(t)}</span></div></td><td>${flagChips(t)}</td><td class="r" style="padding-right:0">${stChip(t)}</td></tr>`).join('')}</tbody></table></div></div></div>
@@ -1424,11 +1528,16 @@ function vDash(){
     <div class="card"><div class="card-h"><div><h3>활동 로그</h3><p>n8n 워크플로 · 담당자 조치</p></div></div><div class="card-b act" style="padding-top:8px">${S.act.map(a=>`<div class="ai-row"><span class="ai-ic" style="${actStyle(a.c)}">${ic(a.ic,'s')}</span><div><b>${a.t}</b><span>${a.w}</span></div></div>`).join('')}</div></div>
   </div>`;
 }
+function fleetTable(){
+  return `<div class="card"><div class="tw" style="max-height:none"><table class="ftab"><thead><tr><th>차량</th><th>상태</th><th>주차 위치</th><th>다음 예약</th><th class="r">이번 달</th></tr></thead><tbody>${scopeGroups().map(g=>`<tr class="gh"><td colspan="5"><b>${DIVS[g.dv]}</b><span class="kd ${g.kd}">${KINDS[g.kd]}</span><span class="muted">${g.cars.length}대</span></td></tr>${g.cars.map(car=>{const s=carState(car),m=monthStat(car);
+    const loc=s.loc?`<b>${s.loc.floor} ${s.loc.spot||''}</b> <span class="muted">${lotOf(s.loc)}</span>`:s.run?`<span class="muted">운행 중 · ${s.ret} 반납 예정</span>`:`<span class="muted">반납 대기</span>`;
+    return `<tr class="click" data-act="wv" data-v="cars"><td>${vehCell({car})}</td><td><span class="chip ${s.st[1]}"><span class="dot"></span>${s.st[0]}</span></td><td>${loc}</td><td>${nextOf(car)}</td><td class="r num">${m.n}건 · ${fmt(m.km)}km</td></tr>`;}).join('')}`).join('')}</tbody></table></div></div>`;
+}
 function vehCard(car){
   const c=CARS[car],s=carState(car),m=monthStat(car),lt=s.last;
-  const loc=s.loc?`<div class="vpark"><div class="pv" style="font-size:7px">${shotPillar(s.loc.pspot||s.loc.spot)}</div><div><small>${s.loc.lot||LOT}</small><strong>${s.loc.floor} ${s.loc.spot}</strong><em>${s.sub}</em></div></div>`
-    :`<div class="vpark wait"><div class="pv" style="font-size:7px">${shotEmpty('pillar',car==='A'?'운행 중':'미접수')}</div><div><small>${car==='A'?'마지막 주차 위치':'주차 위치 미접수'}</small><strong>${car==='A'?`${lt.floor} ${lt.spot} (출발 전)`:'반납 대기'}</strong><em>${s.sub}</em></div></div>`;
-  return `<div class="card vcard"><div class="vh"><span class="ic" style="background:${c.bg};color:${c.fg}">${ic(c.icon)}</span><div><b>${c.name} <span style="display:inline;color:var(--muted);font-weight:600;font-size:13px">${c.plate}</span></b><span>${c.fuel} · ${c.use}</span></div><span class="chip ${s.st[1]}"><span class="dot"></span>${s.st[0]}</span></div>
+  const loc=s.loc?`<div class="vpark"><div class="pv" style="font-size:7px">${shotPillar(s.loc.pspot||s.loc.spot)}</div><div><small>${lotOf(s.loc)}</small><strong>${s.loc.floor} ${s.loc.spot}</strong><em>${s.sub}</em></div></div>`
+    :`<div class="vpark wait"><div class="pv" style="font-size:7px">${shotEmpty('pillar',s.run?'운행 중':'미접수')}</div><div><small>${s.run?'마지막 주차 위치':'주차 위치 미접수'}</small><strong>${s.run?`${lt.floor} ${lt.spot||''} (출발 전)`:'반납 대기'}</strong><em>${s.sub}</em></div></div>`;
+  return `<div class="card vcard"><div class="vh"><span class="ic" style="background:${c.bg};color:${c.fg}">${ic(c.icon)}</span><div><b>${c.name} <span style="display:inline;color:var(--muted);font-weight:600;font-size:13px">${c.plate}</span></b><span>${KINDS[c.kind]} · ${AREAS[c.area].name} · ${c.fuel}</span></div><span class="chip ${s.st[1]}"><span class="dot"></span>${s.st[0]}</span></div>
     ${loc}
     <div class="vmeta"><div><span>최근 누계</span><b class="num">${fmt(lt.end)}</b></div><div><span>이번 달 운행</span><b class="num">${m.n}건</b></div><div><span>주행</span><b class="num">${fmt(m.km)}km</b></div><div><span>주유</span><b class="num">${m.fuel}회</b></div></div>
     <div class="vnext">${ic('calendar','s')}다음 예약 <b>${nextOf(car)}</b></div></div>`;
@@ -1455,6 +1564,7 @@ function filtered(){
   if(f==='fix')T=T.filter(t=>t.status==='fix');
   if(f==='done')T=T.filter(t=>t.status==='done');
   if(f==='reg')T=T.filter(t=>t.status==='reg');
+  T=T.filter(t=>inScope(t.car));
   if(S.w.car!=='all')T=T.filter(t=>t.car===S.w.car);
   if(S.w.onlyUnres)T=T.filter(t=>!t.reserved);
   if(S.w.q){const q=S.w.q.trim();T=T.filter(t=>(CARS[t.car].name+CARS[t.car].plate+t.user+t.dest+t.purpose).includes(q));}
@@ -1463,13 +1573,13 @@ function filtered(){
 function vReview(){
   const c=counts();const T=filtered();
   const tabs=[['all','전체',c.total],['review','검토 대기',c.review],['none','미접수',c.none],['fix','보완 요청',c.fix],['done','등록 대기',c.done],['reg','등록 완료',c.reg]];
-  const clean=S.trips.filter(t=>t.status==='review'&&!t.flags.length).length;
+  const clean=S.trips.filter(t=>t.status==='review'&&!t.flags.length&&inScope(t.car)).length;
   return `<div class="phead"><div><h1>운행 검토</h1><p>사진에서 읽은 값과 규칙 검증 결과를 확인하고 확정합니다. 확정한 운행은 그룹웨어 입력 도우미로 넘어갑니다.</p></div>
   <div class="r"><button class="btn ok" data-act="bulkConfirm" ${clean?'':'disabled'}>${ic('checkc','s')}문제없는 ${clean}건 일괄 확정</button></div></div>
   <div class="card tcard"><div class="toolbar">
     <div class="search">${ic('search','s')}<input id="q" placeholder="차량 · 운행자 · 목적지 검색" value="${S.w.q}"/></div>
     <div class="ftabs">${tabs.map(([k,l,n])=>`<button class="${S.w.f===k?'on':''}" data-act="ff" data-v="${k}">${l}<em>${n}</em></button>`).join('')}</div>
-    <select class="sel" data-act="fcar" style="height:36px">${[['all','전체 차량'],['S','셀토스'],['A','스타리아 1'],['B','스타리아 2']].map(([k,l])=>`<option value="${k}" ${S.w.car===k?'selected':''}>${l}</option>`).join('')}</select>
+    <select class="sel" data-act="fcar" style="height:36px"><option value="all">${scopeName()} 전부</option>${scopeGroups().map(g=>`<optgroup label="${DIVS[g.dv]} · ${KINDS[g.kd]}">${g.cars.map(k=>`<option value="${k}" ${S.w.car===k?'selected':''}>${CARS[k].name} · ${AREAS[CARS[k].area].name}</option>`).join('')}</optgroup>`).join('')}</select>
     <button class="btn sm ${S.w.onlyUnres?'soft':''}" data-act="funres" style="height:36px">${ic(S.w.onlyUnres?'checkc':'plus','s')}예약 없음만</button>
     <span class="muted" style="margin-left:auto;font-size:12.5px">${T.length}건</span>
   </div>
@@ -1496,7 +1606,7 @@ function cmpRows(t){
   R.push(['출발누계',t.start!=null?fmt(t.start)+' km':'—',t.start!=null?(prev?`직전 운행 도착 (${dl(prev.d)} ${prev.user})`:'월초 기준값'):'직전 운행(12/14 오후) 미접수',t.start!=null?ok('자동'):wait('BR-15 대기')]);
   R.push(['도착누계',t.end!=null?fmt(t.end)+' km':'—',t.odoRead!=null?`운행자 수정 · 사진 판독 ${fmt(t.odoRead)} km`:`계기판 사진 판독 · 운행자 확인 · 신뢰도 ${t.conf}%`,t.start==null?wait('출발 확정 후'):t.odoRead!=null?warn('수정됨 · 사진 확인'):ok('BR-01 도착 ≥ 출발')]);
   R.push(['운행거리',k!=null?k+' km':'—',`예상 ${t.exp} km (경로 API · ${t.dest})`,k==null?wait('계산 대기'):devOk?ok(`BR-04 편차 ${dev>=0?'+':''}${dev}%`):bad(`BR-04 편차 +${k-t.exp}km`)]);
-  R.push(['주차 위치',`${t.lot||LOT} ${t.floor} ${t.spot||'(번호 없음)'}`,'운행자 선택 · 입력 (층 · 구역 · 번호) · 사진은 공유 · 대조용',t.flags.includes('loc')?warn(`사진 기둥 ${t.pspot}과 다름`):t.floor?ok('층 포함 기재'):warn('층 없음')]);
+  R.push(['주차 위치',`${lotOf(t)} ${t.floor} ${t.spot||'(번호 없음)'}`,'운행자 선택 · 입력 (층 · 구역 · 번호) · 사진은 공유 · 대조용',t.flags.includes('loc')?warn(`사진 기둥 ${t.pspot}과 다름`):t.floor?ok('층 포함 기재'):warn('층 없음')]);
   if(t.fuel){const mis=t.fuel.type!==CARS[t.car].fuel;R.push(['주유',`12/${t.fuel.d} ${t.fuel.hh}:${t.fuel.mm} · ${won(t.fuel.amt)}원`,`영수증 · ${t.fuel.type} ${t.fuel.lit}L · 승인 ${t.fuel.appr}`,mis?warn(`유종 다름 (차량 ${CARS[t.car].fuel})`):ok('유종 일치 · 승인번호 중복 없음')]);}
   else R.push(['주유','주유 없음','운행자 선택 (영수증 없음)',ok('해당 없음')]);
   R.push(['사용목적 · 목적지',`${t.purpose} · ${t.dest}`,t.reserved?'예약 사용목적(텍스트) → 운행자 확인 · 목적지는 운행자 선택':'운행자 입력 (예약 없음)',t.reserved?ok('예약 일치'):warn('BR-23 예약 없음')]);
@@ -1559,7 +1669,7 @@ function closeDrawer(){S.w.drawer=null;document.getElementById('drawer').classLi
 
 /* ---------- 미접수 · 예외 ---------- */
 function exList(){
-  const T=S.trips;const L=[];
+  const T=S.trips.filter(t=>inScope(t.car));const L=[];
   T.filter(t=>t.status==='none').forEach(t=>L.push({id:t.id,k:'none',lv:t.rem&&t.rem.stage>=3&&!t.rem.contacted?'danger':'info'}));
   T.filter(t=>t.status==='review'&&t.flags.includes('gap')).forEach(t=>L.push({id:t.id,k:'gap',lv:'danger'}));
   T.filter(t=>t.status==='review'&&t.flags.includes('seq')).forEach(t=>L.push({id:t.id,k:'seq',lv:'info'}));
@@ -1601,11 +1711,17 @@ function exDetail(e){
 }
 
 /* ---------- 차량 · 주차 현황 ---------- */
+function vCarCol(car){const T=sortT(S.trips.filter(t=>t.car===car&&t.status!=='none')).slice(0,5);
+    return `<div>${vehCard(car)}<div class="card mt12"><div class="card-h"><div><h3>누계 연속성</h3><p>직전 도착누계 = 다음 출발누계 (BR-15)</p></div></div><div class="card-b" style="padding-top:6px"><table class="cmp cont" style="margin:0"><thead><tr><th>일자</th><th>운행자</th><th class="r">출발 → 도착</th><th class="c">연속</th></tr></thead><tbody>${T.map(t=>`<tr class="click" data-act="row" data-v="${t.id}" style="cursor:pointer"><td style="white-space:nowrap">${dl(t.d)}</td><td>${t.user.replace(' 매니저','').replace(' 팀장','').replace(' 실장','')}${t.reserved?'':' <span class="badge-unres" style="margin-left:2px">예약 없음</span>'}</td><td class="r num">${t.start!=null?fmt(t.start):'대기'} → ${fmt(t.end)}</td><td class="c">${t.flags.includes('gap')?'<span class="res-bad">'+ic('alert','s')+'</span>':t.start==null?'<span class="res-ai">'+ic('hourglass','s')+'</span>':'<span class="res-ok">'+ic('check','s')+'</span>'}</td></tr>`).join('')}</tbody></table></div></div></div>`;}
 function vCars(){
-  return `<div class="phead"><div><h1>차량 · 주차 현황</h1><p>반납할 때 운행자가 고른 층 · 구역 · 번호와 주차 위치 사진을 기록하고, 다음 예약자에게 같은 정보를 보여 줍니다.</p></div></div>
-  <div class="g g3 g-veh">${['S','A','B'].map(car=>{const c=CARS[car];const T=sortT(S.trips.filter(t=>t.car===car&&t.status!=='none')).slice(0,5);
-    return `<div>${vehCard(car)}<div class="card mt12"><div class="card-h"><div><h3>누계 연속성</h3><p>직전 도착누계 = 다음 출발누계 (BR-15)</p></div></div><div class="card-b" style="padding-top:6px"><table class="cmp cont" style="margin:0"><thead><tr><th>일자</th><th>운행자</th><th class="r">출발 → 도착</th><th class="c">연속</th></tr></thead><tbody>${T.map(t=>`<tr class="click" data-act="row" data-v="${t.id}" style="cursor:pointer"><td style="white-space:nowrap">${dl(t.d)}</td><td>${t.user.replace(' 매니저','').replace(' 팀장','').replace(' 실장','')}${t.reserved?'':' <span class="badge-unres" style="margin-left:2px">예약 없음</span>'}</td><td class="r num">${t.start!=null?fmt(t.start):'대기'} → ${fmt(t.end)}</td><td class="c">${t.flags.includes('gap')?'<span class="res-bad">'+ic('alert','s')+'</span>':t.start==null?'<span class="res-ai">'+ic('hourglass','s')+'</span>':'<span class="res-ok">'+ic('check','s')+'</span>'}</td></tr>`).join('')}</tbody></table></div></div></div>`;}).join('')}</div>
-  <div class="note info mt16">${ic('info')}<div>주차 위치 값은 운행자가 직접 고르거나 입력합니다. 사진은 다음 예약자 공유와 담당자 대조용이며, 기둥 번호를 읽을 수 있을 때만 입력값과 비교해 다르면 표시합니다. 누계가 끊기면 미기록 운행 의심으로 표시합니다.</div></div>`;
+  const G=scopeGroups();
+  const master=`<div class="card"><div class="card-h"><div><h3>차량 구성</h3><p>차량 마스터 · 사업부 · 구분 · 사용 위치. 예약 · 반납 · 콘솔 필터 · 통계가 모두 이 값을 기준으로 나뉩니다</p></div><span class="chip">${scopeName()} · ${scopeCars().length}대</span></div>
+    <div class="tw" style="max-height:none"><table class="mtab"><thead><tr><th>사업부</th><th>구분</th><th>차량</th><th>유종</th><th>사용 위치</th><th>반납 주차장</th><th>현재</th></tr></thead><tbody>${G.map(g=>g.cars.map((car,i)=>{const c=CARS[car],s=carState(car);
+      return `<tr>${i===0?`<td rowspan="${g.cars.length}" class="gcell"><b>${DIVS[g.dv]}</b></td><td rowspan="${g.cars.length}" class="gcell"><span class="kd ${g.kd}">${KINDS[g.kd]}</span><small>${g.cars.length}대${g.cars.some(x=>CARS[x].tbd)?' · 구분 확인 필요':''}</small></td>`:''}<td>${vehCell({car},1)}</td><td>${c.fuel}</td><td><b>${AREAS[c.area].name}</b></td><td class="muted">${AREAS[c.area].sites.map(x=>LOTS[x]).join(' · ')}</td><td><span class="chip ${s.st[1]}"><span class="dot"></span>${s.st[0]}</span></td></tr>`;}).join('')).join('')}</tbody></table></div></div>`;
+  return `<div class="phead"><div><h1>차량 · 주차 현황</h1><p>반납할 때 운행자가 고른 주차장 · 층 · 구역 · 번호와 주차 위치 사진을 기록하고, 다음 예약자에게 같은 정보를 보여 줍니다.</p></div></div>
+  ${master}
+  ${G.map(g=>`<div class="sec-t" style="margin:22px 2px 10px;font-size:13.5px;color:var(--text)">${DIVS[g.dv]}<span class="kd ${g.kd}">${KINDS[g.kd]}</span><span class="muted">${g.cars.length}대 · ${[...new Set(g.cars.map(x=>AREAS[CARS[x].area].name))].join(' · ')}</span></div><div class="g g3 g-veh">${g.cars.map(vCarCol).join('')}</div>`).join('')}
+  <div class="note info mt16">${ic('info')}<div>주차 위치 값은 운행자가 직접 고르거나 입력합니다(주차장은 차량의 사용 위치에 있는 곳만 보기로 나옵니다). 사진은 다음 예약자 공유와 담당자 대조용이며, 기둥 번호를 읽을 수 있을 때만 입력값과 비교해 다르면 표시합니다. 누계가 끊기면 미기록 운행 의심으로 표시합니다.</div></div>`;
 }
 
 /* ---------- 그룹웨어 등록 (입력 도우미 C1) ---------- */
@@ -1614,17 +1730,17 @@ function helperFields(t){
   return [
     ['예약 정보',t.reserved?'예약 목록에서 선택':'사후 예약 먼저 생성',`${c.name} ${c.plate} · ${dl(t.d)} ${t.t1}~${t.t2} · ${t.user}`],
     ['사용목적','',t.purpose],['목적지','',t.dest],['경유지','선택 항목',t.via||''],
-    ['도착누계','km · 숫자만',String(t.end)],['주차 위치','층 포함',`${t.lot||LOT} ${t.floor} ${t.spot||''}`.trim()],
+    ['도착누계','km · 숫자만',String(t.end)],['주차 위치','층 포함',`${lotOf(t)} ${t.floor} ${t.spot||''}`.trim()],
     ['주유일시 · 날짜','주유한 경우만',f?`2026-12-${String(f.d).padStart(2,'0')}`:''],['주유일시 · 시','',f?f.hh:''],['주유일시 · 분','',f?f.mm:''],
     ['주유금액','원 · 숫자만',f?String(f.amt):''],['지불방법','',f?'법인카드':''],
   ];
 }
 function vReg(){
-  const Q=sortT(S.trips.filter(t=>t.status==='done'));
+  const Q=sortT(S.trips.filter(t=>t.status==='done'&&inScope(t.car)));
   if(S.w.regSel&&!Q.find(t=>t.id===S.w.regSel))S.w.regSel=null;
   if(!S.w.regSel&&Q.length)S.w.regSel=Q[0].id;
   const t=S.w.regSel?trip(S.w.regSel):null;
-  const done=sortT(S.trips.filter(x=>x.status==='reg')).slice(0,4);
+  const done=sortT(S.trips.filter(x=>x.status==='reg'&&inScope(x.car))).slice(0,4);
   const stage=`<div class="stage3"><div class="on"><b>C1 · 입력 도우미 ${'<span class="chip sq info" style="margin-left:4px">현재</span>'}</b><span>그룹웨어 입력 순서대로 값을 복사 · 붙여넣기</span></div><div><b>C2 · 브라우저 확장</b><span>그룹웨어 화면에 값을 채워 줌 · 보안 검토 후</span></div><div><b>A · 그룹웨어 API</b><span>자동 등록 · IT 협의가 필요한 장기 과제</span></div></div>`;
   let right='';
   if(t){const F=helperFields(t);const cp=S.w.copied[t.id]||{};
@@ -1722,7 +1838,7 @@ function rentCard(){
     const ov=minsOver(t);const going=S.m.started&&S.m.ctx.type==='res'&&S.m.step!=='done';
     return `<div class="rent"><div class="rh"><span class="chip ${ov>0?'warn':'info'}"><span class="dot"></span>${ov>0?'반납 시간 지남':'이용 중'}</span><span class="pl">12가3456</span></div>
     <div class="rimg">${carSvg()}</div>
-    <div class="rn"><b>셀토스</b><span>휘발유 · ${LOT}</span></div>
+    <div class="rn"><b>셀토스</b><span>업무차량 · 기흥/화성 · 휘발유</span></div>
     <div class="rtime ${ov>0?'over':''}"><div><span>대여</span><b>${t.t1}</b></div><div class="bar"><i style="width:100%"></i></div><div><span>반납</span><b>${t.t2}</b></div></div>
     <p class="rmsg ${ov>0?'warn':''}">${ic(ov>0?'alert':'clock','s')}${ov>0?`예약 종료 ${ov}분 지남 · 반납 접수를 해 주세요`:`반납까지 ${-ov}분 남았어요`}</p>
     <button class="btn pri lg block" data-act="startReturn">${ic('key','s')}${going?'반납 이어서 하기':'반납하기'}</button>
@@ -1735,7 +1851,7 @@ function rentCard(){
   const stl={review:'담당자 확인 중',done:'확정 · 등록 대기',reg:'그룹웨어 등록 완료'}[t.status];
   return `<div class="rent ok"><div class="rh"><span class="chip ok"><span class="dot"></span>반납 완료</span><span class="pl">12가3456</span></div>
     <div class="rn"><b>셀토스</b><span>${dl(t.d)} ${t.t1}~${t.t2} · ${km(t)}km</span></div>
-    <div class="rloc">${shotPillar(t.pspot||t.spot)}<div><small>${t.lot||LOT}</small><strong>${t.floor} · ${t.spot||'번호 없음'}</strong><em>다음 예약자에게 공유됨</em></div></div>
+    <div class="rloc">${shotPillar(t.pspot||t.spot)}<div><small>${lotOf(t)}</small><strong>${t.floor} · ${t.spot||'번호 없음'}</strong><em>다음 예약자에게 공유됨</em></div></div>
     <div class="rst">${ic('hourglass','s')}<span>${stl}</span><span class="muted">· 따로 연락드리지 않아요</span></div>
     <button class="btn block" style="margin-top:12px" data-act="mtrip" data-v="S15">반납 내역 보기 ${ic('arrow','s')}</button></div>`;
 }
@@ -1781,13 +1897,13 @@ function mCam(){
   </div>`;
 }
 function mLoc(){
-  const L=S.m.loc,d=intakeData(),sp=spotOf(L),other=L.lot!==LOT;
+  const L=S.m.loc,d=intakeData(),sp=spotOf(L),car=ctxTrip()?ctxTrip().car:'S',lots=AREAS[CARS[car].area].sites.map(x=>LOTS[x]),other=!lots.includes(L.lot);
   const ok=other||(L.floor&&L.zone);
   const fx=S.m.only&&ctxTrip()?(ctxTrip().fixWhat||[]):null;
   return `${fBar()}${fx?`<div class="note warn" style="margin-bottom:12px">${ic('mail')}<div>담당자 요청 · <b>${fx.join(', ')}</b><br/>사진 속 기둥과 같은 위치로 다시 골라 주세요.</div></div>`:''}
   <div class="lprev">${shotPillar(d.pspot)}<div class="lp-t"><small>${L.lot}</small><strong>${L.floor||'<span class="ph">층</span>'}<em>·</em>${sp||'<span class="ph">구역-번호</span>'}</strong><span>다음 예약자에게 사진과 함께 이렇게 보여요</span></div></div>
-  <div class="mlabel">주차장</div>
-  <div class="ochips"><button class="${!other?'on':''}" data-act="lot" data-v="base">${LOT}</button><button class="${other?'on':''}" data-act="lot" data-v="other">${other?L.lot:'다른 곳 · 직접 입력'}</button></div>
+  <div class="mlabel">주차장 <small>${AREAS[CARS[car].area].name} · 이 차량의 사용 위치</small></div>
+  <div class="ochips">${lots.map(x=>`<button class="${L.lot===x?'on':''}" data-act="lot" data-v="${x}">${x}</button>`).join('')}<button class="${other?'on':''}" data-act="lot" data-v="other">${other?L.lot:'다른 곳 · 직접 입력'}</button></div>
   <div class="mlabel">층 <small>${other?'선택':'필수'}</small></div>
   <div class="fchips">${FLOORS.map(f=>`<button class="${L.floor===f?'on':''}" data-act="floor" data-v="${f}">${f}</button>`).join('')}</div>
   <div class="mlabel">구역 <small>${other?'선택':'필수 · 기둥에 적힌 알파벳'}</small></div>
@@ -1830,7 +1946,7 @@ function mDone(){
   return `<div class="mdone"><div class="big">${ic('check','l')}</div><h2>반납 완료</h2><p>담당자가 확인한 뒤 그룹웨어 운행일지에 등록해요.<br/>따로 연락드리지 않아요.</p></div>
   <div class="rret"><div class="rc-h"><b>셀토스 12가3456</b><span>${dl(lt.d)} ${lt.t1}~${lt.t2}${lt.reserved?' · 예약 운행':' · 예약 없음'}</span></div>
     <div class="rc-r"><span>주행</span><b class="num">${km(lt)}km<small>${fmt(lt.start)} → ${fmt(lt.end)}</small></b></div>
-    <div class="rc-r"><span>반납 위치</span><b>${lt.lot||LOT} ${lt.floor||''} ${lt.spot||''}</b></div>
+    <div class="rc-r"><span>반납 위치</span><b>${lotOf(lt)} ${lt.floor||''} ${lt.spot||''}</b></div>
     <div class="rc-r"><span>주유</span><b>${lt.fuel?won(lt.fuel.amt)+'원':'없음'}</b></div>
     <div class="rc-r"><span>사용목적 · 목적지</span><b>${lt.purpose} · ${lt.dest}</b></div>
     <div class="rc-ph">${shotDash(lt.end)}${shotPillar(lt.pspot||lt.spot)}${lt.fuel?shotRcpt(lt.fuel):''}</div></div>
@@ -1847,9 +1963,9 @@ function mTrips(){
 function mPark(){
   const card=car=>{const c=CARS[car],s=carState(car),lt=s.last;const isMine=car==='S';
     return `<div class="mpark ${isMine?'mine':''}"><div class="top"><span class="ic" style="width:36px;height:36px;border-radius:10px;background:${c.bg};color:${c.fg};display:grid;place-items:center">${ic(c.icon)}</span><div><b>${c.name} ${c.plate}</b><span>${c.fuel}${isMine?' · 내가 마지막으로 이용':''}</span></div><span class="chip ${s.st[1]}">${s.st[0]}</span></div>
-    <div class="body">${s.loc?shotPillar(s.loc.pspot||s.loc.spot):shotEmpty('pillar',car==='A'?'운행 중':'반납 전')}<div class="loc"><small>${s.loc?(s.loc.lot||LOT):LOT}</small><strong>${s.loc?`${s.loc.floor} · ${s.loc.spot||'번호 없음'}`:car==='A'?'운행 중':'반납 대기'}</strong><em>${s.loc?`${dl(s.loc.d)} ${s.loc.t2} 반납 · ${s.loc.user}`:car==='A'?'17:00 반납 예정':'반납하면 위치가 표시돼요'}</em></div></div>
+    <div class="body">${s.loc?shotPillar(s.loc.pspot||s.loc.spot):shotEmpty('pillar',s.run?'운행 중':'반납 전')}<div class="loc"><small>${s.loc?lotOf(s.loc):homeLot(car)}</small><strong>${s.loc?`${s.loc.floor} · ${s.loc.spot||'번호 없음'}`:s.run?'운행 중':'반납 대기'}</strong><em>${s.loc?`${dl(s.loc.d)} ${s.loc.t2} 반납 · ${s.loc.user}`:s.run?`${s.ret} 반납 예정`:'반납하면 위치가 표시돼요'}</em></div></div>
     <div class="foot">${ic('calendar','s')}다음 예약 <b style="margin-left:2px">${nextOf(car)}</b></div></div>`;};
-  return `<div class="note info" style="margin-bottom:12px">${ic('parking')}<div>반납할 때 고른 층 · 구역 · 번호와 주차 위치 사진을 다음 예약자에게 그대로 보여줘요. 차를 찾느라 연락할 일이 없어요.</div></div>${['S','A','B'].map(card).join('')}`;
+  return `<div class="note info" style="margin-bottom:12px">${ic('parking')}<div>반납할 때 고른 주차장 · 층 · 구역 · 번호와 주차 위치 사진을 다음 예약자에게 그대로 보여줘요. 차를 찾느라 연락할 일이 없어요.</div></div>${areaChips('parkArea')}${areaGroups(L=>L.map(card).join(''))}`;
 }
 function mMail(){
   return `${S.m.mails.map(m=>`<div class="mail ${m.unread?'unread':''}" data-act="mmail" data-v="${m.id}"><span class="ic" style="${actStyle(m.c)}">${ic(m.ic,'s')}</span><div class="m"><b>${m.t}</b><span>${m.s}</span></div><span class="w">${m.w}</span></div>`).join('')}
@@ -1859,7 +1975,7 @@ function mSheetTrip(id){
   const t=trip(id),c=CARS[t.car];
   return `<div class="grab"></div><div class="sh-h"><b>${c.name} · ${dl(t.d)}</b><button class="icon-btn" data-act="closeSheet" style="width:32px;height:32px" aria-label="닫기">${ic('x','s')}</button></div>
   <div class="sh-b">${t.end!=null?`<div style="display:flex;gap:8px;margin-bottom:12px;font-size:8px">${shotDash(t.end)}${shotPillar(t.pspot||t.spot)}${t.fuel?shotRcpt(t.fuel):''}</div>`:''}
-  <div class="msum"><div><span>상태</span><b>${STAT[t.status][0]}</b></div><div><span>시간</span><b>${t.t1}~${t.t2}${t.reserved?'':' · 예약 없음'}</b></div><div><span>사용목적 · 목적지</span><b>${t.purpose} · ${t.dest}</b></div><div><span>누계</span><b class="num">${fmt(t.start)} → ${fmt(t.end)}${km(t)!=null?` (${km(t)}km)`:''}</b></div><div><span>반납 위치</span><b>${t.floor?`${t.lot||LOT} ${t.floor} ${t.spot||''}`:'—'}</b></div><div><span>주유</span><b>${t.fuel?won(t.fuel.amt)+'원':'없음'}</b></div></div>
+  <div class="msum"><div><span>상태</span><b>${STAT[t.status][0]}</b></div><div><span>시간</span><b>${t.t1}~${t.t2}${t.reserved?'':' · 예약 없음'}</b></div><div><span>사용목적 · 목적지</span><b>${t.purpose} · ${t.dest}</b></div><div><span>누계</span><b class="num">${fmt(t.start)} → ${fmt(t.end)}${km(t)!=null?` (${km(t)}km)`:''}</b></div><div><span>반납 위치</span><b>${t.floor?`${lotOf(t)} ${t.floor} ${t.spot||''}`:'—'}</b></div><div><span>주유</span><b>${t.fuel?won(t.fuel.amt)+'원':'없음'}</b></div></div>
   ${t.status==='none'?`<button class="btn pri block lg" style="margin-top:14px" data-act="startReturn">${ic('key','s')}지금 반납하기</button>`:''}</div>`;
 }
 function mSheetUnres(){
@@ -1971,12 +2087,16 @@ function homeBook(){
   return `<div class="msec">내 예약 <a data-act="mtab" data-v="book">전체</a></div>${nx?bkRow(nx):''}
   <button class="bkcta" data-act="mtab" data-v="book"><span class="ic">${ic('calendar')}</span><span class="tx"><b>차량 예약하기</b><small>빈 시간만 골라져요 · 날짜 · 시간 · 사용 목적만</small></span>${ic('chev')}</button>`;
 }
+const AREA_DEF={GH:'S',PT:'T',DT:'P'};
+function areaChips(act){return `<div class="achips" role="tablist" aria-label="사용 위치">${Object.keys(AREAS).map(a=>{const L=CAR_IDS.filter(x=>CARS[x].area===a);const dv=[...new Set(L.map(x=>CARS[x].div))].map(x=>x==='DS'?'DS지원':'ESOP').join('·');return `<button role="tab" class="${S.m.area===a?'on':''}" data-act="${act}" data-v="${a}"><b>${AREAS[a].name}</b><small>${dv} · ${L.length}대</small></button>`;}).join('')}</div>`;}
+function areaGroups(render){const A=areaCars(S.m.area);return ['biz','logi'].map(kd=>{const L=A.filter(x=>CARS[x].kind===kd);if(!L.length)return '';const dv=[...new Set(L.map(x=>DIVS[CARS[x].div]))].join(' · ');return `<div class="bkgl"><span class="kd ${kd}">${KINDS[kd]}</span><small>${dv} · ${L.length}대</small></div>${render(L)}`;}).join('');}
 function mBook(){
   const k=S.m.bk;if(k.step==='done'&&S.bk.find(b=>b.id===k.lastId))return mBookDone();
   const chk=bkCheck();const days=[];for(let d=k.sd;d<=Math.min(k.ed,k.sd+2);d++)days.push(d);
   const my=myBk();
   return `${k.alert?`<div class="note warn bkalert">${ic('alert')}<div>${k.alert}</div></div>`:''}
-  <div class="bkcars">${['S','A','B'].map(x=>{const C=CARS[x],di=dayInfo(x,k.sd);return `<button class="${k.car===x?'on':''}" data-act="bkCar" data-v="${x}"><span class="ci" style="background:${C.bg};color:${C.fg}">${ic(C.icon)}</span><b>${C.name}</b><small>${C.plate}</small><em class="${di.free?'':'full'}">${di.free?(di.n?`예약 ${di.n}건`:'종일 비어 있음'):'예약 마감'}</em></button>`;}).join('')}</div>
+  ${areaChips('bkArea')}
+  ${areaGroups(L=>`<div class="bkcars">${L.map(x=>{const C=CARS[x],di=dayInfo(x,k.sd);return `<button class="${k.car===x?'on':''}" data-act="bkCar" data-v="${x}"><span class="ci" style="background:${C.bg};color:${C.fg}">${ic(C.icon)}</span><span class="tx"><b>${C.name}</b><small>${C.plate}</small></span><em class="${di.free?'':'full'}" title="${dLabel(k.sd)} 예약 ${di.n}건">${di.free?`${di.n}건`:'마감'}</em></button>`;}).join('')}</div>`)}
   <div class="mlabel">예약 현황 <span class="live"><i></i>실시간 · ${S.clock} 기준</span></div>
   ${days.map(d=>tlDay(k.car,d)).join('')}
   <div class="tll"><span><i class="bz"></i>예약됨</span><span><i class="past"></i>지난 시간</span><span><i class="sl"></i>내 선택</span><span class="muted" style="margin-left:auto">칸을 눌러도 골라져요</span></div>
@@ -2043,7 +2163,7 @@ function mBookDone(){
   const b=S.bk.find(x=>x.id===S.m.bk.lastId),c=CARS[b.car];
   const st=[[1,'시간대 확정','이 시간은 이제 다른 사람이 고를 수 없어요'],[b.gw==='done'?1:0,b.gw==='done'?'그룹웨어 차량 예약 반영 완료':'그룹웨어 차량 예약 반영 대기','반영되면 메일로 알려 드려요'],[1,'예약 확인 메일','회사 메일로 보냈어요']];
   return `<div class="mdone"><div class="big">${ic('check','l')}</div><h2>예약됐어요</h2><p>이용하는 날 차량 QR이나 홈에서 바로 시작하고,<br/>반납도 이 화면에서 해요.</p></div>
-  <div class="bkt"><div class="bkt-h">${carSvg(c.fg==='#0E7066'?'#14A394':c.fg)}<div><b>${c.name}</b><span>${c.plate} · ${c.fuel} · ${LOT}</span></div></div>
+  <div class="bkt"><div class="bkt-h">${carSvg(c.fg==='#0E7066'?'#14A394':c.fg)}<div><b>${c.name}</b><span>${c.plate} · ${KINDS[c.kind]} · ${AREAS[c.area].name}</span></div></div>
     <div class="bkt-r"><div><span>이용 시작</span><b>${ymd(b.sd)}</b><em>${b.st}</em></div><div class="ar">${ic('arrow')}</div><div><span>이용 종료</span><b>${ymd(b.ed)}</b><em>${b.et}</em></div></div>
     <div class="bkt-p"><span>사용 목적</span><b>${esc(b.purpose)}</b></div>
     <div class="bkt-s">${st.map(x=>`<div class="${x[0]?'ok':'wait'}">${ic(x[0]?'checkc':'hourglass','s')}<span><b>${x[1]}</b><small>${x[2]}</small></span></div>`).join('')}</div></div>
@@ -2081,11 +2201,13 @@ function bkHelperFields(b){const c=CARS[b.car];
 function vBook(){
   const day=S.w.bkDay,nt=nowT(),w0=absT(day,BK_OPEN),W=720;
   const pos=(a,b)=>{const l=Math.max(0,a-w0),r=Math.min(W,b-w0);return r>l?`left:${(l/W*100).toFixed(3)}%;width:${((r-l)/W*100).toFixed(3)}%`:null;};
-  const Q=bkPend();if(S.w.bkSel&&!Q.find(b=>b.id===S.w.bkSel))S.w.bkSel=null;if(!S.w.bkSel&&Q.length)S.w.bkSel=Q[0].id;
+  const Q=bkPend().filter(b=>inScope(b.car));if(S.w.bkSel&&!Q.find(b=>b.id===S.w.bkSel))S.w.bkSel=null;if(!S.w.bkSel&&Q.length)S.w.bkSel=Q[0].id;
   const sel=S.w.bkSel?S.bk.find(b=>b.id===S.w.bkSel):null;
-  const rows=['S','A','B'].map(car=>{const L=bkLive(car).filter(b=>bS(b)<w0+W&&bE(b)>w0);
+  const G=scopeGroups();let first=true;
+  const row=car=>{const L=bkLive(car).filter(b=>bS(b)<w0+W&&bE(b)>w0);
     return `<div class="gr"><div class="gl">${vehCell({car})}</div><div class="gt">${day===15&&nt>w0?`<i class="past" style="${pos(w0,Math.min(nt,w0+W))}"></i>`:''}${L.map(b=>{const a=Math.max(bS(b),w0),z=Math.min(bE(b),w0+W);
-      return `<i class="gb ${b.src} ${b.gw==='wait'?'wait':''} ${S.w.bkSel===b.id?'on':''}" style="${pos(bS(b),bE(b))}" data-act="bkWSel" data-v="${b.id}" title="${b.user} · ${ymd(b.sd)} ${b.st} ~ ${ymd(b.ed)} ${b.et} · ${esc(b.purpose)}"><b>${b.user}${b.src==='app'?`<em>${b.gw==='wait'?'앱 · 반영 대기':'앱'}</em>`:''}</b><span>${hmOf(a%1440)}~${hmOf(z%1440)} · ${esc(b.purpose)}</span></i>`;}).join('')}${day===15?`<i class="now" style="left:${((nt-w0)/W*100).toFixed(3)}%"><span>${S.clock}</span></i>`:''}</div></div>`;}).join('');
+      return `<i class="gb ${b.src} ${b.gw==='wait'?'wait':''} ${S.w.bkSel===b.id?'on':''}" style="${pos(bS(b),bE(b))}" data-act="bkWSel" data-v="${b.id}" title="${b.user} · ${ymd(b.sd)} ${b.st} ~ ${ymd(b.ed)} ${b.et} · ${esc(b.purpose)}"><b>${b.user}${b.src==='app'?`<em>${b.gw==='wait'?'앱 · 반영 대기':'앱'}</em>`:''}</b><span>${hmOf(a%1440)}~${hmOf(z%1440)} · ${esc(b.purpose)}</span></i>`;}).join('')}${day===15?`<i class="now" style="left:${((nt-w0)/W*100).toFixed(3)}%"><span>${S.clock}</span></i>`:''}</div></div>`;};
+  const rows=G.map(g=>`<div class="gg"><b>${DIVS[g.dv]}</b><span class="kd ${g.kd}">${KINDS[g.kd]}</span><span class="muted">${g.cars.length}대</span></div>${g.cars.map(car=>{const h=row(car);if(first){first=false;return h.replace('<div class="gr">','<div class="gr first">');}return h;}).join('')}`).join('');
   const days=BK_DAYS.slice(0,10);
   let right='';
   if(sel){const F=bkHelperFields(sel),cp=S.w.copied[sel.id]||{},cancel=sel.gw==='cancelWait';
@@ -2097,8 +2219,8 @@ function vBook(){
   else right=`<div class="card empty"><div class="ic">${ic('checkc','l')}</div><b>그룹웨어 반영 대기가 없습니다</b>운행자가 앱에서 예약하면 여기에 바로 나타납니다</div>`;
   return `<div class="phead"><div><h1>차량 예약 현황</h1><p>운행자가 모바일에서 예약하면 바로 반영됩니다. 그룹웨어에서 직접 한 예약도 예약 목록 동기화로 함께 보여 주며, 겹치는 시간은 어느 쪽에서도 고를 수 없습니다.</p></div>
   <div class="r"><span class="chip ok"><span class="dot live"></span>실시간</span><span class="chip">${ic('refresh','s')}그룹웨어 예약 동기화 13:40</span></div></div>
-  <div class="dchips">${days.map(d=>{const n=['S','A','B'].reduce((a,c)=>a+dayInfo(c,d).n,0);return `<button class="${d===day?'on':''} ${['토','일'].includes(dow(d))?'we':''}" data-act="bkDay" data-v="${d}"><span>${dow(d)}</span><b>${d}</b><em>${n?n+'건':'—'}</em></button>`;}).join('')}</div>
-  <div class="card mt12"><div class="card-h"><div><h3>${dLabel(day)}${day===15?' · 오늘':''}</h3><p>08:00~20:00 · 30분 단위 (그룹웨어 차량 예약과 같은 범위)</p></div>
+  <div class="dchips">${days.map(d=>{const n=scopeCars().reduce((a,c)=>a+dayInfo(c,d).n,0);return `<button class="${d===day?'on':''} ${['토','일'].includes(dow(d))?'we':''}" data-act="bkDay" data-v="${d}"><span>${dow(d)}</span><b>${d}</b><em>${n?n+'건':'—'}</em></button>`;}).join('')}</div>
+  <div class="card mt12"><div class="card-h"><div><h3>${dLabel(day)}${day===15?' · 오늘':''}</h3><p>${scopeName()} ${scopeCars().length}대 · 08:00~20:00 · 30분 단위 (그룹웨어 차량 예약과 같은 범위)</p></div>
     <div class="glg"><span><i class="gw"></i>그룹웨어 예약</span><span><i class="app"></i>앱 예약</span><span><i class="app wait"></i>앱 예약 · 그룹웨어 반영 대기</span></div></div>
     <div class="card-b"><div class="gantt"><div class="gr gh"><div class="gl"></div><div class="gt">${[8,10,12,14,16,18,20].map(x=>`<span style="left:${((x-8)/12*100).toFixed(3)}%">${String(x).padStart(2,'0')}:00</span>`).join('')}</div></div>${rows}</div></div></div>
   <div class="g g-37 mt16"><div><div class="sec-t">${ic('list','s')}그룹웨어 반영 대기 ${Q.length}건</div><div class="queue">${Q.map(b=>`<div class="q ${b.id===S.w.bkSel?'on':''}" data-act="bkWSel" data-v="${b.id}">${vehCell({car:b.car})}<div class="qt" style="margin-left:4px"><b>${b.sd}일 (${dow(b.sd)}) ${b.st}~${b.ed!==b.sd?b.ed+'일 ':''}${b.et}</b><span>${b.user} · ${esc(b.purpose)}</span></div><div class="r"><span class="chip sq ${b.gw==='cancelWait'?'danger':'warn'}">${b.gw==='cancelWait'?'취소':'등록'}</span></div></div>`).join('')||'<div class="muted" style="font-size:13px;padding:10px 2px">없음</div>'}</div>
@@ -2109,6 +2231,8 @@ function vBook(){
 function bookAct(a,v,el,e){
   const k=S.m.bk;
   switch(a){
+    case 'bkArea':{S.m.area=v;const L=areaCars(v);if(!L.includes(k.car)){k.car=AREA_DEF[v]||L[0];k.alert=null;if(k.st&&!startState(k.car,k.sd,k.st).ok)k.st=null;bkFixEnd();}rerenderKeepScroll();return true;}
+    case 'parkArea':S.m.area=v;rerenderKeepScroll();return true;
     case 'bkCar':k.car=v;k.alert=null;if(k.st&&!startState(v,k.sd,k.st).ok)k.st=null;bkFixEnd();rerenderKeepScroll();return true;
     case 'bkSheet':openBk(v);return true;
     case 'bkPick':{const [w,x]=v.split('|');k.alert=null;
@@ -2203,7 +2327,7 @@ function confirmTrip(t,memo){
 }
 function submitIntake(){
   const d=intakeData();const ctx=S.m.ctx;const L=S.m.loc;const sp=spotOf(L);const end=endOdo();
-  const flags=[];if(L.lot===LOT&&sp&&d.pspot&&sp!==d.pspot)flags.push('loc');if(S.m.odo!=null)flags.push('odo');
+  const flags=[];if(Object.values(LOTS).includes(L.lot)&&sp&&d.pspot&&sp!==d.pspot)flags.push('loc');if(S.m.odo!=null)flags.push('odo');
   const steps=['사진 업로드 (비공개 저장소)','사진 판독 · 도착누계'+(S.m.fuelOn?' · 영수증':''),'반납 위치 기록 (운행자 입력) · 사진 대조','규칙 검증 (BR-01 · 04 · 14 · 15)','담당자 검토 대기로 등록','다음 예약자에게 위치 · 사진 공유'];
   openSheet(`<div class="grab"></div><div class="sh-h"><b>반납 처리 중</b></div><div class="sh-b"><div class="mprog" id="mprog">${steps.map(s=>`<div><span class="ck">${ic('check','s')}</span>${s}</div>`).join('')}</div></div>`);
   document.querySelectorAll('#mprog div').forEach((el,i)=>setTimeout(()=>el.classList.add('on'),300+i*380));
@@ -2286,7 +2410,7 @@ document.addEventListener('click',e=>{
     case 'confirm':{const t=trip(v);let memo=null;if(t.flags.includes('gap')){memo=prompt('확정 사유를 메모하세요 (운행 기록에 남습니다)','주말 행사 지원 이동 · 운행자 확인함');if(memo===null)break;}
       if(t.flags.includes('fuel')&&!confirm('영수증 유종(휘발유)이 차량 유종(경유)과 다릅니다.\n영수증 사진을 확인했고 오판독으로 보고 확정할까요?'))break;
       confirmTrip(t,memo);closeDrawer();S.w.exSel=null;rerenderKeepScroll();toast(`확정했습니다 · 그룹웨어 입력 도우미로 넘어갑니다`);break;}
-    case 'bulkConfirm':{const L=S.trips.filter(t=>t.status==='review'&&!t.flags.length);L.forEach(t=>confirmTrip(t));rerenderKeepScroll();toast(`문제없는 ${L.length}건을 확정했습니다`);break;}
+    case 'bulkConfirm':{const L=S.trips.filter(t=>t.status==='review'&&!t.flags.length&&inScope(t.car));L.forEach(t=>confirmTrip(t));rerenderKeepScroll();toast(`문제없는 ${L.length}건을 확정했습니다`);break;}
     case 'helper':{const t=trip(v);if(t.status==='review'){if(t.flags.length&&!confirm('검증 경고가 있는 운행입니다. 확정하고 입력 도우미로 갈까요?'))break;confirmTrip(t);}S.w.regSel=v;wGo('reg');break;}
     case 'regSel':S.w.regSel=v;renderWeb();break;
     case 'copy':{const [id,i]=v.split('|');const t=trip(id);const F=helperFields(t);copyText(F[+i][2]);(S.w.copied[id]=S.w.copied[id]||{})[i]=1;rerenderKeepScroll();toast(`복사했습니다 · ${F[+i][0]}: ${F[+i][2]}`);break;}
@@ -2313,7 +2437,7 @@ document.addEventListener('click',e=>{
       const w=(t.fixWhat||[]).join(' ');resetFlow({type:'res',id:'S15'});
       const only=[];if(/계기판/.test(w))only.push('dash');if(/주차|위치/.test(w))only.push('park');if(/영수증/.test(w)&&t.fuel)only.push('receipt');
       S.m.fuelOn=!!t.fuel;S.m.chk=[1,1,1,1];S.m.shots={dash:2,park:2,receipt:t.fuel?2:0};only.forEach(k=>S.m.shots[k]=0);
-      S.m.loc={lot:t.lot||LOT,floor:/주차|위치/.test(w)?null:t.floor,zone:/주차|위치/.test(w)?null:(t.spot?t.spot[0]:null),num:/주차|위치/.test(w)?'':(t.spot?t.spot.slice(2):'')};
+      S.m.loc={lot:lotOf(t),floor:/주차|위치/.test(w)?null:t.floor,zone:/주차|위치/.test(w)?null:(t.spot?t.spot[0]:null),num:/주차|위치/.test(w)?'':(t.spot?t.spot.slice(2):'')};
       S.m.purpose=t.purpose;S.m.dest=t.dest;
       if(only.length){S.m.only=only;S.m.ci=0;S.m.cst='live';S.m.step='cam';}else S.m.step='info';
       mGo('ret');toast('요청받은 항목만 다시 하면 돼요');break;}
@@ -2342,7 +2466,7 @@ document.addEventListener('click',e=>{
     case 'camGo':S.m.ci=+v;S.m.cst=S.m.shots[kinds()[+v]]===2?'preview':'live';renderMobile();break;
     case 'camClose':if(S.m.only){mGo('home');toast('보완은 홈에서 이어서 할 수 있어요');}else{S.m.step='check';renderMobile();}break;
     case 'camRe':{if(S.m.only&&!S.m.only.includes(v))S.m.only.push(v);const K=kinds();const j=K.indexOf(v);if(j<0)break;S.m.shots[v]=0;S.m.ci=j;S.m.cst='live';S.m.step='cam';renderMobile();break;}
-    case 'lot':if(v==='other'){const n=prompt('주차한 곳을 입력하세요','OO빌딩 주차장');if(n)S.m.loc.lot=n;}else S.m.loc.lot=LOT;rerenderKeepScroll();break;
+    case 'lot':if(v==='other'){const n=prompt('주차한 곳을 입력하세요','OO빌딩 주차장');if(n)S.m.loc.lot=n;}else S.m.loc.lot=v;rerenderKeepScroll();break;
     case 'floor':S.m.loc.floor=v;rerenderKeepScroll();break;
     case 'zone':S.m.loc.zone=v;rerenderKeepScroll();break;
     case 'numOpen':openSheet(numSheet());break;
@@ -2376,7 +2500,7 @@ document.addEventListener('click',e=>{
     case 'g_mail':ensureMobile(el);mGo('mail');break;
   }
 });
-document.addEventListener('change',e=>{const el=e.target;if(el.dataset.act==='fcar'){S.w.car=el.value;renderWeb();}});
+document.addEventListener('change',e=>{const el=e.target;if(el.dataset.act==='fcar'){S.w.car=el.value;renderWeb();}if(el.dataset.act==='scope'){S.w.scope=el.value;S.w.car='all';S.w.bkSel=null;S.w.regSel=null;S.w.exSel=null;renderWeb();}});
 document.addEventListener('input',e=>{if(e.target.id==='bkPurpose'){S.m.bk.purpose=e.target.value;updBk();return;}if(e.target.id==='q'){S.w.q=e.target.value;const pos=e.target.selectionStart;renderWeb();const q=document.getElementById('q');q.focus();q.setSelectionRange(pos,pos);}});
 document.addEventListener('keydown',e=>{if(e.target.matches('input,select,textarea'))return;if(e.key==='Escape'){closeDrawer();closeModal();closeSheet();}if(e.key==='w'||e.key==='W')setMode('web');if(e.key==='m'||e.key==='M')setMode('mobile');});
 document.getElementById('modal').addEventListener('click',e=>{if(e.target.id==='modal')closeModal();});
@@ -2386,7 +2510,8 @@ window.addEventListener('resize',fitPhone);
 (function(){const p=new URLSearchParams(location.search);
   if(p.get('view'))S.w.view=p.get('view');
   if(p.get('day'))S.w.bkDay=+p.get('day');
-  {const k=S.m.bk;if(p.get('car'))k.car=p.get('car');if(p.get('sd')){k.sd=+p.get('sd');k.ed=k.sd;}if(p.get('ed'))k.ed=+p.get('ed');if(p.get('st'))k.st=p.get('st');if(p.get('et'))k.et=p.get('et');if(p.get('p'))k.purpose=p.get('p');}
+  if(p.get('scope'))S.w.scope=p.get('scope');if(p.get('area'))S.m.area=p.get('area');
+  {const k=S.m.bk;if(p.get('car')&&CARS[p.get('car')]){k.car=p.get('car');S.m.area=CARS[k.car].area;}if(p.get('sd')){k.sd=+p.get('sd');k.ed=k.sd;}if(p.get('ed'))k.ed=+p.get('ed');if(p.get('st'))k.st=p.get('st');if(p.get('et'))k.et=p.get('et');if(p.get('p'))k.purpose=p.get('p');}
   const tab=p.get('tab');if(tab)S.m.tab=tab==='intake'?'ret':tab;
   if(S.m.tab==='ret'){resetFlow({type:'res',id:'S15'});const st=FSTEPS.includes(p.get('step'))?p.get('step'):'check';autoFill(st);S.m.step=st;
     if(st==='cam'){const K=kinds();const ci=+(p.get('ci')||0);S.m.ci=Math.min(ci,K.length-1);for(let j=0;j<S.m.ci;j++)S.m.shots[K[j]]=2;S.m.shots[K[S.m.ci]]=0;for(let j=S.m.ci+1;j<K.length;j++)S.m.shots[K[j]]=0;S.m.cst=p.get('cst')||'live';}}
