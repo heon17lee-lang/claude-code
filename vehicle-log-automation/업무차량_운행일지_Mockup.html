@@ -2130,7 +2130,7 @@ function nextOf(car){if(!rsvCar(car))return '상시 운행 · 예약 없음';con
 const nextBk=car=>bkLive(car).filter(b=>bS(b)>=nowT()).sort((a,b)=>bS(a)-bS(b))[0];
 const bkWhen=b=>`${b.sd===15?'오늘':dl(b.sd)} ${b.st}`;
 /* 실물 키 (BR-36) — 키함 · 차량 QR 없음. 키는 직전 이용자가 다음 이용자에게 직접 건넨다.
-   키 보유자 = 인계 기록(S.keys) → 이용 중 · 반납 전인 사람 → 마지막 반납자. 사내물류는 그날 운전 담당(백업이면 고정 담당에게 받음) */
+   키 보유자 = 인계 기록(S.keys) → 이용 중 · 반납 전인 사람 → 마지막 반납자. 사내물류는 그날 운전 담당(고정 · 백업은 담당자끼리 미리 전달) */
 function keyOf(car){
   if(S.keys&&S.keys[car])return S.keys[car];
   if(!rsvCar(car)){const d=drvOf(car,15);return {who:d.user,how:d.bk?'백업 운전 담당 · 고정 담당에게 받음':'고정 운전 담당 보관'};}
@@ -2159,7 +2159,7 @@ function keySheet(){
   const k=keyOf('S'),nx=nextBk('S'),me=k.who===ME;
   return `<div class="grab"></div><div class="sh-h"><b>셀토스 · 키 인계</b><button class="icon-btn" data-act="closeSheet" style="width:32px;height:32px" aria-label="닫기">${ic('x','s')}</button></div>
   <div class="sh-b"><div class="kflow"><div><small>지금 키</small><b>${me?'나':k.who}</b><em>${k.how}</em></div><div class="ar">${ic('arrow')}</div><div><small>다음 전달</small><b>${nx?nx.user:'없음'}</b><em>${nx?`${bkWhen(nx)} 예약`:'다음 예약이 없으면 내가 보관'}</em></div></div>
-  <div class="krules"><div><i>1</i><span>키함 · 차량 QR은 없어요. 키는 <b>직전 이용자에게 직접 받고</b>, 다음 이용자에게 직접 건네요.</span></div><div><i>2</i><span>다음 예약 <b>30분 전</b>에 키 가진 분과 다음 예약자에게 서로의 이름을 메일로 알려요.</span></div><div><i>3</i><span><b>[건넸어요] · [받았어요]</b> 중 먼저 누른 쪽으로 인계가 기록돼요. 담당자는 차량별 키 보유자를 볼 수 있어요.</span></div><div><i>4</i><span>다음 예약이 없으면 마지막 이용자가 보관해요. 보관 위치 · 장기 미사용 때 회수 방법은 확인 중이에요.</span></div></div>
+  <div class="krules"><div><i>1</i><span>키함 · 차량 QR은 없어요. 키는 <b>직전 이용자에게 직접 받고</b>, 다음 이용자에게 직접 건네요.</span></div><div><i>2</i><span>다음 예약 <b>30분 전</b>에 키 가진 분과 다음 예약자에게 서로의 이름을 메일로 알려요.</span></div><div><i>3</i><span><b>[건넸어요] · [받았어요]</b> 중 먼저 누른 쪽으로 인계가 기록돼요. 담당자는 차량별 키 보유자를 볼 수 있어요.</span></div><div><i>4</i><span>다음 예약이 없으면 마지막 이용자가 보관해요. 사내물류는 고정 · 백업 담당자끼리 미리 연락해 전달해요.</span></div></div>
   <button class="btn block lg" style="margin-top:16px" data-act="closeSheet">확인</button></div>`;
 }
 const myBk=()=>S.bk.filter(b=>b.user===ME&&!b.cancel&&bE(b)>nowT()).sort((a,b)=>bS(a)-bS(b));

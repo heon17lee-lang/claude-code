@@ -214,7 +214,7 @@ async function build() {
     txt(s, "차량 예약  ·  운행일지  ·  주유대장", { x: 3.0, y: 1.72, w: 5, h: 0.38, fontSize: 15, color: C.background2, valign: "middle" });
     s.addText("업무차량 운행일지 자동화", { placeholder: "title" });
     s.addText("기록이 없던 업무차량 9대의 운행일지를\n시스템이 처음부터 기록하는 구조로\n운행자는 사진만, 정산 담당자는 확인만", { placeholder: "body" });
-    pill(s, "Claude Code 작업지시서 v0.9 별첨  ·  의사결정 요청 포함", 0.75, 4.82, 4.75, 0.38, { fill: C.text2, line: { color: C.background1, transparency: 60, width: 0.75 }, fs: 12 });
+    pill(s, "Claude Code 작업지시서 v0.12 별첨  ·  의사결정 요청 포함", 0.75, 4.82, 4.75, 0.38, { fill: C.text2, line: { color: C.background1, transparency: 60, width: 0.75 }, fs: 12 });
     txt(s, "BPO지원그룹", { x: 0.75, y: 6.05, w: 4, h: 0.36, fontSize: 16, bold: true, color: C.background1, valign: "middle" });
     txt(s, "2026.12  ·  v0.4", { x: 0.75, y: 6.42, w: 4, h: 0.32, fontSize: 13, color: C.background2, valign: "middle" });
 
@@ -303,7 +303,7 @@ async function build() {
     const s = newContent("표지 · 요약", "CONTENTS", "목차", "현황 분석부터 To-Be 설계, 구현 방안, 추진 계획과 의사결정 요청까지 정리했습니다");
     const cols = [
       ["LuClipboardList", "01", "현황 분석 (AS-IS)", [["1-1 차량 9대 · 기록 현황", 1], ["1-2 현행 업무 흐름"], ["1-3 사람 의존 구조", 1], ["1-4 기록 항목 · 값 출처"]]],
-      ["LuWandSparkles", "02", "To-Be 설계", [["2-1 새 기록 프로세스", 1], ["2-2 업무차량 예약"], ["2-3 반납 (차량 공유 앱식)", 1], ["2-4 관리 콘솔 · 자동 기록", 1], ["2-5 누락 없는 수집"], ["2-6 계기판 · 기준 누계"], ["2-7 주차 위치 · 주유"], ["2-8 사내물류 차량-일", 1], ["2-9 탑승 안내 · 위치 원칙"]]],
+      ["LuWandSparkles", "02", "To-Be 설계", [["2-1 새 기록 프로세스", 1], ["2-2 업무차량 예약"], ["2-3 반납 (차량 공유 앱식)", 1], ["2-4 실물 키 인계", 1], ["2-5 관리 콘솔 · 자동 기록", 1], ["2-6 누락 없는 수집"], ["2-7 계기판 · 기준 누계"], ["2-8 주차 위치 · 주유"], ["2-9 사내물류 차량-일", 1], ["2-10 탑승 안내 · 위치 원칙"]]],
       ["LuBlocks", "03", "구현 방안", [["3-1 시스템 구성", 1], ["3-2 n8n 워크플로우"], ["3-3 OCR API 선정"], ["3-4 실차 판독 반복 테스트", 1], ["3-5 기록 원본 · 내보내기", 1], ["3-6 서비스 · 비용"], ["3-7 보안 · 리스크"]]],
       ["LuFlag", "04", "추진 계획", [["4-1 추진 일정 · 파일럿"], ["4-2 역할 분담 · 인계"], ["4-3 기대효과 · 성과지표", 1], ["4-4 결론 및 결정 요청", 1]]],
     ];
@@ -317,7 +317,7 @@ async function build() {
       txt(s, head, { x: x + 0.25, y: 2.95, w: w - 0.45, h: 0.4, fontSize: 17, bold: true, color: C.text2, valign: "middle" });
       txt(s, items.map(([t, hl], k) => run(t, { bold: !!hl, color: hl ? C.accent1 : C.text1, breakLine: k < items.length - 1 })), { x: x + 0.25, y: 3.55, w: w - 0.35, h: 2.95, fontSize: 13, paraSpaceAfter: 5 });
     }
-    txt(s, "파란색 항목은 이번 보고에서 중점 논의할 내용입니다  ·  부록 A1~A4: 상태 흐름 · 업무 규칙 35개 · 운행일지 항목 · 확인 필요 사항", { x: MX, y: 6.68, w: CW, h: 0.26, fontSize: 10, valign: "middle" });
+    txt(s, "파란색 항목은 이번 보고에서 중점 논의할 내용입니다  ·  부록 A1~A4: 상태 흐름 · 업무 규칙 36개 · 운행일지 항목 · 확인 필요 사항", { x: MX, y: 6.68, w: CW, h: 0.26, fontSize: 10, valign: "middle" });
   }
 
   // =====================================================================
@@ -389,7 +389,7 @@ async function build() {
       txt(s, title, { x: X(i) + 0.65, y: y + 0.16, w: sw - 0.8, h: 0.36, fontSize: 15, bold: true, color: C.text2, valign: "middle" });
       txt(s, desc, { x: X(i) + 0.2, y: y + 0.58, w: sw - 0.3, h: 0.48, fontSize: 12 });
     };
-    await cell(0, yU, 1, "예약 · 운행", "그룹웨어 예약 또는\n예약 없이 바로 이용");
+    await cell(0, yU, 1, "예약 · 운행", "예약하거나 바로 이용\n직전 이용자에게 키 받음");
     await cell(1, yU, 2, "반납", "계기판 사진 · 주차 메모를\n개인 휴대폰에 보관", "hl");
     await cell(2, yU, 4, "회신", "기억 · 개인 사진으로 답변\n영수증 사진은 따로 전달");
     await chevronIcon(s, X(0) + sw + 0.015, yU + 0.22, 0.22);
@@ -413,7 +413,7 @@ async function build() {
     await iconDot(s, "LuUsers", X(2) + 0.25, yL + 0.35, 0.42, C.text1);
     txt(s, [run("거점 간 이동 직원이 간혹 탑승", { bold: true, color: C.text2, breakLine: true }), run("차가 언제 어느 거점에 오는지 알 방법이 없음", { fontSize: 12 })], { x: X(2) + 0.85, y: yL, w: 2 * sw + g - 1.0, h: lh, fontSize: 14, valign: "middle" });
     await keyMsg(s, "LuLightbulb", C.accent4, "문제의 본질은 입력이 아니라 정보가 사람을 거쳐야 기록되는 구조입니다 — 챙기는 사람이 없으면 기록도 없습니다");
-    s.addNotes("현행 업무 흐름입니다. 업무차량은 그룹웨어로 예약하거나 예약 없이 바로 쓰고, 반납할 때 계기판 사진이나 주차 메모는 운행한 분이 개인적으로 챙깁니다. 정산 담당자에게는 운행 정보가 자동으로 오지 않기 때문에 이용할 때마다 누계, 주차 위치, 주유 내역을 물어봐야 하고, 예약 없이 쓴 운행은 모르고 지나갈 수도 있습니다. 그 결과 지금은 9대 모두 운행일지가 남아 있지 않고 사업부나 구분도 기록되지 않습니다. 사내물류 차량은 거의 매일 다니지만 기록이 없고, 연차 때 백업 인원이 운전한 날은 누가 몰았는지도 남지 않습니다. 또 거점 간 이동하는 직원이 가끔 함께 타는데, 차가 언제 오는지 알 방법이 없습니다. 문제의 본질은 입력이 번거로운 것보다, 정보가 사람을 거쳐야만 기록되는 구조라는 점입니다.");
+    s.addNotes("현행 업무 흐름입니다. 업무차량은 그룹웨어로 예약하거나 예약 없이 바로 쓰고, 차 키는 직전 이용자를 찾아 직접 받습니다. 반납할 때 계기판 사진이나 주차 메모는 운행한 분이 개인적으로 챙깁니다. 정산 담당자에게는 운행 정보가 자동으로 오지 않기 때문에 이용할 때마다 누계, 주차 위치, 주유 내역을 물어봐야 하고, 예약 없이 쓴 운행은 모르고 지나갈 수도 있습니다. 그 결과 지금은 9대 모두 운행일지가 남아 있지 않고 사업부나 구분도 기록되지 않습니다. 사내물류 차량은 거의 매일 다니지만 기록이 없고, 연차 때 백업 인원이 운전한 날은 누가 몰았는지도 남지 않습니다. 또 거점 간 이동하는 직원이 가끔 함께 타는데, 차가 언제 오는지 알 방법이 없습니다. 문제의 본질은 입력이 번거로운 것보다, 정보가 사람을 거쳐야만 기록되는 구조라는 점입니다.");
   }
 
   // 1-3 사람 의존 구조
@@ -425,7 +425,7 @@ async function build() {
       ["LuCamera", "정보 수집", "운행자가 개인 휴대폰으로 사진 · 메모", "반납 화면에서 사진 · 위치를 받아 중앙 보관"],
       ["LuSearch", "누락 발견", "알 방법이 없음 — 기록 자체가 없음", "미접수 자동 알림 · 누계 공백으로 미기록 감지"],
       ["LuClipboardCheck", "기록", "담당자가 문의하고 회신에 의존", "규칙 통과 건은 자동 기록, 경고 건만 확인"],
-      ["LuSquareParking", "주차 위치", "개인 메모 — 층 누락, 다음 이용자 모름", "층 · 구역 · 번호 선택, 다음 예약자에 공유"],
+      ["LuSquareParking", "주차 위치 · 키", "층 누락 · 키를 누가 가졌는지 모름", "층까지 위치 공유 · 키 보유자 안내"],
       ["LuHistory", "이력 · 책임", "사업부 · 구분 · 백업 운전자도 안 남음", "사업부 · 구분 · 백업 운행 · 처리 이력 기록"],
     ];
     let y = 2.5;
@@ -441,7 +441,7 @@ async function build() {
       y += 0.68;
     }
     await keyMsg(s, "LuTarget", C.accent1, "목표: 개인의 노력이 아니라 '구조'로 운행 기록이 남고, 그 품질이 유지되게 합니다");
-    s.addNotes("지금 구조의 한계를 다섯 가지로 정리했습니다. 정보는 운행자 개인 휴대폰에 흩어져 있고, 기록 자체가 없으니 누락을 알아챌 방법도 없습니다. 값 확인은 연락과 회신에 의존하고, 주차 위치는 층이 빠지는 경우가 많고 다음 이용자에게 공유되지 않습니다. 사업부, 구분, 백업 인원이 운전한 날 같은 정보도 남지 않습니다. To-Be에서는 같은 일을 시스템이 챙깁니다. 반납 화면에서 사진과 위치를 받아 중앙에 보관하고, 미접수는 자동으로 알리며, 규칙을 통과한 건은 바로 기록하고 경고가 있는 건만 담당자가 확인합니다. 주차 위치는 다음 예약자에게 공유하고, 사업부·구분·백업 운행과 처리 이력을 모두 기록합니다.");
+    s.addNotes("지금 구조의 한계를 다섯 가지로 정리했습니다. 정보는 운행자 개인 휴대폰에 흩어져 있고, 기록 자체가 없으니 누락을 알아챌 방법도 없습니다. 값 확인은 연락과 회신에 의존하고, 주차 위치는 층이 빠지는 경우가 많고 다음 이용자에게 공유되지 않습니다. 차 키도 실물 키를 직전 이용자가 갖고 있어서, 누가 갖고 있는지부터 물어봐야 합니다. 사업부, 구분, 백업 인원이 운전한 날 같은 정보도 남지 않습니다. To-Be에서는 같은 일을 시스템이 챙깁니다. 반납 화면에서 사진과 위치를 받아 중앙에 보관하고, 미접수는 자동으로 알리며, 규칙을 통과한 건은 바로 기록하고 경고가 있는 건만 담당자가 확인합니다. 주차 위치는 다음 예약자에게 공유하고, 사업부·구분·백업 운행과 처리 이력을 모두 기록합니다.");
   }
 
   // 1-4 기록 항목 · 값 출처
@@ -475,7 +475,7 @@ async function build() {
   // SECTION 02
   // =====================================================================
   pres.addSection({ title: "02 To-Be 설계" });
-  sectionSlide("02 To-Be 설계", "SECTION", "02", "To-Be 설계", "새 기록 프로세스  ·  예약 · 반납  ·  관리 콘솔  ·  판독  ·  사내물류", TOC, 1);
+  sectionSlide("02 To-Be 설계", "SECTION", "02", "To-Be 설계", "새 기록 프로세스  ·  예약 · 반납 · 키  ·  관리 콘솔  ·  사내물류", TOC, 1);
 
   // 휴대폰 목업 도우미
   function phoneKit(s, py, pw, ph) {
@@ -509,9 +509,9 @@ async function build() {
     const stages = ["예약 · 운행 시작", "반납", "기록 · 추적", "확인 · 마감"];
     const lh = 0.78;
     const lanes = [
-      { label: "운행자\n(업무차량)", fill: C.text2, cell: "user", items: [["LuCalendarCheck", "앱에서 빈 시간 예약\n(예약 없이 쓰면 QR)"], ["LuCamera", "사진 2~3장 촬영\n주차 위치 선택"], ["LuMail", "알림 메일 링크로\n미접수 건 반납"], null] },
+      { label: "운행자\n(업무차량)", fill: C.text2, cell: "user", items: [["LuCalendarCheck", "앱에서 빈 시간 예약\n키는 직전 이용자에게"], ["LuCamera", "사진 2~3장 촬영\n주차 위치 선택"], ["LuMail", "알림 메일 링크로\n미접수 건 반납"], null] },
       { label: "운전 담당\n(사내물류)", fill: C.accent2, cell: "logi", items: [["LuPlay", "[운행 시작] 1탭\n연차 땐 백업이 시작"], ["LuCamera", "하루 끝 반납\n계기판 · 주차 사진"], ["LuMapPin", "거점 도착 1탭\n(내부 검토 후 켬)"], null] },
-      { label: "시스템\n(앱 · n8n)", fill: C.accent1, cell: "sys", items: [["LuShieldCheck", "겹침 방지 · 실시간\n예약 현황"], ["LuScanLine", "사진 판독 · 규칙 검사\n(업무 규칙 35개)"], ["LuFileCheck", "통과 건 자동 기록\n미접수 자동 알림"], ["LuClipboardList", "월 마감 안내\n내보내기 파일 생성"]] },
+      { label: "시스템\n(앱 · n8n)", fill: C.accent1, cell: "sys", items: [["LuShieldCheck", "겹침 방지 · 예약 현황\n키 인계 안내 메일"], ["LuScanLine", "사진 판독 · 규칙 검사\n(업무 규칙 36개)"], ["LuFileCheck", "통과 건 자동 기록\n미접수 자동 알림"], ["LuClipboardList", "월 마감 안내\n내보내기 파일 생성"]] },
       { label: "정산 담당자\n(1명 · 9대)", fill: C.accent4, cell: "staff", items: [null, null, ["LuLayoutDashboard", "미접수 현황판 확인\n예외만 직접 연락"], ["LuUserCheck", "경고 건만 사진 대조\n월 마감 · 내보내기"]] },
     ];
     for (let i = 0; i < 4; i++) {
@@ -542,7 +542,7 @@ async function build() {
       }
     }
     await keyMsg(s, "LuUserCheck", C.accent4, "정산 담당자 1명이 9대 전체를 맡되, 보는 것은 경고 건과 월 마감뿐입니다 (기준 정보 · 배정은 관리자)");
-    s.addNotes("새로 세우는 기록 프로세스를 역할별로 보면 이렇습니다. 업무차량 운행자는 앱에서 빈 시간을 골라 예약하고, 반납할 때 사진 두세 장을 찍고 주차 위치만 고르면 됩니다. 예약 없이 쓴 날은 차량 안 QR로 같은 반납 화면에 들어옵니다. 사내물류 운전 담당은 하루 시작에 한 번, 하루 끝 반납 때 한 번 누르면 되고, 고정 담당이 연차로 빠지면 백업 인원이 승인 없이 바로 시작합니다. 거점 도착 1탭은 내부 검토가 끝난 뒤에 켭니다. 시스템은 예약 겹침을 막고, 사진을 판독해 35개 업무 규칙으로 검사한 뒤, 통과한 건은 바로 운행일지에 기록하고 미접수는 자동으로 알립니다. 정산 담당자는 한 분이 9대 전체를 맡되, 미접수 현황판과 경고가 있는 건만 보고 월말에 마감과 내보내기를 합니다. 차량과 운전 담당 배정 같은 기준 정보는 관리자가 관리합니다.");
+    s.addNotes("새로 세우는 기록 프로세스를 역할별로 보면 이렇습니다. 업무차량 운행자는 앱에서 빈 시간을 골라 예약하고, 반납할 때 사진 두세 장을 찍고 주차 위치만 고르면 됩니다. 차 키는 실물 키라서 직전 이용자에게 직접 받고, 예약 없이 쓴 날은 앱에서 차량을 골라 같은 반납 화면으로 들어옵니다. 사내물류 운전 담당은 하루 시작에 한 번, 하루 끝 반납 때 한 번 누르면 되고, 고정 담당이 연차로 빠지면 백업 인원이 승인 없이 바로 시작합니다. 거점 도착 1탭은 내부 검토가 끝난 뒤에 켭니다. 시스템은 예약 겹침을 막고, 사진을 판독해 36개 업무 규칙으로 검사한 뒤, 통과한 건은 바로 운행일지에 기록하고 미접수는 자동으로 알립니다. 정산 담당자는 한 분이 9대 전체를 맡되, 미접수 현황판과 경고가 있는 건만 보고 월말에 마감과 내보내기를 합니다. 차량과 운전 담당 배정 같은 기준 정보는 관리자가 관리합니다.");
   }
 
   // 2-2 업무차량 예약 화면
@@ -616,7 +616,7 @@ async function build() {
 
   // 2-3 반납 화면 (차량 공유 앱식)
   {
-    const s = newContent("02 To-Be 설계", "2-3  RETURN FLOW", "운행자 화면 ② 반납 — 차량 공유 앱처럼 1분", "메일 링크나 차량 QR로 들어와 안내대로 사진을 찍고 반납 위치를 고르면 끝 — 판독 결과 검토는 요구하지 않습니다");
+    const s = newContent("02 To-Be 설계", "2-3  RETURN FLOW", "운행자 화면 ② 반납 — 차량 공유 앱처럼 1분", "메일 링크나 앱 홈에서 시작해 안내대로 사진을 찍고 반납 위치를 고르면 끝 — 판독 결과 검토는 요구하지 않습니다");
     const pw = 2.55, ph = 4.4, py = 1.95;
     const gap = (CW - 4 * pw) / 3;
     const phones = [0, 1, 2, 3].map((i) => MX + i * (pw + gap));
@@ -632,7 +632,7 @@ async function build() {
     let x = phones[0];
     K.frame(x, "반납 전 확인");
     progress(x, 1);
-    const chks = [["LuBriefcase", "소지품 챙김"], ["LuLightbulb", "전조등 · 실내등 끔"], ["LuLock", "창문 닫고 문 잠금"], ["LuKeyRound", "키는 키함에"]];
+    const chks = [["LuBriefcase", "소지품 챙김"], ["LuLightbulb", "전조등 · 실내등 끔"], ["LuLock", "창문 닫고 문 잠금"], ["LuKeyRound", "키 챙김"]];
     for (let k = 0; k < 4; k++) {
       const y = py + 0.98 + k * 0.5;
       card(s, ix(x), y, iw, 0.42, { fill: C.background2, line: false, r: 0.06, name: "check" });
@@ -661,16 +661,16 @@ async function build() {
     K.frame(x, "반납 위치");
     progress(x, 3);
     txt(s, "주차장", { x: ix(x), y: py + 0.92, w: 1.0, h: 0.22, fontSize: 10, bold: true, color: C.text2 });
-    K.dd(ix(x), py + 1.12, iw, "기흥 OO주차장 ▾", 0.32);
+    K.dd(ix(x), py + 1.12, iw, "K1 주차타워 ▾", 0.32);
     txt(s, "층 (필수)", { x: ix(x), y: py + 1.5, w: 1.0, h: 0.22, fontSize: 10, bold: true, color: C.text2 });
-    const fw = (iw - 0.24) / 4;
-    ["B3", "B2", "B1", "1F"].forEach((f, k) => K.chip(ix(x) + k * (fw + 0.08), py + 1.72, fw, f, f === "B2", 0.3, C.accent4));
+    const fw = (iw - 0.16) / 3;
+    ["B2", "B1", "1F"].forEach((f, k) => K.chip(ix(x) + k * (fw + 0.08), py + 1.72, fw, f, f === "B2", 0.3, C.accent4));
     txt(s, "구역 (필수)", { x: ix(x), y: py + 2.1, w: 1.0, h: 0.22, fontSize: 10, bold: true, color: C.text2 });
     const zw = (iw - 0.16) / 3;
     ["A", "B", "C", "D", "E", "F"].forEach((z, k) => K.chip(ix(x) + (k % 3) * (zw + 0.08), py + 2.32 + Math.floor(k / 3) * 0.32, zw, z, z === "A", 0.27));
     txt(s, "번호 (선택)", { x: ix(x), y: py + 2.98, w: 1.0, h: 0.3, fontSize: 10, bold: true, color: C.text2, valign: "middle" });
     K.dd(ix(x) + 1.1, py + 2.98, iw - 1.1, "04", 0.3);
-    txt(s, "→ 기흥 OO주차장 B2 A-04", { x: ix(x), y: py + 3.34, w: iw, h: 0.26, fontSize: 10, bold: true, color: C.accent1, valign: "middle" });
+    txt(s, "→ K1 주차타워 B2 A-04", { x: ix(x), y: py + 3.34, w: iw, h: 0.26, fontSize: 10, bold: true, color: C.accent1, valign: "middle" });
     K.button(x, "다음");
 
     // ④ 운행 정보 확인 · 반납
@@ -692,12 +692,70 @@ async function build() {
       badge(s, i + 1, phones[i] + pw / 2 - 0.92, 6.48, 0.3, { fs: 11 });
       txt(s, caps[i], { x: phones[i] + pw / 2 - 0.54, y: 6.46, w: 1.9, h: 0.34, fontSize: 14, bold: true, color: C.text2, valign: "middle" });
     }
-    s.addNotes("반납 화면은 차량 공유 앱의 반납 순서를 그대로 따랐습니다. 반납 전 확인에서 소지품, 등, 문, 키 네 가지를 체크하고 주유 여부만 고릅니다. 다음은 가이드 촬영입니다. 계기판, 주차 위치, 주유했다면 영수증 순서로 화면의 틀에 맞춰 찍고, 밝기와 흔들림은 자동으로 검사하며, 위치정보는 지운 뒤 저장합니다. 반납 위치는 운행자가 직접 고릅니다. 주차장은 직전 반납 주차장이 기본으로 잡혀 있고, 층과 구역을 누르고 기둥 번호만 필요하면 적습니다. 사진 판독값으로 미리 채우지 않습니다. 마지막으로 출발누계, 사진에서 읽은 도착누계, 주행거리를 한 번 보고 틀리면 고친 뒤 반납합니다. 규칙을 통과하면 그 자리에서 운행일지에 기록됐다고 바뀌고, 경고가 있으면 담당자가 확인 중이라고 표시됩니다. 메일 링크나 차량 QR로 바로 들어오고 앱 설치는 필요 없습니다.");
+    s.addNotes("반납 화면은 차량 공유 앱의 반납 순서를 그대로 따랐습니다. 반납 전 확인에서 소지품, 등, 문, 키 네 가지를 체크하고 주유 여부만 고릅니다. 다음은 가이드 촬영입니다. 계기판, 주차 위치, 주유했다면 영수증 순서로 화면의 틀에 맞춰 찍고, 밝기와 흔들림은 자동으로 검사하며, 위치정보는 지운 뒤 저장합니다. 반납 위치는 운행자가 직접 고릅니다. 주차장은 직전 반납 주차장이 기본으로 잡혀 있고, 층과 구역을 누르고 기둥 번호만 필요하면 적습니다. 사진 판독값으로 미리 채우지 않습니다. 마지막으로 출발누계, 사진에서 읽은 도착누계, 주행거리를 한 번 보고 틀리면 고친 뒤 반납합니다. 규칙을 통과하면 그 자리에서 운행일지에 기록됐다고 바뀌고, 경고가 있으면 담당자가 확인 중이라고 표시됩니다. 메일 링크나 홈의 이용 중인 차량에서 바로 시작하고 앱 설치는 필요 없습니다. 키는 반납 뒤 다음 이용자에게 직접 건네는데, 이 부분은 다음 장에서 말씀드리겠습니다.");
   }
 
-  // 2-4 관리 콘솔
+  // 2-4 실물 키 인계
   {
-    const s = newContent("02 To-Be 설계", "2-4  ADMIN CONSOLE", "관리 콘솔 — 자동 기록, 확인은 경고 건만", "규칙을 통과한 반납은 즉시 운행일지에 기록되고, 정산 담당자는 경고가 있는 건만 사진과 대조해 기록합니다");
+    const s = newContent("02 To-Be 설계", "2-4  KEY HANDOVER", "실물 키 인계 — 누구에게 받고, 누구에게 건네나", "차량 QR이나 키함 없이 지금처럼 직접 주고받되, 키가 누구에게 있는지는 앱이 알려 줍니다");
+    const pw = 2.55, ph = 3.95, py = 1.98;
+    const K = phoneKit(s, py, pw, ph);
+    const { ix, iw } = K;
+    // ① 건네는 쪽
+    let x = MX;
+    K.frame(x, "반납 완료");
+    await iconDot(s, "LuCircleCheckBig", x + pw / 2 - 0.26, py + 0.82, 0.52, C.accent5);
+    txt(s, "셀토스 12가3456\n운행일지에 기록됐어요", { x: ix(x), y: py + 1.4, w: iw, h: 0.44, fontSize: 10.5, align: "center", valign: "middle" });
+    card(s, ix(x), py + 1.96, iw, 1.14, { fill: C.accent4, transparency: 90, line: { color: C.accent4, width: 1 }, r: 0.06, name: "key-card" });
+    await iconSq(s, "LuKeyRound", ix(x) + 0.12, py + 2.07, 0.32, C.accent4);
+    txt(s, "키는 직접 건네 주세요", { x: ix(x) + 0.52, y: py + 2.07, w: iw - 0.56, h: 0.32, fontSize: 10.5, bold: true, color: C.text2, valign: "middle" });
+    txt(s, "다음 예약 12-23 13:00\n이OO 프로", { x: ix(x) + 0.14, y: py + 2.5, w: iw - 0.24, h: 0.5, fontSize: 11, color: C.text2, valign: "middle" });
+    K.button(x, "건넸어요");
+    // ② 받는 쪽
+    const x2 = MX + pw + 1.75;
+    x = x2;
+    K.frame(x, "셀토스 · 내 예약");
+    const bk = [["이용 시작", "12-23 13:00"], ["이용 종료", "12-23 15:00"], ["주차 위치", "B2 A-04"]];
+    bk.forEach(([a, b], k) => {
+      const y = py + 0.86 + k * 0.32;
+      txt(s, a, { x: ix(x), y, w: 0.8, h: 0.3, fontSize: 10.5, valign: "middle" });
+      txt(s, b, { x: ix(x) + 0.8, y, w: iw - 0.8, h: 0.3, fontSize: 11, bold: true, color: C.text2, align: "right", valign: "middle" });
+    });
+    card(s, ix(x), py + 1.96, iw, 1.14, { fill: C.accent1, transparency: 92, line: { color: C.accent1, width: 1 }, r: 0.06, name: "key-card" });
+    await iconSq(s, "LuKeyRound", ix(x) + 0.12, py + 2.07, 0.32, C.accent1);
+    txt(s, "키 받을 분", { x: ix(x) + 0.52, y: py + 2.07, w: iw - 0.56, h: 0.32, fontSize: 10.5, bold: true, color: C.text2, valign: "middle" });
+    txt(s, "직전 이용자 홍OO 팀장\n12-22 09:00 – 13:30 이용", { x: ix(x) + 0.14, y: py + 2.5, w: iw - 0.24, h: 0.5, fontSize: 11, color: C.text2, valign: "middle" });
+    K.button(x, "받았어요");
+    // 가운데: 직접 전달
+    const mx = MX + pw, mw = 1.75;
+    txt(s, "이용 30분 전", { x: mx, y: 2.62, w: mw, h: 0.28, fontSize: 12.5, bold: true, color: C.accent1, align: "center", valign: "middle" });
+    txt(s, "두 사람에게 메일\n(서로의 이름 · 시각)", { x: mx, y: 2.9, w: mw, h: 0.44, fontSize: 11, align: "center", valign: "middle" });
+    await iconDot(s, "LuKeyRound", mx + mw / 2 - 0.3, 3.6, 0.6, C.accent4);
+    arrowR(s, mx + 0.15, 4.42, mw - 0.3, { width: 2.25, color: C.accent4, transparency: 0 });
+    txt(s, "만나서 직접 전달", { x: mx, y: 4.5, w: mw, h: 0.3, fontSize: 12.5, bold: true, color: C.text2, align: "center", valign: "middle" });
+    txt(s, "먼저 누른 쪽으로\n1건만 기록", { x: mx, y: 4.8, w: mw, h: 0.44, fontSize: 11, align: "center", valign: "middle" });
+    // 오른쪽: 경우별 규칙
+    const rx = 7.95, rw = XR - rx;
+    const rl = [
+      ["LuUserCheck", C.accent1, "다음 예약이 없으면", "마지막 이용자가 키를 보관"],
+      ["LuCalendarX", C.accent4, "예약 없이 쓸 때", "앱에서 키 보유자를 확인하고 직접 받기"],
+      ["LuTruck", C.accent2, "사내물류 (고정 · 백업)", "담당자끼리 미리 연락해 전달 · 알림 없음"],
+      ["LuCircleHelp", C.accent3, "예비 키", "있는지 확인 중 — 없는 것으로 보고 설계"],
+    ];
+    for (let k = 0; k < 4; k++) {
+      const y = 1.98 + k * 1.01;
+      card(s, rx, y, rw, 0.92, { name: "rule" });
+      await iconSq(s, rl[k][0], rx + 0.2, y + 0.23, 0.46, rl[k][1]);
+      txt(s, rl[k][2], { x: rx + 0.86, y: y + 0.13, w: rw - 1.0, h: 0.34, fontSize: 14, bold: true, color: C.text2, valign: "middle" });
+      txt(s, rl[k][3], { x: rx + 0.86, y: y + 0.47, w: rw - 1.0, h: 0.32, fontSize: 12, valign: "middle" });
+    }
+    await keyMsg(s, "LuKeyRound", C.accent4, "인계 버튼을 누르지 않아도 예약 · 반납 · 운행일지 기록은 그대로 됩니다 — 키는 안내만 하고 막지 않습니다");
+    s.addNotes("실물 키 인계입니다. 지금은 차량에 QR이나 키함이 없고 실물 키를 직전 이용자에게 직접 받아야 합니다. 그래서 방식은 그대로 두고, 키가 누구에게 있는지를 앱이 알려 주도록 했습니다. 반납을 마치면 다음에 키를 건넬 분의 이름과 시각이 나오고, 다음 예약자의 예약 화면에는 키를 받을 분이 나옵니다. 이용 30분 전에는 두 분 모두에게 서로의 이름을 메일로 알립니다. 만나서 건넨 뒤에는 건넸어요나 받았어요 중 먼저 누른 쪽으로 한 번만 기록합니다. 다음 예약이 없으면 마지막 이용자가 키를 보관하고, 예약 없이 쓰실 때는 앱에서 지금 키를 가진 분을 확인해 직접 받으시면 됩니다. 사내물류는 고정 담당과 백업이 미리 연락해 전달하므로 따로 알림을 보내지 않습니다. 예비 키가 있는지는 아직 확인되지 않아 없는 것으로 보고 설계했습니다. 인계 버튼을 누르지 않아도 반납이나 운행일지 기록에는 영향이 없습니다.");
+  }
+
+  // 2-5 관리 콘솔
+  {
+    const s = newContent("02 To-Be 설계", "2-5  ADMIN CONSOLE", "관리 콘솔 — 자동 기록, 확인은 경고 건만", "규칙을 통과한 반납은 즉시 운행일지에 기록되고, 정산 담당자는 경고가 있는 건만 사진과 대조해 기록합니다");
     const bx = MX, by = 1.98, bw = 8.45, bh = 4.0;
     card(s, bx, by, bw, bh, { fill: C.text2, line: false, r: 0.12, name: "browser" });
     for (let k = 0; k < 3; k++) s.addShape(S.OVAL, { x: bx + 0.15 + k * 0.15, y: by + 0.12, w: 0.1, h: 0.1, fill: { color: C.background1, transparency: 50 }, line: { type: "none" }, objectName: nm("dot") });
@@ -708,9 +766,9 @@ async function build() {
     const filters = [["확인 2", C.accent4], ["미접수 1", C.accent6], ["자동 23", C.accent5]];
     filters.forEach(([t, c], k) => pill(s, t, L + k * 0.92, 2.45, 0.82, 0.3, { fill: c, transparency: 88, color: c, fs: 10.5 }));
     const items = [
-      ["셀토스 · 홍OO 실장", "12-22 · 누계 직접 수정 · 확인", C.accent4, true],
-      ["스타리아 1 · 윤OO 매니저 (백업)", "12-22 · 차량-일 · 자동 기록", C.accent5],
-      ["카니발 2 · 백OO 주임", "12-22 · 미접수 (알림 1회)", C.accent6],
+      ["셀토스 · 홍OO 팀장", "12-22 · 누계 직접 수정 · 확인", C.accent4, true],
+      ["스타리아 1 · 윤OO 프로 (백업)", "12-22 · 차량-일 · 자동 기록", C.accent5],
+      ["카니발 2 · 백OO 프로", "12-22 · 미접수 (알림 1회)", C.accent6],
       ["셀토스 · 예약 없음", "12-21 · 자동 기록 · 예약 없음", C.accent5],
     ];
     items.forEach(([a, b, c, sel], k) => {
@@ -722,7 +780,7 @@ async function build() {
     s.addShape(S.LINE, { x: 3.63, y: 2.42, w: 0, h: 3.38, line: { color: C.text1, transparency: 85, width: 0.75 }, objectName: nm("divider") });
     // 상세
     const R = 3.78, Rw = 5.04;
-    txt(s, "셀토스 12가3456  ·  12-22 09:00–13:30  ·  홍OO 실장", { x: R, y: 2.42, w: Rw, h: 0.34, fontSize: 12, bold: true, color: C.text2, valign: "middle" });
+    txt(s, "셀토스 12가3456  ·  12-22 09:00–13:30  ·  홍OO 팀장", { x: R, y: 2.42, w: Rw, h: 0.34, fontSize: 12, bold: true, color: C.text2, valign: "middle" });
     const th = [["LuGauge", "계기판"], ["LuSquareParking", "주차 위치"], ["LuReceipt", "영수증"]];
     const tw = (Rw - 0.3) / 3;
     for (let k = 0; k < 3; k++) {
@@ -731,7 +789,7 @@ async function build() {
       await iconImg(s, th[k][0], x + tw / 2 - 0.18, 2.98, 0.36, WHITE);
       txt(s, th[k][1], { x, y: 3.42, w: tw, h: 0.26, fontSize: 10, color: C.background1, align: "center", valign: "middle" });
     }
-    const vals = [["도착누계", "12,391 km", "운행자 수정", "판독 차이", C.accent4], ["주차", "기흥 OO B2 A-04", "운행자 선택", "사진 일치", C.accent5], ["주유", "12-22 11:42 · 72,000원", "판독", "유종 일치", C.accent5]];
+    const vals = [["도착누계", "12,391 km", "운행자 수정", "판독 차이", C.accent4], ["주차", "K1 주차타워 B2 A-04", "운행자 선택", "사진 일치", C.accent5], ["주유", "12-22 11:42 · 72,000원", "판독", "유종 일치", C.accent5]];
     vals.forEach(([a, b, src, chk, cc], k) => {
       const y = 3.92 + k * 0.38;
       txt(s, a, { x: R, y, w: 0.95, h: 0.32, fontSize: 10.5, bold: true, valign: "middle" });
@@ -762,9 +820,9 @@ async function build() {
     s.addNotes("정산 담당자용 관리 콘솔입니다. 규칙을 모두 통과한 반납은 이미 운행일지에 기록되어 있으므로, 담당자는 확인 필요 탭에 올라온 건만 엽니다. 예를 들어 운행자가 도착누계를 판독값과 다르게 고친 건은 확인 필요로 올라오고, 계기판·주차·영수증 사진과 판독값, 운행자가 고친 값, 직전 기록의 출발누계가 나란히 보입니다. 맞으면 확인하고 기록을 누르고, 사진이 흐리면 보완 요청으로 재촬영 메일을 보냅니다. 사내물류는 하루 한 줄로 올라오고, 백업 인원이 운전한 날은 백업 표시가 붙습니다. 월말에는 미해결이 0건일 때 마감하고, 운행일지·주유대장·업무용승용차 운행기록부 양식을 내려받습니다. 확인 필요 1건은 1분, 월 마감과 내보내기는 5분 안에 끝나는 것이 목표입니다.");
   }
 
-  // 2-5 누락 없는 수집
+  // 2-6 누락 없는 수집
   {
-    const s = newContent("02 To-Be 설계", "2-5  NO MISSING RECORDS", "누락 없는 수집 — 시스템이 챙기는 장치", "업무차량은 예약 종료, 사내물류는 하루 끝(18:00)을 기준으로 시스템이 미접수를 챙기고 다시 알립니다");
+    const s = newContent("02 To-Be 설계", "2-6  NO MISSING RECORDS", "누락 없는 수집 — 시스템이 챙기는 장치", "업무차량은 예약 종료, 사내물류는 하루 끝(18:00)을 기준으로 시스템이 미접수를 챙기고 다시 알립니다");
     panel(s, MX, 1.98, CW, 2.08, { name: "timeline" });
     const cx0 = 3.05, cx4 = 11.95, st = (cx4 - cx0) / 4;
     const rowsT = [
@@ -783,9 +841,9 @@ async function build() {
       }
     }
     const cards = [
-      ["LuQrCode", C.accent1, "QR · 메일 링크 접수", "앱 설치 없이 반납 화면으로\n차량 안 · 키 태그에 QR\n동승자 대리 접수 가능"],
+      ["LuLink", C.accent1, "메일 링크 · 홈에서 접수", "앱 설치 없이 반납 화면으로\n홈에 '이용 중인 차량' 표시\n동승자 대리 접수 가능"],
       ["LuBellRing", C.accent3, "자동 리마인드", "접수하면 남은 알림 즉시 취소\n야간(21~08시) 발송 없음\n같은 운행 최대 2회"],
-      ["LuCalendarX", C.accent4, "예약 없는 이용", "QR → 시작 시각 · 목적지\n누계 공백은 '미기록 운행\n의심'으로 담당자 확인"],
+      ["LuCalendarX", C.accent4, "예약 없는 이용", "차량 선택 → 시작 시각 · 목적지\n누계 공백은 '미기록 운행\n의심'으로 담당자 확인"],
       ["LuShare2", C.accent2, "위치 공유 · 현황판", "다음 예약자에게 주차 위치\n담당자는 미접수 예외만\n확인 (건별 연락 불필요)"],
     ];
     const w = (CW - 3 * 0.3) / 4;
@@ -797,12 +855,12 @@ async function build() {
       txt(s, cards[k][3], { x: x + 0.22, y: 5.24, w: w - 0.35, h: 0.7, fontSize: 12 });
     }
     await keyMsg(s, "LuPhoneOff", C.accent4, "담당자가 직접 연락하는 경우는 '알림 2회에도 미접수'와 '미기록 운행 의심' 예외뿐입니다");
-    s.addNotes("누락이 생기지 않도록 시스템이 챙기는 장치입니다. 업무차량은 예약이 끝나고 30분이 지나도 반납 접수가 없으면 운행자에게 접수 링크가 담긴 메일을 보내고, 다음 영업일 아침 9시에 한 번 더 보냅니다. 사내물류는 하루 끝인 18시를 기준으로, 그날 운행을 시작한 운전 담당에게만 보냅니다. 백업 인원이 운전한 날은 백업 인원에게 갑니다. 두 번 보내도 접수가 없으면 담당자 현황판의 미접수 목록에 올라오고, 그때만 담당자가 직접 연락합니다. 접수하면 남은 알림은 바로 취소되고 야간에는 보내지 않습니다. 예약 없이 쓴 운행은 시스템이 미리 알 수 없으므로 차량 안과 키 태그의 QR로 접수하게 하고, 접수 없이 운행된 경우는 다음 접수 때 누계가 예상보다 크게 늘어난 것으로 잡아 미기록 운행 의심으로 알립니다. 주차 위치는 다음 예약자에게 자동으로 전달됩니다.");
+    s.addNotes("누락이 생기지 않도록 시스템이 챙기는 장치입니다. 업무차량은 예약이 끝나고 30분이 지나도 반납 접수가 없으면 운행자에게 접수 링크가 담긴 메일을 보내고, 다음 영업일 아침 9시에 한 번 더 보냅니다. 사내물류는 하루 끝인 18시를 기준으로, 그날 운행을 시작한 운전 담당에게만 보냅니다. 백업 인원이 운전한 날은 백업 인원에게 갑니다. 두 번 보내도 접수가 없으면 담당자 현황판의 미접수 목록에 올라오고, 그때만 담당자가 직접 연락합니다. 접수하면 남은 알림은 바로 취소되고 야간에는 보내지 않습니다. 예약 없이 쓴 운행은 시스템이 미리 알 수 없으므로 앱 홈에서 차량을 골라 접수하게 하고, 접수 없이 운행된 경우는 다음 접수 때 누계가 예상보다 크게 늘어난 것으로 잡아 미기록 운행 의심으로 알립니다. 주차 위치는 다음 예약자에게 자동으로 전달됩니다.");
   }
 
-  // 2-6 계기판 판독 · 누계 검증 · 기준 누계
+  // 2-7 계기판 판독 · 누계 검증 · 기준 누계
   {
-    const s = newContent("02 To-Be 설계", "2-6  ODOMETER", "핵심 기능 ① 계기판 판독 · 누계 검증", "계기판 사진에서 도착누계(ODO)만 읽고, 출발누계 · 기준 누계와 비교해 이상 값을 걸러냅니다");
+    const s = newContent("02 To-Be 설계", "2-7  ODOMETER", "핵심 기능 ① 계기판 판독 · 누계 검증", "계기판 사진에서 도착누계(ODO)만 읽고, 출발누계 · 기준 누계와 비교해 이상 값을 걸러냅니다");
     const dx = MX, dy = 2.0, dw = 5.6, dh = 2.85;
     card(s, dx, dy, dw, dh, { fill: C.text2, line: false, r: 0.3, name: "dash" });
     s.addShape(S.OVAL, { x: dx + 0.35, y: dy + 0.3, w: 1.45, h: 1.45, fill: { color: C.background1, transparency: 92 }, line: { color: C.background1, transparency: 60, width: 2 }, objectName: nm("gauge") });
@@ -835,25 +893,25 @@ async function build() {
     s.addNotes("첫 번째 핵심 기능은 계기판 판독입니다. 계기판에는 총 주행거리 외에 구간거리, 주행가능거리 같은 숫자가 함께 있어서 ODO만 골라 읽도록 합니다. 판독값은 네 가지로 검증됩니다. 출발누계보다 작으면 기록할 수 없고, 같은 차량은 순서대로 기록해서 누계가 연쇄적으로 틀어지는 것을 막습니다. 운행자가 반납 직전에 값을 고치면 고친 값을 쓰되 판독값을 함께 남기고 담당자가 확인합니다. 판독이 불확실하면 아예 채우지 않고 담당자가 사진을 보고 입력합니다. 그리고 지금은 기존 기록이 없기 때문에, 차량마다 기록 시작일 첫 운행 전에 계기판 사진 한 장으로 기준 누계를 잡고 그 값을 첫 출발누계로 씁니다. 판독 자동 채움은 실차 판독 테스트에서 연속 두 번 기준을 넘긴 차종부터 켭니다.");
   }
 
-  // 2-7 주차 위치 · 주유 영수증
+  // 2-8 주차 위치 · 주유 영수증
   {
-    const s = newContent("02 To-Be 설계", "2-7  PARKING & FUEL", "핵심 기능 ② 주차 위치 · 주유 영수증", "주차 위치는 운행자가 고른 값이 기준이고, 영수증은 사진에서 일시 · 금액 · 유종을 읽어 주유대장을 채웁니다");
+    const s = newContent("02 To-Be 설계", "2-8  PARKING & FUEL", "핵심 기능 ② 주차 위치 · 주유 영수증", "주차 위치는 운행자가 고른 값이 기준이고, 영수증은 사진에서 일시 · 금액 · 유종을 읽어 주유대장을 채웁니다");
     // 왼쪽: 주차 위치
     txt(s, "주차 위치 — 운행자가 고른 값이 기준", { x: MX, y: 1.98, w: 5.7, h: 0.34, fontSize: 15, bold: true, color: C.text2, valign: "middle" });
-    const tiles = [["기흥 OO", "주차장 · 직전값 기본", null], ["B2", "층 · 필수 1탭", C.accent4], ["A-04", "구역 필수 · 번호 선택", C.accent1]];
+    const tiles = [["K1 주차타워", "주차장 · 직전값 기본", null], ["B2", "층 · 필수 1탭", C.accent4], ["A-04", "구역 필수 · 번호 선택", C.accent1]];
     const tx = [MX, MX + 2.05, MX + 3.95], tw = [1.75, 1.6, 1.75];
     for (let i = 0; i < 3; i++) {
       const hc = tiles[i][2];
       if (hc) card(s, tx[i], 2.42, tw[i], 1.0, { fill: hc, transparency: 92, line: { color: hc, width: 1 }, name: "tile" });
       else card(s, tx[i], 2.42, tw[i], 1.0, { name: "tile" });
-      txt(s, tiles[i][0], { x: tx[i], y: 2.5, w: tw[i], h: 0.52, fontSize: 22, bold: true, color: hc || C.text2, align: "center", valign: "middle" });
+      txt(s, tiles[i][0], { x: tx[i], y: 2.5, w: tw[i], h: 0.52, fontSize: i ? 22 : 17, bold: true, color: hc || C.text2, align: "center", valign: "middle" });
       txt(s, tiles[i][1], { x: tx[i], y: 3.02, w: tw[i], h: 0.3, fontSize: 11, align: "center", valign: "middle" });
       if (i < 2) txt(s, "+", { x: tx[i] + tw[i], y: 2.55, w: tx[i + 1] - tx[i] - tw[i], h: 0.5, fontSize: 22, bold: true, align: "center", valign: "middle" });
     }
     arrowD(s, MX + 2.85, 3.47, 0.28);
     card(s, MX, 3.8, 5.7, 0.7, { fill: C.text2, line: false, name: "result" });
-    txt(s, [run("주차   ", { color: C.background2, fontSize: 13 }), run("기흥 OO주차장 B2 A-04", { bold: true, color: C.background1, fontSize: 20 })], { x: MX + 0.3, y: 3.8, w: 5.2, h: 0.7, valign: "middle" });
-    const pnotes = [["LuEyeOff", C.accent3, "판독값으로 채우지 않음", "사진에서 층 · 기둥을 읽으면\n입력값과 비교만 (BR-08)"], ["LuShare2", C.accent2, "다음 예약자에게 공유", "위치 문구 + 주차 사진 링크\n같은 차량 다음 예약자만"]];
+    txt(s, [run("주차   ", { color: C.background2, fontSize: 13 }), run("K1 주차타워 B2 A-04", { bold: true, color: C.background1, fontSize: 20 })], { x: MX + 0.3, y: 3.8, w: 5.2, h: 0.7, valign: "middle" });
+    const pnotes = [["LuEyeOff", C.accent3, "판독값으로 채우지 않음", "기둥 표기를 읽은 경우에만\n입력값과 비교 (BR-08)"], ["LuShare2", C.accent2, "다음 예약자에게 공유", "위치 문구 + 주차 사진 링크\n같은 차량 다음 예약자만"]];
     for (let i = 0; i < 2; i++) {
       const x = MX + i * 2.925;
       card(s, x, 4.65, 2.775, 1.3, { name: "note" });
@@ -889,12 +947,12 @@ async function build() {
       txt(s, b, { x: fx + fw - 1.08, y, w: 0.9, h: 0.4, fontSize: 11, bold: true, color: c, align: "right", valign: "middle" });
     });
     await keyMsg(s, "LuPaperclip", C.accent2, "영수증 실물은 제출하지 않으므로, 접수 즉시 중앙 보관되는 사진이 그대로 증빙이 됩니다 (보관 기간은 재무 확인)");
-    s.addNotes("두 번째는 주차 위치와 주유 영수증입니다. 주차 위치는 운행자가 고른 값이 기준입니다. 주차장은 직전에 반납한 곳이 기본으로 잡히고, 층은 필수로 한 번 누르며, 구역을 고르고 기둥 번호는 있으면 적습니다. 기둥에 층 표기가 없는 경우가 많아서 사진 판독값으로 미리 채우지 않고, 사진에서 층이나 기둥 표기를 읽은 경우에만 입력값과 비교해서 다르면 담당자가 봅니다. 위치 문구와 주차 사진은 같은 차량의 다음 예약자에게만 전달됩니다. 영수증은 거래 일시, 결제 금액, 유종, 리터, 카드 끝자리, 승인번호를 읽어 주유대장의 날짜·시·분과 금액을 채웁니다. 유종이 차량과 다르거나 운행 시간 밖의 주유는 확인 필요로, 취소 영수증이나 같은 승인번호를 다시 쓰는 경우는 막습니다. 영수증 실물은 따로 제출하지 않으므로 접수 즉시 중앙에 보관되는 사진이 증빙이 됩니다.");
+    s.addNotes("두 번째는 주차 위치와 주유 영수증입니다. 주차 위치는 운행자가 고른 값이 기준입니다. 주차장은 직전에 반납한 곳이 기본으로 잡히고, 층은 필수로 한 번 누르며, 구역을 고르고 기둥 번호는 있으면 적습니다. 기둥에 층 표기가 없는 경우가 많고, 사전 판독 테스트에서도 기둥 번호 F15를 15층으로 잘못 읽은 사례가 있어서 사진 판독값으로 미리 채우지 않습니다. 기둥 표기를 읽은 경우에만 입력값과 비교해서 다르면 담당자가 봅니다. 위치 문구와 주차 사진은 같은 차량의 다음 예약자에게만 전달됩니다. 영수증은 거래 일시, 결제 금액, 유종, 리터, 카드 끝자리, 승인번호를 읽어 주유대장의 날짜·시·분과 금액을 채웁니다. 유종이 차량과 다르거나 운행 시간 밖의 주유는 확인 필요로, 취소 영수증이나 같은 승인번호를 다시 쓰는 경우는 막습니다. 영수증 실물은 따로 제출하지 않으므로 접수 즉시 중앙에 보관되는 사진이 증빙이 됩니다.");
   }
 
-  // 2-8 사내물류 — 차량-일 · 고정/백업 운전 담당
+  // 2-9 사내물류 — 차량-일 · 고정/백업 운전 담당
   {
-    const s = newContent("02 To-Be 설계", "2-8  LOGISTICS VEHICLE-DAY", "사내물류 — 차량-일 기록과 고정 · 백업 운전 담당", "운전 담당은 하루 시작과 끝만 누르고, 운행일지는 시스템이 하루 한 줄로 만듭니다 (1차 파일럿부터)");
+    const s = newContent("02 To-Be 설계", "2-9  LOGISTICS VEHICLE-DAY", "사내물류 — 차량-일 기록과 고정 · 백업 운전 담당", "운전 담당은 하루 시작과 끝만 누르고, 운행일지는 시스템이 하루 한 줄로 만듭니다 (1차 파일럿부터)");
     const lw = 6.75;
     const steps = [
       ["LuPlay", C.accent2, "오늘 운행 시작 — 1탭", "고정 담당, 연차 땐 백업이 자기 휴대폰에서 시작", "08:10"],
@@ -915,30 +973,30 @@ async function build() {
     card(s, MX, 5.36, lw, 0.62, { fill: C.accent2, transparency: 92, line: { color: C.accent2, width: 1 }, r: 0.1, name: "sample" });
     txt(s, [
       run("운행일지 예   ", { bold: true, color: C.accent2, fontSize: 11.5 }), run("12-22  스타리아 1  ·  물품 운반  ·  기흥 → 화성 → 기흥", { bold: true, color: C.text2, fontSize: 12, breakLine: true }),
-      run("12,340 → 12,402 km (62 km)  ·  운행자 윤OO 매니저 ", { fontSize: 11.5 }), run("(백업)", { bold: true, color: C.accent4, fontSize: 11.5 }),
+      run("12,340 → 12,402 km (62 km)  ·  운행자 윤OO 프로 ", { fontSize: 11.5 }), run("(백업)", { bold: true, color: C.accent4, fontSize: 11.5 }),
     ], { x: MX + 0.2, y: 5.36, w: lw - 0.3, h: 0.62, valign: "middle" });
     // 오른쪽: 운전 담당 배정
     const rx = 7.65, rw = XR - rx;
     txt(s, "운전 담당 배정", { x: rx, y: 1.98, w: 2.4, h: 0.34, fontSize: 15, bold: true, color: C.text2, valign: "middle" });
     pill(s, "가상 명단 · 정식 진행 때 교체", XR - 2.45, 2.01, 2.45, 0.28, { fill: C.accent4, transparency: 85, color: C.accent4, fs: 10.5 });
     const D = (t, o = {}) => TD(t, { fontSize: 11, ...o });
-    const asg = [["카니발 1", "기흥/화성", "한OO 주임", "오OO 사원"], ["카니발 2", "기흥/화성", "백OO 주임", "신OO 사원"], ["스타리아 1", "기흥/화성", "김OO 매니저", "윤OO 매니저"], ["스타리아 2", "기흥/화성", "박OO 팀장", "서OO 매니저"], ["레이", "평택", "장OO 주임", "유OO 사원"]];
+    const asg = [["카니발 1", "기흥/화성", "한OO 프로", "오OO 프로"], ["카니발 2", "기흥/화성", "백OO 프로", "신OO 프로"], ["스타리아 1", "기흥/화성", "김OO 프로", "윤OO 프로"], ["스타리아 2", "기흥/화성", "박OO 프로", "서OO 프로"], ["레이", "평택", "장OO 프로", "유OO 프로"]];
     const rows = [[TH("차량", { fontSize: 11.5 }), TH("위치", { fontSize: 11.5 }), TH("고정", { fontSize: 11.5 }), TH("백업", { fontSize: 11.5 })], ...asg.map(([a, b, c, d]) => [D(a, { bold: true, color: C.text2 }), D(b), D(c, { color: C.text2 }), D(d, { color: C.accent4, bold: true })])];
     table(s, rows, { x: rx, y: 2.42, w: rw, colW: [1.45, 1.0, 1.32, rw - 3.77], rowH: [0.36, 0.34, 0.34, 0.34, 0.34, 0.34], margin: [0.02, 0.1, 0.02, 0.1] });
     card(s, rx, 4.6, rw, 1.38, { fill: C.background2, line: false, name: "rules" });
-    const rl = ["연차 땐 백업이 승인 없이 시작 · '백업' 표시", "반납 알림(18:00)은 그날 시작한 사람에게만", "배정 밖 사람은 시작 불가 — 관리자 임시 배정"];
+    const rl = ["연차 땐 백업이 승인 없이 시작 · '백업' 표시", "반납 알림(18:00)은 그날 시작한 사람에게만", "키는 고정 · 백업끼리 미리 연락해 전달", "배정 밖 사람은 시작 불가 — 관리자 임시 배정"];
     for (let k = 0; k < rl.length; k++) {
-      const y = 4.72 + k * 0.4;
-      await iconDot(s, "LuCheck", rx + 0.2, y + 0.04, 0.26, C.accent2);
-      txt(s, rl[k], { x: rx + 0.6, y, w: rw - 0.75, h: 0.34, fontSize: 12.5, color: C.text2, valign: "middle" });
+      const y = 4.66 + k * 0.315;
+      await iconDot(s, "LuCheck", rx + 0.2, y + 0.04, 0.24, C.accent2);
+      txt(s, rl[k], { x: rx + 0.6, y, w: rw - 0.75, h: 0.32, fontSize: 12, color: C.text2, valign: "middle" });
     }
     await keyMsg(s, "LuTruck", C.accent2, "사내물류 5대는 예약 없이 상시 운행하므로, 하루 한 줄(차량-일)로 기록하고 그날 누가 운전했는지 남깁니다");
-    s.addNotes("사내물류 차량입니다. 사내물류 5대는 예약 없이 거의 매일 상시 운행하고 업무 이동에는 쓸 수 없으므로, 운행일지를 운행 건이 아니라 하루 한 줄, 즉 차량-일 단위로 기록합니다. 운전 담당은 아침에 오늘 운행 시작을 한 번 누르고, 하루 끝에 계기판과 주차 위치 사진 두 장으로 반납하면 됩니다. 사용목적은 물품 운반, 목적지는 그날 방문한 거점으로 자동으로 채워집니다. 차량마다 고정 담당 1명과 백업을 배정해 두고, 고정 담당이 연차로 빠지면 백업 인원이 승인이나 연락 없이 자기 휴대폰에서 시작하며, 그날 운행일지에는 백업 표시가 붙습니다. 반납 알림도 그날 시작한 사람에게만 갑니다. 화면의 배정표는 가상 명단이고, 정식으로 진행할 때 받은 명단으로 바꿉니다. 거점 도착 1탭은 기능 플래그로 꺼 둔 상태로 시작합니다.");
+    s.addNotes("사내물류 차량입니다. 사내물류 5대는 예약 없이 거의 매일 상시 운행하고 업무 이동에는 쓸 수 없으므로, 운행일지를 운행 건이 아니라 하루 한 줄, 즉 차량-일 단위로 기록합니다. 운전 담당은 아침에 오늘 운행 시작을 한 번 누르고, 하루 끝에 계기판과 주차 위치 사진 두 장으로 반납하면 됩니다. 사용목적은 물품 운반, 목적지는 그날 방문한 거점으로 자동으로 채워집니다. 차량마다 고정 담당 1명과 백업을 배정해 두고, 고정 담당이 연차로 빠지면 백업 인원이 승인이나 연락 없이 자기 휴대폰에서 시작하며, 그날 운행일지에는 백업 표시가 붙습니다. 반납 알림도 그날 시작한 사람에게만 갑니다. 차 키는 고정 담당과 백업이 미리 연락해서 직접 전달하고, 시스템은 그날 운행을 시작한 사람을 키 보유자로 봅니다. 화면의 배정표는 가상 명단이고, 정식으로 진행할 때 받은 명단으로 바꿉니다. 거점 도착 1탭은 기능 플래그로 꺼 둔 상태로 시작합니다.");
   }
 
-  // 2-9 탑승 안내 · 위치 정보 원칙
+  // 2-10 탑승 안내 · 위치 정보 원칙
   {
-    const s = newContent("02 To-Be 설계", "2-9  RIDE GUIDE & LOCATION", "사내물류 탑승 안내 — 위치 추적 없이", "거점 도착 1탭 기록으로 회차별 보통 도착 · 대기 권장 시각을 만들어, 거점 간 이동 직원에게 안내합니다");
+    const s = newContent("02 To-Be 설계", "2-10  RIDE GUIDE & LOCATION", "사내물류 탑승 안내 — 위치 추적 없이", "거점 도착 1탭 기록으로 회차별 보통 도착 · 대기 권장 시각을 만들어, 거점 간 이동 직원에게 안내합니다");
     const pw = 2.75, ph = 4.0, py = 1.98;
     const K = phoneKit(s, py, pw, ph);
     const x = MX, ix = K.ix(x), iw = K.iw;
@@ -1005,7 +1063,7 @@ async function build() {
     panel(s, ax, ay, aw, ah, { name: "app" });
     await iconImg(s, "LuGlobe", ax + 0.2, ay + 0.14, 0.3, HEX.dk2);
     txt(s, "웹 앱  ·  Vercel", { x: ax + 0.58, y: ay + 0.1, w: aw - 0.7, h: 0.38, fontSize: 14, bold: true, color: C.text2, valign: "middle" });
-    const appIn = [["화면 · 사용자 API", "예약 · 반납 · 콘솔 · 내보내기"], ["업무 규칙 · 상태", "규칙 35개 · 자동 기록 판단"], ["내부 API · 이벤트", "n8n과 서명 통신"]];
+    const appIn = [["화면 · 사용자 API", "예약 · 반납 · 콘솔 · 내보내기"], ["업무 규칙 · 상태", "규칙 36개 · 자동 기록 판단"], ["내부 API · 이벤트", "n8n과 서명 통신"]];
     for (let i = 0; i < 3; i++) {
       const y = ay + 0.6 + i * 0.75;
       card(s, ax + 0.18, y, aw - 0.36, 0.66, { line: false, r: 0.08, name: "inner" });
@@ -1056,7 +1114,7 @@ async function build() {
     card(s, ex, 4.6, ew, 1.38, { fill: C.text2, line: false, name: "export" });
     txt(s, [run("내보내기 파일 (Excel · CSV)", { bold: true, fontSize: 13.5, color: C.background1, breakLine: true }), run("그룹웨어 · 총무 앱 연동 없음\n필요할 때 사람이 전달\n(감사 · 정산 · 나중에 이관)", { fontSize: 11, color: C.background2 })], { x: ex + 0.22, y: 4.66, w: ew - 0.35, h: 1.26, valign: "middle" });
     await keyMsg(s, "LuLock", C.accent5, "사진은 휴대폰 → Storage(서울)로 바로 저장, OCR API는 5분짜리 서명 URL로만 읽기 — n8n은 연결 · 재시도만");
-    s.addNotes("시스템 구성입니다. 사내 서버나 사내 시스템 연동 없이 클라우드 서비스를 조합하는 개별 프로젝트입니다. 화면은 운행자와 운전 담당이 쓰는 모바일 웹과, 정산 담당자와 관리자가 쓰는 관리 콘솔이고, 둘 다 Vercel에 올린 하나의 웹 앱이 제공합니다. 업무 규칙 35개와 자동 기록 판단은 이 앱 코드에 둡니다. 데이터베이스, 로그인, 사진 저장, 예약 현황 실시간 반영은 Supabase 서울 리전을 쓰고, 본부별로 데이터를 나눠 다른 본부로 넓힐 수 있게 했습니다. n8n은 반납 후 판독 요청, 정기 점검과 리마인드, 담당자 요약, 보관 기간 정리, 예약 알림, 거점 도착 통계, 월 마감 안내까지 8개 워크플로우를 실행합니다. 판단은 앱이 하고 n8n은 실행만 합니다. 그룹웨어나 총무 앱에는 연결하지 않고, 필요할 때 내보내기 파일을 사람이 전달합니다.");
+    s.addNotes("시스템 구성입니다. 사내 서버나 사내 시스템 연동 없이 클라우드 서비스를 조합하는 개별 프로젝트입니다. 화면은 운행자와 운전 담당이 쓰는 모바일 웹과, 정산 담당자와 관리자가 쓰는 관리 콘솔이고, 둘 다 Vercel에 올린 하나의 웹 앱이 제공합니다. 업무 규칙 36개와 자동 기록 판단은 이 앱 코드에 둡니다. 데이터베이스, 로그인, 사진 저장, 예약 현황 실시간 반영은 Supabase 서울 리전을 쓰고, 본부별로 데이터를 나눠 다른 본부로 넓힐 수 있게 했습니다. n8n은 반납 후 판독 요청, 정기 점검과 리마인드, 담당자 요약, 보관 기간 정리, 예약 알림, 거점 도착 통계, 월 마감 안내까지 8개 워크플로우를 실행합니다. 판단은 앱이 하고 n8n은 실행만 합니다. 그룹웨어나 총무 앱에는 연결하지 않고, 필요할 때 내보내기 파일을 사람이 전달합니다.");
   }
 
   // 3-2 n8n 워크플로우
@@ -1067,7 +1125,7 @@ async function build() {
     const wf = [
       ["WF-01", "접수 후처리", "반납 접수", "판독 → 자동 기록 / 확인 필요, 위치 공유", "~170", C.accent1],
       ["WF-02", "보완 요청 알림", "담당자 요청", "재촬영 메일 발송 · 결과 기록", "~25", C.accent4],
-      ["WF-03", "정기 점검", "평일 30분마다", "리마인드 · 사내물류 반납 알림 · 재시도", "~570", C.accent3],
+      ["WF-03", "정기 점검", "평일 30분마다", "리마인드 · 반납 알림 · 키 인계 안내 · 재시도", "~570", C.accent3],
       ["WF-04", "담당자 일일 요약", "평일 08:50", "확인 필요 · 미접수 요약 메일", "22", C.accent2],
       ["WF-05", "보관 기간 정리", "매일 03:00", "90일 지난 사진 · 도착 원천 삭제", "30", C.text1],
       ["WF-06", "예약 알림", "예약 · 취소", "예약자에게 확인 · 취소 메일", "~80", C.accent1],
@@ -1093,8 +1151,8 @@ async function build() {
       txt(s, [run(a, { bold: true, color: C.background1, fontSize: 13, breakLine: true }), run(b, { color: C.background2, fontSize: 11 })], { x: px + 0.78, y: py2 - 0.02, w: pw - 0.95, h: 0.7 });
       py2 += 0.82;
     }
-    await keyMsg(s, "LuWorkflow", C.accent3, "월 약 930회 실행(하위 포함 약 1,300회) — n8n Cloud Starter 한도(월 2,500회) 안, 70%를 넘으면 관리자 알림");
-    s.addNotes("n8n 워크플로우는 8개입니다. 반납이 접수되면 WF-01이 OCR API에 판독을 요청하고, 앱이 규칙을 검사해 자동 기록이나 확인 필요로 나눈 뒤 다음 예약자에게 주차 위치를 공유합니다. WF-03은 평일 30분마다 돌면서 업무차량 리마인드와 사내물류 18시 반납 알림, 실패한 판독 재시도를 처리합니다. 그 밖에 담당자 일일 요약, 사진과 거점 도착 원천 기록의 보관 기간 정리, 예약 확인 메일, 거점 도착 통계 재계산, 월 마감 안내가 있습니다. 원칙은 판단은 앱에 두고 n8n은 실행만 한다는 것이고, 그래야 업무 규칙을 자동 테스트로 검증할 수 있습니다. 월 실행은 9대 기준 약 930회로 n8n Cloud Starter 한도 안이고, 한도의 70%를 넘으면 관리자에게 알립니다.");
+    await keyMsg(s, "LuWorkflow", C.accent3, "월 약 930회 실행(하위 포함 약 1,450회) — n8n Cloud Starter 한도(월 2,500회) 안, 70%를 넘으면 관리자 알림");
+    s.addNotes("n8n 워크플로우는 8개입니다. 반납이 접수되면 WF-01이 OCR API에 판독을 요청하고, 앱이 규칙을 검사해 자동 기록이나 확인 필요로 나눈 뒤 다음 예약자에게 주차 위치를 공유합니다. WF-03은 평일 30분마다 돌면서 업무차량 리마인드와 사내물류 18시 반납 알림, 다음 예약 30분 전 키 인계 안내, 실패한 판독 재시도를 처리합니다. 그 밖에 담당자 일일 요약, 사진과 거점 도착 원천 기록의 보관 기간 정리, 예약 확인 메일, 거점 도착 통계 재계산, 월 마감 안내가 있습니다. 원칙은 판단은 앱에 두고 n8n은 실행만 한다는 것이고, 그래야 업무 규칙을 자동 테스트로 검증할 수 있습니다. 월 실행은 9대 기준 약 930회로 n8n Cloud Starter 한도 안이고, 한도의 70%를 넘으면 관리자에게 알립니다.");
   }
 
   // 3-3 OCR API 선정
@@ -1106,38 +1164,40 @@ async function build() {
     const lt = { fill: { color: C.accent3, transparency: 93 } };
     const rows = [
       [TH("구분", { fontSize: 12 }), TH("후보", { fontSize: 12 }), TH("월 비용", { fontSize: 12 }), TH("장점", { fontSize: 12 }), TH("유의사항", { fontSize: 12 }), TH("판단", { fontSize: 12 })],
-      [D("생성형 AI", { bold: true, color: C.text2, ...hlRow }), D("Vision LLM\n(Claude API)", { color: C.text2, ...hlRow }), D("무료 없음\n월 최대 약 $25", hlRow), D("ODO / TRIP 구분 등\n맥락 판단 · 구조화 출력", hlRow), D("장당 과금\n사진 외부 전송", hlRow), J("기본 후보", C.accent5, hlRow)],
-      [D("범용 OCR", { bold: true, color: C.text2 }), D("Google Cloud Vision", { color: C.text2 }), D("월 1,000건 무료\n→ $0~1"), D("구축 간단\n텍스트를 지어내지 않음"), D("숫자 선택은\n후처리 규칙 필요"), J("비교 대상", C.accent1)],
-      [D("범용 OCR", { bold: true, color: C.text2 }), D("Azure AI Vision Read", { color: C.text2 }), D("월 5,000건 무료\n→ $0"), D("무료 범위 넉넉"), D("후처리 규칙 필요"), J("비교 대상", C.accent1)],
+      [D("생성형 AI", { bold: true, color: C.text2, ...hlRow }), D("Vision LLM\n(Gemini API 유료 등급)", { color: C.text2, ...hlRow }), D("월 $1 미만\n(추정)", hlRow), D("사전 테스트(3장)에서\n계기판 · 영수증 정답", hlRow), D("결제 연결 키로만 사용\n사진 외부 전송", hlRow), J("1순위 후보", C.accent5, hlRow)],
+      [D("생성형 AI", { bold: true, color: C.text2 }), D("Vision LLM\n(Claude API)", { color: C.text2 }), D("월 최대 약 $25"), D("ODO / TRIP 구분 등\n맥락 판단 · 구조화 출력"), D("장당 과금\n사진 외부 전송"), J("비교 대상", C.accent1)],
+      [D("범용 OCR", { bold: true, color: C.text2 }), D("Google Cloud Vision\nAzure AI Vision Read", { color: C.text2 }), D("무료 이용량 안\n$0~1"), D("구축 간단\n텍스트를 지어내지 않음"), D("숫자 선택은\n후처리 규칙 필요"), J("비교 대상", C.accent1)],
       [D("국내 상용", { bold: true, color: C.text2 }), D("네이버 CLOVA OCR\n(영수증 특화)", { color: C.text2 }), D("종량제\n(요금제별 기본료)"), D("한국 영수증 항목 추출"), D("요금 확인 필요"), J("영수증 대안", C.text2)],
       [D("사용 부적합", { bold: true, color: C.accent6 }), D("Gemini 무료 등급\nOCR.space 무료", { color: C.text2 }), D("무료"), D("—"), D("입력이 제품 개선에 쓰일\n수 있음 · 제3자 서버"), J("제외", C.accent6)],
       [D("장기 과제", { bold: true, color: C.accent3, ...lt }), D("사내 OCR 모델", { color: C.text2, ...lt }), D("사내 자원", lt), D("사진 외부 전송 없음", lt), D("개별 프로젝트 안정화 후\n공급자로 추가 · 같은 평가", lt), J("Backlog", C.accent3, lt)],
     ];
-    table(s, rows, { x: MX, y: 2.0, w: CW, colW: [1.35, 2.2, 1.95, 2.45, 2.68, 1.503], rowH: [0.4, 0.5, 0.5, 0.46, 0.5, 0.5, 0.5], margin: [0.03, 0.12, 0.03, 0.12] });
-    txt(s, "※ 월 비용은 사진 300~450장(9대) 기준, 요금 · 무료 범위는 2026년 12월 공식 페이지 기준(착수 시 재확인). 어떤 API든 실제 사진 전송은 보안성 검토 승인 후, 위치정보(EXIF)를 지운 뒤에만 합니다. 종류별로 다른 공급자를 써도 됩니다(예: 계기판은 Vision LLM, 영수증은 CLOVA).", { x: MX, y: 5.45, w: CW, h: 0.5, fontSize: 10.5, valign: "middle" });
+    table(s, rows, { x: MX, y: 2.0, w: CW, colW: [1.35, 2.2, 1.95, 2.45, 2.68, 1.503], rowH: [0.4, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5], margin: [0.03, 0.12, 0.03, 0.12] });
+    txt(s, "※ 월 비용은 사진 300~450장(9대) 기준, 요금 · 무료 범위는 2026년 12월 공식 페이지 기준(착수 시 재확인). 실제 사진은 어떤 API든 결제를 연결한 키로만, 위치정보(EXIF)를 지운 뒤 보냅니다. 종류별로 다른 공급자를 써도 됩니다(예: 계기판은 Vision LLM, 영수증은 CLOVA).", { x: MX, y: 5.45, w: CW, h: 0.5, fontSize: 10.5, valign: "middle" });
     await keyMsg(s, "LuScanLine", C.accent5, "OCR은 '입력 보조' — 규칙을 모두 통과한 값만 자동 기록되고, 가장 엄하게 보는 지표는 확신 오답률입니다");
-    s.addNotes("OCR은 API를 쓰는 것으로 정리했습니다. 기본 후보는 Claude 같은 이미지 이해 모델입니다. 계기판에는 총 주행거리 외에 구간거리 같은 숫자가 함께 있는데, 이런 맥락 구분을 잘하고 결과를 정해진 형식으로 받을 수 있습니다. 무료는 없지만 9대 기준 월 300~450장이면 월 25달러 이하입니다. Google Vision과 Azure는 무료 이용량 안에서 쓸 수 있어 비교 대상으로 두고, 영수증은 국내 CLOVA도 비교합니다. Gemini 무료 등급은 입력이 제품 개선에 쓰일 수 있어 제외했습니다. 사내 OCR 모델은 이번에는 쓰지 않고, 개별 프로젝트가 안정된 뒤 공급자 하나로 추가하는 장기 과제로 두었습니다. 어떤 API든 실제 사진을 보내는 것은 보안성 검토 승인 이후이고, 공급자는 다음 장의 실차 판독 테스트로 정합니다.");
+    s.addNotes("OCR은 API를 쓰는 것으로 정리했습니다. 1순위 후보는 Gemini API 유료 등급입니다. 현업에서 n8n 워크플로우로 예시 사진 3장을 먼저 시험해 보니 연동에 문제가 없었고 계기판과 영수증은 정답이었습니다. 다만 3장뿐이라 정확도는 앞으로의 테스트로 확인해야 합니다. 9대 기준 월 300~450장이면 월 1달러가 되지 않습니다. Claude API는 계기판의 총 주행거리와 구간거리를 구분하는 맥락 판단이 강점이라 비교 대상으로 두었고 월 최대 25달러 정도입니다. Google Vision과 Azure, 영수증용 CLOVA도 같은 사진으로 비교합니다. Gemini라도 무료 등급은 입력이 제품 개선에 쓰일 수 있어 실제 사진에는 쓰지 않고, 결제를 연결한 키로만 보냅니다. 사내 OCR 모델은 개별 프로젝트가 안정된 뒤 공급자 하나로 추가하는 장기 과제로 두었습니다. 최종 공급자는 다음 장의 실차 판독 테스트로 정합니다.");
   }
 
   // 3-4 실차 판독 반복 테스트
   {
-    const s = newContent("03 구현 방안", "3-4  FIELD OCR TESTS", "실차 판독 반복 테스트 — 구축 직후 3회", "계기판 사진을 실제 차량에서 여러 번 찍어 판독이 원활한지 확인하고, 기준을 넘긴 차종부터 자동 채움을 켭니다");
-    const g = 0.42, w = (CW - 2 * g) / 3;
+    const s = newContent("03 구현 방안", "3-4  FIELD OCR TESTS", "실차 판독 반복 테스트 — 사전 1회 완료, 앞으로 3회", "계기판 사진을 실제 차량에서 여러 번 찍어 판독이 원활한지 확인하고, 기준을 넘긴 차종부터 자동 채움을 켭니다");
+    const g = 0.32, w = (CW - 3 * g) / 4;
     const rounds = [
-      ["1회차", "Phase 4 완료 직후 (W7)", C.accent1, ["9대 · 차종 6종 계기판을 반납 화면 촬영 가이드로", "차량당 10장 이상: 주간 · 야간 · 시동 전후 · 각도 · 반사", "영수증 · 주차 기둥 샘플 함께"], "차종별 ODO 표시 · 정답률 · 확신 오답률 · 가이드 보완점"],
-      ["2회차", "보완 후 1주 안 (W7~8)", C.accent3, ["보완한 촬영 가이드 · 프롬프트 · 후처리 규칙으로 같은 조건 재촬영", "공급자 2곳 이상 비교 (Vision LLM · 범용 OCR · CLOVA)"], "기준 충족 여부 · 공급자 선택 근거"],
-      ["3회차", "1차 파일럿 2주 (W8~9)", C.accent2, ["실제 반납 사진을 그림자 판독 — 값은 담당자 화면에 참고로만", "기록 시작일의 기준 누계 사진 포함"], "실사용 조건 정답률 · 담당자 입력과 다른 사례"],
+      ["사전", "12-22 완료", C.accent5, ["현업 n8n 워크플로우로 예시 사진 3장", "계기판 · 영수증은 정답", "주차는 기둥 F15를 15층으로 오독"], "주차 층은 판독하지 않고 운행자 선택이 기준", "반영  "],
+      ["1회차", "W2~6 · 구축 병행", C.accent1, ["같은 워크플로우로 9대 · 차종 6종 계기판", "차량당 10장 이상 (주간 · 야간 · 각도 · 반사)", "영수증 · 주차 기둥 샘플"], "차종별 정답률 · 확신 오답률"],
+      ["2회차", "W7~8 · 앱으로", C.accent3, ["반납 화면 촬영 가이드로 같은 조건 재촬영", "공급자 2곳 이상 비교"], "기준 충족 여부 · 공급자 선택 근거"],
+      ["3회차", "W8~9 · 1차 파일럿", C.accent2, ["실제 반납 사진을 그림자 판독", "값은 참고로만, 기록은 담당자 입력"], "실사용 조건 정답률 · 입력값과 차이"],
     ];
-    for (let i = 0; i < 3; i++) {
+    for (let i = 0; i < 4; i++) {
       const x = MX + i * (w + g);
-      const [tag, when, c, items, see] = rounds[i];
-      card(s, x, 1.98, w, 2.6, { name: "round" });
-      pill(s, tag, x + 0.22, 2.12, 0.8, 0.3, { fill: c, fs: 12, r: 0.06 });
-      txt(s, when, { x: x + 1.12, y: 2.12, w: w - 1.3, h: 0.3, fontSize: 12.5, bold: true, color: C.text2, valign: "middle" });
-      txt(s, items.map((t, k) => run(t, { bullet: true, breakLine: k < items.length - 1 })), { x: x + 0.22, y: 2.55, w: w - 0.4, h: 1.25, fontSize: 12, color: C.text2, paraSpaceAfter: 3 });
-      s.addShape(S.LINE, { x: x + 0.22, y: 3.86, w: w - 0.44, h: 0, line: { color: C.text1, transparency: 80, width: 0.75, dashType: "dash" }, objectName: nm("divider") });
-      txt(s, [run("보는 것  ", { bold: true, color: c }), run(see)], { x: x + 0.22, y: 3.94, w: w - 0.4, h: 0.56, fontSize: 11.5 });
-      if (i < 2) await stepArrow(s, x + w + (g - 0.3) / 2, 3.12, 0.3);
+      const [tag, when, c, items, see, lab] = rounds[i];
+      if (i === 0) card(s, x, 1.98, w, 2.6, { fill: C.accent5, transparency: 93, line: { color: C.accent5, width: 1 }, name: "round" });
+      else card(s, x, 1.98, w, 2.6, { name: "round" });
+      pill(s, tag, x + 0.18, 2.12, 0.7, 0.3, { fill: c, fs: 12, r: 0.06 });
+      txt(s, when, { x: x + 0.98, y: 2.12, w: w - 1.05, h: 0.3, fontSize: 12, bold: true, color: C.text2, valign: "middle" });
+      txt(s, items.map((t, k) => run(t, { bullet: { indent: 10 }, breakLine: k < items.length - 1 })), { x: x + 0.18, y: 2.55, w: w - 0.3, h: 1.28, fontSize: 11.5, color: C.text2, paraSpaceAfter: 3 });
+      s.addShape(S.LINE, { x: x + 0.18, y: 3.88, w: w - 0.36, h: 0, line: { color: C.text1, transparency: 80, width: 0.75, dashType: "dash" }, objectName: nm("divider") });
+      txt(s, [run(lab || "보는 것  ", { bold: true, color: c }), run(see)], { x: x + 0.18, y: 3.95, w: w - 0.3, h: 0.56, fontSize: 11.5 });
+      if (i < 3) await stepArrow(s, x + w + (g - 0.26) / 2, 3.12, 0.26);
     }
     // 기준
     const T = (t, o = {}) => TD(t, { fontSize: 11.5, ...o });
@@ -1152,9 +1212,9 @@ async function build() {
     txt(s, [
       run("자동 채움 켜는 기준", { bold: true, color: C.accent1, fontSize: 13, breakLine: true }),
       run("연속 2회차가 기준을 넘긴 차종 · 종류부터 켜고, 미달 차종은 담당자 입력으로 계속 운영하며 가이드 · 공급자를 바꿔 다시 테스트합니다", { fontSize: 11.5, color: C.text2, breakLine: true }),
-      run("🛑 실사진(테스트 촬영 포함)은 보안성 검토 승인 후에만 외부 OCR로 전송 — 승인 전에는 촬영 · 보관만", { fontSize: 11, bold: true, color: C.accent6 }),
+      run("🛑 실사진(테스트 촬영 포함)은 결제를 연결한 유료 등급 키로만 외부 OCR에 전송 — 무료 등급 키 금지", { fontSize: 11, bold: true, color: C.accent6 }),
     ], { x: bx + 0.22, y: 4.76, w: bw - 0.4, h: 1.42, valign: "middle", paraSpaceAfter: 3 });
-    s.addNotes("실차 판독 테스트입니다. 말씀하신 대로 구축되면 계기판 사진을 실제 차량에서 찍어 판독이 원활한지 여러 번 테스트하도록 일정에 넣었습니다. 1회차는 Phase 4가 끝난 7주차에 연구소와 정산 담당자가 9대, 차종 6종의 계기판을 반납 화면의 촬영 가이드로 차량당 10장 이상 찍습니다. 주간과 지하 주차장 야간, 시동 전후, 각도와 반사를 섞어서 차종별로 ODO가 어떻게 표시되는지, 정답률과 확신 오답률이 어떤지 봅니다. 2회차는 1주 안에 촬영 가이드와 프롬프트, 후처리 규칙을 보완해 같은 조건으로 다시 찍고, 공급자 두 곳 이상을 비교합니다. 3회차는 1차 파일럿 2주 동안 실제 반납 사진을 그림자 판독합니다. 판독값은 담당자 화면에 참고로만 보이고 기록은 담당자가 합니다. 연속 두 회차가 기준을 넘긴 차종과 종류부터 자동 채움을 켜고, 미달이면 담당자 입력으로 계속 운영합니다. 실사진을 외부 OCR로 보내는 것은 보안성 검토 승인 뒤이므로, 승인 일정이 1회차 시작을 정합니다.");
+    s.addNotes("실차 판독 테스트입니다. 먼저 현업에서 만든 n8n 워크플로우로 예시 사진 3장을 시험했습니다. 계기판과 영수증은 정답이었고, 주차 위치는 기둥 번호 F15를 15층으로 읽는 오류가 있었습니다. 그래서 주차 층은 판독하지 않고 운행자가 고른 값을 기준으로 하도록 설계를 고쳤습니다. 앞으로 세 번 더 테스트합니다. 1회차는 앱을 만드는 동안 같은 워크플로우로 연구소와 정산 담당자가 9대, 차종 6종의 계기판을 차량당 10장 이상 찍습니다. 주간과 지하 주차장 야간, 시동 전후, 각도와 반사를 섞습니다. 2회차는 7~8주차에 실제 반납 화면의 촬영 가이드로 다시 찍고 공급자 두 곳 이상을 비교합니다. 3회차는 1차 파일럿 2주 동안 실제 반납 사진을 그림자 판독합니다. 판독값은 담당자 화면에 참고로만 보이고 기록은 담당자가 합니다. 연속 두 회차가 기준을 넘긴 차종과 종류부터 자동 채움을 켜고, 미달이면 담당자 입력으로 계속 운영합니다. 실사진은 결제를 연결한 유료 등급 키로만 외부에 보냅니다.");
   }
 
   // 3-5 기록 원본 · 월 마감 · 내보내기 · 본부 템플릿
@@ -1173,7 +1233,7 @@ async function build() {
     const rows = [[TH("양식", { fontSize: 11.5 }), TH("주요 열", { fontSize: 11.5 }), TH("대상", { fontSize: 11.5 })],
       [D("운행일지 (Excel)", { bold: true, color: C.text2 }), D("사용일자 · 차량 · 사업부 · 구분 · 운행자(백업) · 목적 · 목적지 · 누계 · 거리 · 주차 · 기록 방식"), D("9대", { bold: true, color: C.text2 })],
       [D("주유대장 (Excel)", { bold: true, color: C.text2 }), D("주유일 · 시 · 분 · 차량 · 금액 · 리터 · 유종 · 카드 끝 4자리 · 사진 링크"), D("9대", { bold: true, color: C.text2 })],
-      [D("업무용승용차 운행기록부", { bold: true, color: C.accent1 }), D("사용자 · 주행 전/후 계기판 · 주행거리 · 업무용 사용거리"), D("업무차량 4대", { bold: true, color: C.accent1 })],
+      [D("업무용승용차 운행기록부", { bold: true, color: C.accent1 }), D("사용자 · 주행 전/후 계기판 · 주행거리 · 업무용 사용거리 (출퇴근용 0)"), D("업무차량 4대", { bold: true, color: C.accent1 })],
       [D("전체 CSV", { bold: true, color: C.text2 }), D("운행일지 + 주유 + 기록 메타(상태 · 확인자 · 사진 키)"), D("이관용", { bold: true, color: C.text2 })]];
     table(s, rows, { x: MX, y: 3.22, w: 7.0, colW: [1.95, 3.85, 1.2], rowH: [0.36, 0.6, 0.5, 0.5, 0.5], margin: [0.02, 0.1, 0.02, 0.1] });
     txt(s, "마감 후 수정은 사유 필수 · '다시 내보내기' 표시, 마감 취소는 관리자만", { x: MX, y: 5.72, w: 7.0, h: 0.26, fontSize: 10.5, valign: "middle" });
@@ -1181,7 +1241,7 @@ async function build() {
     card(s, tx, 3.22, tw, 2.76, { name: "template" });
     await iconSq(s, "LuBuilding2", tx + 0.22, 3.38, 0.44, C.accent2);
     txt(s, "본부 템플릿 — 데이터만 넣으면 확대", { x: tx + 0.8, y: 3.38, w: tw - 0.95, h: 0.44, fontSize: 14, bold: true, color: C.text2, valign: "middle" });
-    const st = ["기준 정보 CSV: 조직 · 위치 · 주차장 · 거점 · 차량 · 정책 · 사용자", "가져오기 → 검증 미리보기 → 적용 (전부 또는 전무)", "차량 QR 부착 · 운행자 안내 메일", "2주 파일럿(전수 확인) → 자동 기록 켬"];
+    const st = ["기준 정보 CSV: 조직 · 위치 · 주차장 · 거점 · 차량 · 정책 · 사용자", "가져오기 → 검증 미리보기 → 적용 (전부 또는 전무)", "차량별 키 보유자 입력 · 운행자 안내 메일", "2주 파일럿(전수 확인) → 자동 기록 켬"];
     st.forEach((t, k) => {
       const y = 3.96 + k * 0.4;
       badge(s, k + 1, tx + 0.25, y + 0.05, 0.26, { fs: 10, fill: C.accent2 });
@@ -1189,7 +1249,7 @@ async function build() {
     });
     pill(s, "목표: 가상 본부를 CSV만으로 1시간 안에 운영 상태로", tx + 0.22, 5.6, tw - 0.44, 0.28, { fill: C.accent2, transparency: 85, color: C.accent2, fs: 10.5 });
     await keyMsg(s, "LuFileSpreadsheet", C.accent1, "그룹웨어 · 총무 앱 연동은 만들지 않고 이 시스템을 본부 기록 원본으로 — 다른 곳에는 표준 파일로 넘깁니다");
-    s.addNotes("기록 원본과 마감, 내보내기입니다. 인터뷰에서 본사 부서는 이미 별도 총무 앱으로 옮겼고, 사업장과 본부 부서는 그룹웨어에 남아 있지만 이 9대는 그룹웨어에도 기록이 없다는 것을 확인했습니다. 그래서 그룹웨어 연동은 만들지 않고, 이 시스템을 본부의 운행일지 원본으로 씁니다. 반납이 들어오면 자동 또는 확인 후 기록되고, 월말에 미해결이 0건이면 마감하면서 운행일지, 주유대장, 업무용승용차 운행기록부 양식, 전체 CSV를 자동으로 만들어 보관합니다. 운행기록부는 말씀하신 대로 셀토스 등 업무차량 4대를 대상으로 만듭니다. 감사나 정산, 나중에 총무 앱으로 옮길 때는 이 파일을 전달하면 됩니다. 또 조직, 위치, 주차장, 거점, 차량, 정책, 사용자를 기준 정보로 관리하기 때문에, 다른 본부나 사업장으로 넓힐 때는 CSV만 새로 넣으면 같은 화면과 규칙을 그대로 씁니다.");
+    s.addNotes("기록 원본과 마감, 내보내기입니다. 인터뷰에서 본사 부서는 이미 별도 총무 앱으로 옮겼고, 사업장과 본부 부서는 그룹웨어에 남아 있지만 이 9대는 그룹웨어에도 기록이 없다는 것을 확인했습니다. 그래서 그룹웨어 연동은 만들지 않고, 이 시스템을 본부의 운행일지 원본으로 씁니다. 반납이 들어오면 자동 또는 확인 후 기록되고, 월말에 미해결이 0건이면 마감하면서 운행일지, 주유대장, 업무용승용차 운행기록부 양식, 전체 CSV를 자동으로 만들어 보관합니다. 운행기록부는 말씀하신 대로 셀토스 등 업무차량 4대를 대상으로 만들고, 업무차량은 출퇴근에 쓸 수 없으므로 출퇴근용 거리는 0으로 고정합니다. 감사나 정산, 나중에 총무 앱으로 옮길 때는 이 파일을 전달하면 됩니다. 또 조직, 위치, 주차장, 거점, 차량, 정책, 사용자를 기준 정보로 관리하기 때문에, 다른 본부나 사업장으로 넓힐 때는 CSV만 새로 넣으면 같은 화면과 규칙을 그대로 씁니다.");
   }
 
   // 3-6 서비스 · 비용
@@ -1200,13 +1260,13 @@ async function build() {
       [TH("구성 요소"), TH("서비스 (기본안)"), TH("1차 파일럿"), TH("운영"), TH("비고")],
       [TD("웹 호스팅", B1), TD("Vercel Pro"), TD("$20"), TD("$20"), TD("Hobby 등급은 비상업 용도 전용")],
       [TD("DB · 인증 · 사진", B1), TD("Supabase (서울 리전)"), TD("$0 (Free)"), TD("$25 (Pro)"), TD("Free는 7일 미사용 시 일시정지")],
-      [TD("워크플로우", B1), TD("n8n Cloud Starter"), TD("약 €24"), TD("약 €24~"), TD("월 2,500회 · EU 보관 → 보안성 검토")],
-      [TD("OCR", B1), TD("OCR API (테스트 후 결정)"), TD("$0 (판독 끔)"), TD("$0~25"), TD("월 300~450장 (9대 기준)")],
+      [TD("워크플로우", B1), TD("n8n Cloud Starter"), TD("약 €24"), TD("약 €24~"), TD("월 2,500회 · EU 보관 → 실행 기록 미저장")],
+      [TD("OCR", B1), TD("OCR API (Gemini 1순위)"), TD("$0~1 (테스트)"), TD("$0~25"), TD("Gemini 월 $1 미만 · 상한은 Claude API 기준")],
       [TD("지도 · 경로", B1), TD("Kakao Local · 길찾기"), TD("$0"), TD("$0"), TD("무료 이용량 안")],
       [TD("알림", B1), TD("회사 메일 (SMS 선택)"), TD("$0"), TD("$0~"), TD("사내 메신저는 폐쇄망이라 제외")],
     ];
     table(s, rows, { x: MX, y: 2.0, w: CW, colW: [2.0, 2.75, 1.6, 1.6, 4.183], rowH: [0.42, 0.42, 0.42, 0.42, 0.42, 0.42, 0.42] });
-    const tiles = [["LuFlaskConical", C.accent2, "약 6.5만원", "1차 파일럿 월 비용", "약 $46 · 판독 끔"], ["LuWallet", C.accent1, "약 10~16만원", "운영 월 비용", "약 $70~115 · OCR · n8n 요금제"]];
+    const tiles = [["LuFlaskConical", C.accent2, "약 6.5만원", "1차 파일럿 월 비용", "약 $46 · 자동 채움 끔"], ["LuWallet", C.accent1, "약 10~16만원", "운영 월 비용", "약 $70~115 · OCR · n8n 요금제"]];
     for (let i = 0; i < 2; i++) {
       const x = MX + i * 3.3;
       card(s, x, 5.15, 3.05, 1.55, { name: "tile" });
@@ -1219,18 +1279,18 @@ async function build() {
       run("산정 가정 · 절감안", { bold: true, color: C.text2, breakLine: true }),
       run("운행일지 월 150~160건 · 사진 300~450장 · n8n 월 약 930회, 1달러 1,400원 · 1유로 약 1.1달러. 절감안: n8n 자체 호스팅 + Supabase Free 유지 시 월 약 4~9만원(서버 관리 · 장기 미사용 시 일시정지 부담). 결제는 조직 명의 계정 · 법인카드."),
     ], { x: 7.42, y: 5.22, w: XR - 7.42 - 0.2, h: 1.42, fontSize: 11, valign: "middle" });
-    s.addNotes("외부 서비스와 비용입니다. 웹 호스팅은 Vercel Pro로 월 20달러이고, 무료 등급은 비상업 용도라 업무에는 쓸 수 없습니다. Supabase는 1차 파일럿 동안 무료로 쓰고, 운영은 7일 동안 사용이 없으면 멈추는 제한이 없는 Pro로 월 25달러입니다. n8n Cloud는 월 24유로 정도이고 데이터가 유럽에 보관되는 점은 보안성 검토 대상입니다. OCR은 1차 파일럿에서는 끄고, 운영에서는 9대 기준 월 25달러 이하입니다. 합계는 1차 파일럿 월 6만 5천원, 운영 월 10~16만원 정도입니다. n8n을 직접 설치하고 Supabase 무료를 유지하면 월 4~9만원까지 줄일 수 있지만 서버 관리 부담이 생깁니다. 계정은 개인이 아니라 조직 명의로 만들고 법인카드로 결제하는 것을 전제로 했습니다.");
+    s.addNotes("외부 서비스와 비용입니다. 웹 호스팅은 Vercel Pro로 월 20달러이고, 무료 등급은 비상업 용도라 업무에는 쓸 수 없습니다. Supabase는 1차 파일럿 동안 무료로 쓰고, 운영은 7일 동안 사용이 없으면 멈추는 제한이 없는 Pro로 월 25달러입니다. n8n Cloud는 월 24유로 정도이고 데이터가 유럽에 보관되기 때문에 성공한 실행 기록은 저장하지 않도록 설정합니다. OCR은 1차 파일럿 동안 테스트 비용 1달러 정도이고, 운영에서는 1순위인 Gemini가 월 1달러 미만, Claude API로 정해지더라도 월 25달러 이하입니다. 합계는 1차 파일럿 월 6만 5천원, 운영 월 10~16만원 정도입니다. n8n을 직접 설치하고 Supabase 무료를 유지하면 월 4~9만원까지 줄일 수 있지만 서버 관리 부담이 생깁니다. 계정은 개인이 아니라 조직 명의로 만들고 법인카드로 결제하는 것을 전제로 했습니다.");
   }
 
   // 3-7 보안 · 리스크
   {
-    const s = newContent("03 구현 방안", "3-7  SECURITY & RISK", "보안 · 리스크 대응", "외부 클라우드를 쓰는 만큼 보안성 검토를 먼저 받고, 장애가 나도 담당자가 콘솔에서 끝낼 수 있는 경로를 남겨 둡니다");
+    const s = newContent("03 구현 방안", "3-7  SECURITY & RISK", "보안 · 리스크 대응", "보안성 검토는 생략하고(현업 결정) 기본 수칙을 설계에 넣었으며, 장애가 나도 담당자가 콘솔에서 끝낼 수 있습니다");
     card(s, MX, 2.0, 4.65, 4.62, { name: "sec" });
     await iconSq(s, "LuShieldCheck", MX + 0.25, 2.2, 0.5, C.text2);
     txt(s, "보안 · 개인정보", { x: MX + 0.9, y: 2.2, w: 3.5, h: 0.5, fontSize: 16, bold: true, color: C.text2, valign: "middle" });
     const secs = [
-      ["LuGlobe", "국내 리전 우선 · 보안성 검토", "Supabase 서울, n8n Cloud는 EU 보관\n→ 검토 결과에 따라 자체 호스팅"],
-      ["LuEyeOff", "사진은 최소 전송 · 위치정보 제거", "EXIF · GPS 제거, 학습 사용 무료 등급 제외"],
+      ["LuGlobe", "국내 리전 우선 · 최소 보관", "DB · 사진은 서울, n8n Cloud는 EU\n→ 실행 기록 미저장 · 필요 시 자체 호스팅"],
+      ["LuEyeOff", "사진은 최소 전송 · 위치정보 제거", "EXIF · GPS 제거, 결제 연결한 유료 등급 키만"],
       ["LuMapPinOff", "거점 도착은 시각만 · 좌표 없음", "원천 90일 · 통계만 공개 · 개인별 조회 없음"],
       ["LuKeyRound", "계정 · 키는 조직 소유로 관리", "관리자 2인 · 2단계 인증 · 감사 기록"],
     ];
@@ -1241,16 +1301,16 @@ async function build() {
       y += 0.9;
     }
     const risks = [
-      ["참여 저조 · 미접수", "메일 · QR 1분 흐름, 자동 리마인드, 대리 접수"],
-      ["예약 없는 이용 누락", "차량 · 키 태그 QR, 누계 공백 감지 → 담당자 확인"],
+      ["참여 저조 · 미접수", "메일 링크 · 1분 반납, 자동 리마인드, 대리 접수"],
+      ["예약 없는 이용 누락", "앱에서 차량 선택 접수, 누계 공백 감지 → 확인"],
       ["판독 오류 · OCR 장애", "실차 테스트 3회, 미달 차종은 담당자 입력 · 재시도"],
       ["위치 추적으로 비칠 우려", "1탭 · 좌표 없음, 플래그로 두고 내부 검토 후 켬"],
-      ["보안성 검토 지연", "데이터 흐름 자료 선제 준비, 1차는 OCR 끔"],
+      ["실물 키를 못 받음", "키 보유자 표시 · 30분 전 안내, 예비 키는 확인 중"],
       ["요금 · 정책 변경", "공급자를 바꿀 수 있는 구조, 월 사용량 점검"],
     ];
     const rows = [[TH("리스크"), TH("대응")], ...risks.map(([a, b]) => [TD(a, { bold: true, color: C.text2, fontSize: 12.5 }), TD(b, { fontSize: 12.5 })])];
     table(s, rows, { x: 5.55, y: 2.0, w: XR - 5.55, colW: [2.55, XR - 5.55 - 2.55], rowH: [0.42, 0.7, 0.7, 0.7, 0.7, 0.7, 0.7] });
-    s.addNotes("보안과 리스크입니다. 외부 클라우드를 쓰기 때문에 착수 전에 보안성 검토를 받는 것을 전제로 했습니다. 데이터베이스와 사진은 Supabase 서울 리전에 두고, n8n Cloud는 데이터가 유럽에 보관되므로 검토 결과에 따라 국내에 직접 설치하는 방식으로 바꿀 수 있습니다. 사진은 위치정보를 지운 뒤 필요한 곳에만 보내고, 사내물류 거점 도착은 시각만 남기며 좌표는 저장하지 않습니다. 계정과 키는 조직 명의로 관리합니다. 리스크 중 가장 중요한 것은 운행자와 운전 담당의 참여이고, 메일과 QR로 1분 안에 끝나는 흐름과 자동 리마인드로 대응합니다. 판독 오류는 실차 테스트를 세 번 거쳐 기준을 넘긴 차종만 자동으로 채우고, 거점 도착 기록이 위치 추적으로 비칠 우려는 1탭 방식과 기능 플래그, 내부 검토로 대응합니다. OCR이나 n8n에 장애가 나도 담당자가 콘솔에서 확인, 기록, 마감, 내보내기를 끝낼 수 있습니다.");
+    s.addNotes("보안과 리스크입니다. 운행자와 운전 담당이 개인 휴대폰으로 촬영하고 올리는 방식이라 별도 보안성 검토는 생략하기로 했고, 대신 지켜야 할 기본 수칙을 설계에 넣었습니다. 데이터베이스와 사진은 Supabase 서울 리전에 두고, n8n Cloud는 데이터가 유럽에 보관되므로 성공한 실행 기록은 저장하지 않으며 필요하면 국내에 직접 설치하는 방식으로 바꿀 수 있습니다. 외부 OCR에는 입력을 학습에 쓰지 않는 유료 등급 키만 씁니다. 사진은 위치정보를 지운 뒤 필요한 곳에만 보내고, 사내물류 거점 도착은 시각만 남기며 좌표는 저장하지 않습니다. 계정과 키는 조직 명의로 관리합니다. 리스크 중 가장 중요한 것은 운행자와 운전 담당의 참여이고, 메일 링크로 들어와 1분 안에 끝나는 흐름과 자동 리마인드로 대응합니다. 판독 오류는 실차 테스트를 세 번 거쳐 기준을 넘긴 차종만 자동으로 채우고, 거점 도착 기록이 위치 추적으로 비칠 우려는 1탭 방식과 기능 플래그, 내부 검토로 대응합니다. OCR이나 n8n에 장애가 나도 담당자가 콘솔에서 확인, 기록, 마감, 내보내기를 끝낼 수 있습니다.");
   }
 
   // =====================================================================
@@ -1270,11 +1330,11 @@ async function build() {
     }
     const phases = [
       ["0", "하네스 · 로컬 환경", [[1, 1, "main"]]],
-      ["1", "도메인 · DB · 규칙 35개", [[2, 2, "main"]]],
+      ["1", "도메인 · DB · 규칙 36개", [[2, 2, "main"]]],
       ["2", "예약 · 반납 · 사내물류 화면", [[3, 5, "main"]]],
       ["3", "관리 콘솔 · 마감 · 내보내기", [[5, 6, "main"]]],
-      ["4", "n8n · 알림 · 운영 환경", [[1, 6, "prep", "클라우드 계정 · 보안성 검토 · 1탭 내부 검토"], [7, 7, "main"], [8, 9, "pilot", "1차 파일럿"]]],
-      ["5", "OCR · 실차 판독 테스트", [[7, 7, "test", "1·2회"], [8, 9, "test", "3회 · 그림자"]]],
+      ["4", "n8n · 알림 · 운영 환경", [[1, 6, "prep", "클라우드 계정 · 운전 담당 명단 · 1탭 내부 검토"], [7, 7, "main"], [8, 9, "pilot", "1차 파일럿"]]],
+      ["5", "OCR · 실차 판독 테스트", [[2, 6, "test", "1회 · 현업 워크플로우로 촬영"], [7, 7, "test", "2회"], [8, 9, "test", "3회 · 그림자"]]],
       ["6", "장소 · 경로 예상거리", [[10, 10, "main"]]],
       ["7", "탑승 안내 · 도착 통계", [[10, 11, "main"]]],
       ["8", "2차 파일럿 · 운영 준비", [[12, 12, "main"], [13, 15, "pilot", "2차 파일럿 · 9대"]]],
@@ -1304,14 +1364,14 @@ async function build() {
       lx += 0.5 + w + 0.15;
     }
     txt(s, "※ 1인 개발 + Claude Code 기준 추정 · 기록 시작 W8 5대 · W13 4대", { x: 7.4, y: ly, w: XR - 7.4, h: 0.32, fontSize: 10.5, valign: "middle", align: "right" });
-    s.addNotes("추진 일정입니다. 첫 주에 하네스, 즉 자동 테스트와 Mock OCR, 로컬 Supabase와 n8n 환경을 먼저 만들고, 도메인 규칙 35개와 DB, 예약·반납·사내물류 화면, 관리 콘솔과 월 마감·내보내기, n8n 알림과 운영 환경 순서로 7주차까지 구축합니다. 여기까지만 해도 판독 없이 담당자가 사진을 보고 입력하는 방식으로 운영할 수 있으므로, 8~9주차에 기흥/화성 5대로 1차 파일럿을 하면서 기록 시작일에 기준 누계를 잡고 운행일지를 쌓기 시작합니다. 실차 판독 테스트는 7주차에 1·2회차 촬영을 하고, 1차 파일럿 동안 3회차로 실제 반납 사진을 그림자 판독합니다. 이후 예상거리, 사내물류 탑승 안내를 더하고 12주차 준비를 거쳐 13~15주차에 평택·동탄을 포함한 9대 전체로 2차 파일럿을 합니다. 클라우드 계정, 보안성 검토, 거점 도착 1탭의 내부 검토는 첫 주부터 병행해야 일정이 지켜집니다.");
+    s.addNotes("추진 일정입니다. 첫 주에 하네스, 즉 자동 테스트와 Mock OCR, 로컬 Supabase와 n8n 환경을 먼저 만들고, 도메인 규칙 36개와 DB, 예약·반납·사내물류 화면, 관리 콘솔과 월 마감·내보내기, n8n 알림과 운영 환경 순서로 7주차까지 구축합니다. 여기까지만 해도 판독 없이 담당자가 사진을 보고 입력하는 방식으로 운영할 수 있으므로, 8~9주차에 기흥/화성 5대로 1차 파일럿을 하면서 기록 시작일에 기준 누계를 잡고 운행일지를 쌓기 시작합니다. 실차 판독 테스트는 현업 워크플로우를 이용해 2~6주차에 앱 구축과 나란히 1회차를 하고, 7주차부터 앱의 촬영 가이드로 2회차, 1차 파일럿 동안 3회차로 실제 반납 사진을 그림자 판독합니다. 이후 예상거리, 사내물류 탑승 안내를 더하고 12주차 준비를 거쳐 13~15주차에 평택·동탄을 포함한 9대 전체로 2차 파일럿을 합니다. 클라우드 계정과 결제 수단, 운전 담당 명단, 거점 도착 1탭의 내부 검토는 첫 주부터 병행해야 일정이 지켜집니다.");
   }
 
   // 4-2 역할 분담·인계
   {
     const s = newContent("04 추진 계획", "4-2  ROLES & HANDOVER", "역할 분담 및 인계", "기업부설연구소가 주관해 구축 · 운영하고, GA센터 1팀 정산 담당자 1명과 운행자 · 운전 담당이 파일럿에 참여합니다");
     const roles = [
-      ["LuFlaskConical", C.accent1, "기업부설연구소", "주관 · 구축 · 운영", "하네스 구축 · 개발 · 운영\n클라우드 계정 · 보안성 검토\n실차 판독 테스트 진행"],
+      ["LuFlaskConical", C.accent1, "기업부설연구소", "주관 · 구축 · 운영", "하네스 구축 · 개발 · 운영\n클라우드 계정 · 결제 연결\n실차 판독 테스트 진행"],
       ["LuFileText", C.text2, "BPO지원그룹", "기획 · 설계", "설계안 · 작업지시서 · 목업\n운전 담당 명단 · 거점 자료 확보\n1탭 내부 검토 요청 · 효과 분석"],
       ["LuClipboardCheck", C.accent4, "GA센터 1팀", "정산 담당자 1명 · 확인 · 마감", "9대 전체 확인 · 월 마감\n차량 · 주차장 · 거점 정보 제공\n판독 테스트 촬영 참여"],
       ["LuUsers", C.accent2, "운행자 · 운전 담당", "현장 기록", "업무차량: 예약 · 반납 (1분)\n사내물류: 시작 · 하루 끝 반납\n파일럿 참여 · 피드백"],
@@ -1330,7 +1390,7 @@ async function build() {
     txt(s, "인계 패키지", { x: kx + 0.3, y: 2.18, w: kw - 0.6, h: 0.4, fontSize: 17, bold: true, color: C.background1, valign: "middle" });
     const pk = [
       ["1", "설계 보고서 v0.4 (본 문서)", "배경 · 설계 · 구현 방안 · 일정"],
-      ["2", "Claude Code 작업지시서 v0.9 (.md)", "하네스부터 단계별 완료 조건,\n규칙 35개 · n8n 8개 · 실차 판독 테스트"],
+      ["2", "Claude Code 작업지시서 v0.12 (.md)", "하네스부터 단계별 완료 조건,\n규칙 36개 · n8n 8개 · 실차 판독 테스트"],
       ["3", "화면 목업 (.html)", "운행자 모바일 · 관리 콘솔 · 가상 데이터"],
     ];
     let y = 2.72;
@@ -1344,7 +1404,7 @@ async function build() {
       run("하네스(Harness)란?", { bold: true, color: C.background1, breakLine: true }),
       run("AI 코딩 도구가 스스로 결과를 검증하도록\n먼저 만드는 작업 환경 (자동 테스트 · Mock\nOCR · 로컬 Supabase · n8n) — 실제 사진 ·\n사내 정보 없이도 개발 · 검증합니다", { color: C.background2, fontSize: 11.5 }),
     ], { x: kx + 0.5, y: 5.08, w: kw - 0.95, h: 1.3, fontSize: 13, valign: "middle" });
-    s.addNotes("역할 분담입니다. 기업부설연구소가 주관 부서로서 작업지시서를 Claude Code에 넣어 하네스부터 단계적으로 구축하고 운영하며, 클라우드 계정과 보안성 검토, 실차 판독 테스트를 맡습니다. 저희 BPO지원그룹은 설계안과 작업지시서, 목업을 만들고, 정식 운전 담당 명단과 거점 자료를 받아 오며, 거점 도착 1탭의 내부 검토를 요청하고 효과를 분석합니다. GA센터 1팀에서는 정산 담당자 한 분이 9대 전체의 확인과 월 마감을 맡고, 차량·주차장·거점 정보를 주시며, 판독 테스트 촬영에도 참여해 주셔야 합니다. 운행자와 운전 담당은 예약과 1분 반납, 하루 시작과 끝 기록으로 파일럿에 참여합니다.");
+    s.addNotes("역할 분담입니다. 기업부설연구소가 주관 부서로서 작업지시서를 Claude Code에 넣어 하네스부터 단계적으로 구축하고 운영하며, 클라우드 계정과 결제 연결, 실차 판독 테스트를 맡습니다. 저희 BPO지원그룹은 설계안과 작업지시서, 목업을 만들고, 정식 운전 담당 명단과 거점 자료를 받아 오며, 거점 도착 1탭의 내부 검토를 요청하고 효과를 분석합니다. GA센터 1팀에서는 정산 담당자 한 분이 9대 전체의 확인과 월 마감을 맡고, 차량·주차장·거점 정보를 주시며, 판독 테스트 촬영에도 참여해 주셔야 합니다. 운행자와 운전 담당은 예약과 1분 반납, 하루 시작과 끝 기록으로 파일럿에 참여합니다.");
   }
 
   // 4-3 기대효과·KPI
@@ -1388,7 +1448,7 @@ async function build() {
     txt(s, "의사결정 요청", { x: MX, y: 3.55, w: 4, h: 0.34, fontSize: 15, bold: true, color: C.background1, valign: "middle" });
     const items = [
       ["LuFlaskConical", "기업부설연구소 주관", "추진 승인, 설계안 · 작업지시서\n인계 · 담당 지정"],
-      ["LuCloud", "클라우드 · 외부 OCR", "월 약 10~16만원 구성 승인,\n보안성 검토 요청"],
+      ["LuCloud", "클라우드 · 외부 OCR", "월 약 10~16만원 구성 승인,\n조직 계정 · 결제 수단 연결"],
       ["LuMapPinOff", "탑승 안내 내부 검토", "거점 도착 1탭의 노사 협의 ·\n고지 창구 지정"],
       ["LuCar", "1차 파일럿 범위", "기흥/화성 5대 · 2주 · 판독 끔\n기록 시작일 · 운전 담당 배정"],
     ];
@@ -1402,8 +1462,8 @@ async function build() {
       txt(s, items[i][2], { x: x + 0.25, y: 5.28, w: w - 0.3, h: 0.65, fontSize: 12, color: C.background2 });
       if (i < 3) await stepArrow(s, x + w - 0.02, 4.85, 0.34);
     }
-    txt(s, [run("다음 단계   ", { bold: true, color: C.accent1 }), run("보안성 검토 요청 · 명단 · 거점 자료 확보  →  인계 · 하네스 구축 착수  →  W7 판독 테스트 · W8 기록 시작", { color: C.background1 })], { x: MX, y: 6.3, w: CW, h: 0.4, fontSize: 14, valign: "middle" });
-    s.addNotes("결론입니다. 지금까지 운행일지가 없던 업무차량 9대에 시스템이 기록하는 구조를 처음부터 세우는 것이 핵심입니다. 운행자는 사진만 찍고, 누락과 누계는 시스템이 챙기며, 정산 담당자는 예외와 월 마감만 봅니다. 결정이 필요한 사항은 네 가지입니다. 첫째, 기업부설연구소 주관 추진 승인과 담당 지정. 둘째, 웹 호스팅·Supabase·n8n·OCR API로 구성하는 클라우드 구성과 운영 월 10~16만원 정도의 비용, 그리고 외부 OCR을 포함한 보안성 검토 요청. 셋째, 사내물류 거점 도착 1탭에 대한 노사 협의와 고지 창구 지정. 넷째, 1차 파일럿을 기흥/화성 5대로 2주 동안 판독 없이 시작하고, 차량별 기록 시작일과 운전 담당 배정을 정하는 것입니다. 승인해 주시면 보안성 검토를 요청하고 명단과 거점 자료를 받아 기업부설연구소에 인계하겠습니다.");
+    txt(s, [run("다음 단계   ", { bold: true, color: C.accent1 }), run("운전 담당 명단 · 거점 자료 확보  →  인계 · 하네스 구축 착수  →  W2 판독 1회차 · W8 기록 시작", { color: C.background1 })], { x: MX, y: 6.3, w: CW, h: 0.4, fontSize: 14, valign: "middle" });
+    s.addNotes("결론입니다. 지금까지 운행일지가 없던 업무차량 9대에 시스템이 기록하는 구조를 처음부터 세우는 것이 핵심입니다. 운행자는 사진만 찍고, 누락과 누계는 시스템이 챙기며, 정산 담당자는 예외와 월 마감만 봅니다. 결정이 필요한 사항은 네 가지입니다. 첫째, 기업부설연구소 주관 추진 승인과 담당 지정. 둘째, 웹 호스팅·Supabase·n8n·OCR API로 구성하는 클라우드 구성과 운영 월 10~16만원 정도의 비용, 그리고 조직 명의 계정과 결제 수단 연결. 셋째, 사내물류 거점 도착 1탭에 대한 노사 협의와 고지 창구 지정. 넷째, 1차 파일럿을 기흥/화성 5대로 2주 동안 판독 없이 시작하고, 차량별 기록 시작일과 운전 담당 배정을 정하는 것입니다. 승인해 주시면 명단과 거점 자료를 받아 기업부설연구소에 인계하겠습니다.");
   }
 
   // =====================================================================
@@ -1411,7 +1471,7 @@ async function build() {
   // =====================================================================
   pres.addSection({ title: "부록" });
   sectionSlide("부록", "APPENDIX", "A", "부록 · 상세 설계", "상태 흐름  ·  업무 규칙  ·  운행일지 항목  ·  확인 필요 사항",
-    [["A1", "운행 상태 흐름 · 데이터"], ["A2", "업무 규칙 35개 (요약)"], ["A3", "운행일지 항목 · 내보내기"], ["A4", "확인 필요 사항 · 미결정"]], -1);
+    [["A1", "운행 상태 흐름 · 데이터"], ["A2", "업무 규칙 36개 (요약)"], ["A3", "운행일지 항목 · 내보내기"], ["A4", "확인 필요 사항 · 미결정"]], -1);
 
   // A1
   {
@@ -1440,12 +1500,12 @@ async function build() {
     sub(2, "자동 기록 (경고 0)", "→ RECORDED (AUTO)", "ok");
     sub(3, "보완 요청", "NEEDS_INFO → 재촬영", "warn");
     sub(4, "월 마감", "month_closes · 수정은 사유");
-    txt(s, "예약 없는 이용은 QR 접수로 바로 판독 중", { x: xs[0], y: by + 0.7, w: cw + gap + cw, h: 0.28, fontSize: 10, valign: "middle" });
+    txt(s, "예약 없는 이용은 차량을 골라 접수하면 바로 판독 중", { x: xs[0], y: by + 0.7, w: cw + gap + cw, h: 0.28, fontSize: 10, valign: "middle" });
 
     txt(s, "주요 데이터", { x: MX, y: 4.25, w: 4, h: 0.34, fontSize: 15, bold: true, color: C.text2, valign: "middle" });
     const ents = [
-      ["조직 · 위치", "본부 · 사업장 · 주차장 · 거점"], ["차량", "구분 · 사업부 · 유종 · QR · 운행기록부 대상"], ["사용자 · 배정", "역할 · 담당 범위 · 운전 담당(고정/백업)"], ["예약", "시작 · 종료 · 사용목적 · 겹침 방지"], ["운행", "상태 · 누계 · 주차 · 기록 방식 · 백업 표시"], ["기록 시작", "차량별 시작일 · 기준 누계 사진"],
-      ["사진 · 판독", "종류 · 공급자 · 결과 · 신뢰도"], ["주유 기록", "일시 · 금액 · 유종 · 승인번호"], ["알림", "종류 · 예정/발송 시각 · 취소"], ["월 마감 · 내보내기", "마감자 · 파일 · 다시 내보내기"], ["거점 도착 · 통계", "시각만 · 원천 90일 · 회차 통계"], ["감사 기록", "수행자 · 변경 전/후 · 시각"],
+      ["조직 · 위치", "본부 · 사업장 · 주차장 · 거점"], ["차량", "구분 · 사업부 · 유종 · 키 보유자 · 운행기록부 대상"], ["사용자 · 배정", "역할 · 담당 범위 · 운전 담당(고정/백업)"], ["예약", "시작 · 종료 · 사용목적 · 겹침 방지"], ["운행", "상태 · 누계 · 주차 · 기록 방식 · 백업 표시"], ["기록 시작", "차량별 시작일 · 기준 누계 사진"],
+      ["사진 · 판독", "종류 · 공급자 · 결과 · 신뢰도"], ["주유 기록", "일시 · 금액 · 유종 · 승인번호"], ["키 인계", "누가 · 누구에게 · 언제 (예약당 1건)"], ["월 마감 · 내보내기", "마감자 · 파일 · 다시 내보내기"], ["거점 도착 · 통계", "시각만 · 원천 90일 · 회차 통계"], ["알림 · 감사 기록", "발송 · 취소 / 수행자 · 변경 전후"],
     ];
     const eg = 0.18, ew = (CW - 5 * eg) / 6, eh = 0.95;
     for (let i = 0; i < 12; i++) {
@@ -1457,7 +1517,7 @@ async function build() {
 
   // A2
   {
-    const s = newContent("부록", "A2  BUSINESS RULES", "업무 규칙 35개 (요약)", "수치 기준(100 km · 30% · 30만원 · 30분 등)은 설정값으로 분리해 파일럿 결과로 조정합니다 · 상세: 작업지시서 §6");
+    const s = newContent("부록", "A2  BUSINESS RULES", "업무 규칙 36개 (요약)", "수치 기준(100 km · 30% · 30만원 · 30분 등)은 설정값으로 분리해 파일럿 결과로 조정합니다 · 상세: 작업지시서 §6");
     const cols = [
       [["누계 · 거리", [
         ["BR-01", "도착누계 ≥ 출발누계", "불가"], ["BR-02", "거리 = 도착 − 출발 (km)", ""], ["BR-03", "거리 상한 (시간당 100 · 하루 300)", "확인"], ["BR-04", "예상 거리와 차이 > 20 km · 30%", "확인"], ["BR-05", "불확실한 판독은 채우지 않음", "확인"],
@@ -1468,10 +1528,10 @@ async function build() {
        ["기록 · 마감", [["BR-14", "운행당 1건 · 승인번호 1회", "차단"], ["BR-17", "경고 0 · 신뢰도 high → 자동 기록", ""], ["BR-19", "사용목적은 옵션 목록 중 선택", ""], ["BR-29", "미해결 0건일 때만 월 마감", "불가"]]]],
       [["예약", [
         ["BR-23", "예약 없는 이용: 시작 · 목적지 필수", ""], ["BR-25", "날짜 · 30분 단위 · 08~20시", "불가"], ["BR-26", "같은 차량 예약 겹침 금지", "차단"], ["BR-27", "예약은 업무차량만", "불가"], ["BR-28", "다른 사람 예약은 시간대만", ""]]],
-       ["알림 · 공유", [["BR-21", "리마인드 +30분 · 익일 09시 · 18시", ""], ["BR-22", "위치 공유는 다음 예약자에게만", ""]]],
+       ["알림 · 공유", [["BR-21", "리마인드 +30분 · 익일 09시 · 18시", ""], ["BR-22", "위치 공유는 다음 예약자에게만", ""], ["BR-36", "실물 키 보유자 표시 · 30분 전 안내", ""]]],
        ["사내물류 · 위치", [["BR-30", "사내물류 하루 1줄 (차량-일)", ""], ["BR-31", "거점 도착: 플래그 · 시각만", "플래그"], ["BR-32", "대기 권장 = 이른 도착 10% − 3분", ""], ["BR-33", "원천 90일 · 운전자 이름 비공개", ""], ["BR-34", "고정 · 백업 배정, 배정 밖 불가", "불가"]]]],
     ];
-    const g = 0.3, w = (CW - 2 * g) / 3, lh = 0.27, hh = 0.32;
+    const g = 0.3, w = (CW - 2 * g) / 3, lh = 0.262, hh = 0.32;
     for (let c = 0; c < 3; c++) {
       const x = MX + c * (w + g);
       let y = 2.0;
@@ -1527,12 +1587,12 @@ async function build() {
     await iconSq(s, "LuListChecks", MX + 0.25, 2.18, 0.46, C.accent1);
     txt(s, "남은 확인 사항", { x: MX + 0.85, y: 2.18, w: 4.6, h: 0.46, fontSize: 16, bold: true, color: C.text2, valign: "middle" });
     const items = [
-      "실차 판독 테스트 촬영자 · 일정 · 차량 세울 시간",
-      "업무차량 출퇴근 사용 여부 (운행기록부 구분)",
+      "판독 1회차 촬영자 · 일정 · 차량 세울 시간",
+      "예비 키 유무 · 키 분실 때 처리 절차",
       "거점 도착 1탭 노사 협의 · 고지 창구 (내부 검토)",
       "사내물류 거점 목록 · 운행 순서 · 탑승 위치",
-      "사업장별 주차장 이름 · 층 · 구역 표기",
-      "외부 클라우드 보안성 검토 절차 · 국외 이전",
+      "주차장별 층 구성 · 기둥 표기 · 차량별 기지",
+      "예약 가능 기간 · 1박 · 주말 예약 허용 여부",
       "회사 메일 외부 발신 수신 · 휴대폰 확인",
       "정식 운전 담당 명단 · 조직 메일 · 결제 수단",
     ];
@@ -1543,21 +1603,22 @@ async function build() {
       y += 0.39;
     }
     s.addShape(S.LINE, { x: MX + 0.3, y: 5.98, w: 5.15, h: 0, line: { color: C.text1, transparency: 80, width: 0.75, dashType: "dash" }, objectName: nm("divider") });
-    txt(s, [run("확인 완료 (12-22)  ", { bold: true, color: C.accent5 }), run("현행 기록 없음 · 그룹웨어 연동 안 함 · 검토 1명 · 운전 담당 고정/백업 · 운행기록부 = 업무차량 4대 · 판독 테스트 반복")], { x: MX + 0.3, y: 6.02, w: 5.2, h: 0.54, fontSize: 10.5, valign: "middle" });
+    txt(s, [run("확인 완료 (12-22)  ", { bold: true, color: C.accent5 }), run("검토 1명 · 업무차량 출퇴근 사용 불가 · 주차장 이름 16곳 · 실물 키는 직접 인계, 다음 예약이 없으면 마지막 이용자 보관")], { x: MX + 0.3, y: 6.02, w: 5.2, h: 0.54, fontSize: 10.5, valign: "middle" });
     const d = [
-      ["OCR API (D4)", "Vision LLM 기본, 실차 테스트로 비교", "기업부설연구소"],
-      ["자동 기록 기준 (D22)", "첫 2주 전수 확인 → 결과로 켬", "GA센터 1팀 · 연구소"],
+      ["OCR API (D4)", "Gemini 유료 → 테스트로 확정", "기업부설연구소"],
+      ["자동 기록 기준 (D22)", "첫 2주 전수 확인 → 결과로 켬", "GA센터 · 연구소"],
       ["위치 정보 단계 (D24)", "1탭 · 플래그 끔 → 내부 검토 후", "현업 · 노사 · 법무"],
-      ["n8n 운영 방식 (D8)", "Cloud Starter → 자체 호스팅 검토", "연구소 · 보안성 검토"],
-      ["사진 보관 기간 (D10)", "90일 · 영수증은 별도", "GA센터 · 재무 · 보안"],
+      ["n8n 운영 방식 (D8)", "Cloud Starter → 자체 호스팅 검토", "기업부설연구소"],
+      ["사진 보관 기간 (D10)", "90일 · 영수증은 별도", "GA센터 · 재무"],
       ["파일럿 대상 (D13)", "1차 기흥/화성 5대 → 2차 9대", "현업"],
       ["다른 사업부 예약 (D21)", "허용 (정책값으로 막을 수 있게)", "현업 · GA센터 1팀"],
+      ["예비 키 · 분실 (D28)", "예비 키 없는 것으로 보고 설계", "현업 · GA센터 1팀"],
     ];
     const tx = 6.65, tw = XR - tx;
     const rows = [[TH("미결정 사항", { fontSize: 11.5 }), TH("기본 가정", { fontSize: 11.5 }), TH("결정 주체", { fontSize: 11.5 })], ...d.map(([a, b, c]) => [TD(a, { bold: true, color: C.text2, fontSize: 11 }), TD(b, { fontSize: 11 }), TD(c, { color: C.accent1, bold: true, fontSize: 10.5 })])];
-    table(s, rows, { x: tx, y: 2.0, w: tw, colW: [1.85, tw - 1.85 - 1.55, 1.55], rowH: [0.38, ...Array(7).fill(0.47)], margin: [0.03, 0.1, 0.03, 0.1] });
+    table(s, rows, { x: tx, y: 2.0, w: tw, colW: [1.85, tw - 1.85 - 1.55, 1.55], rowH: [0.38, ...Array(8).fill(0.4)], margin: [0.03, 0.1, 0.03, 0.1] });
     card(s, tx, 5.79, tw, 0.83, { fill: C.accent5, transparency: 92, line: { color: C.accent5, width: 1 }, name: "resolved" });
-    txt(s, [run("해결 (v0.9)   ", { bold: true, color: C.accent5 }), run("D19 확인 · 마감 = 정산 담당자 1명 (9대)  ·  D26 그룹웨어 병행 · 이관 없음  ·  D27 운행기록부 = 업무차량 4대", { color: C.text2 })], { x: tx + 0.2, y: 5.79, w: tw - 0.35, h: 0.83, fontSize: 11, valign: "middle" });
+    txt(s, [run("해결   ", { bold: true, color: C.accent5 }), run("D5 보안성 검토 생략  ·  D19 확인 · 마감 = 정산 담당자 1명 (9대)  ·  D26 그룹웨어 병행 · 이관 없음  ·  D27 운행기록부 = 업무차량 4대", { color: C.text2 })], { x: tx + 0.2, y: 5.79, w: tw - 0.35, h: 0.83, fontSize: 11, valign: "middle" });
   }
 
   // 마지막 장
