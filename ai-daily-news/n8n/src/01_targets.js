@@ -1,12 +1,12 @@
 // [수집 대상] 오늘 받아올 주소 목록을 만든다.
 // 사이트를 추가할 때: 아래 목록에 한 줄 추가 + [기사 추출] 노드의 PARSERS 에 같은 id 로 추출 함수 추가.
 
-// 특정 날짜로 다시 돌려 볼 때만 채운다. 예: '2026-12-21'. 비워 두면 오늘(한국 시간).
-const RUN_DATE = '';
+// 결과 페이지에서 날짜를 골라 열면 그 날짜, 아니면 오늘(한국 시간) 기준으로 모은다.
+const asked = $input.first().json.date || '';
 
 const DAY = 86400000;
 const fmt = (ms) => new Date(ms).toISOString().slice(0, 10);
-const today = RUN_DATE || fmt(Date.now() + 9 * 3600000); // 한국 시간 기준 날짜
+const today = asked || fmt(Date.now() + 9 * 3600000); // 한국 시간 기준 날짜
 const base = Date.parse(today + 'T00:00:00Z');
 
 // 평일은 하루치, 월요일은 토·일·월 3일치를 모은다.

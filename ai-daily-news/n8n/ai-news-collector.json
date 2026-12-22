@@ -3,6 +3,69 @@
   "nodes": [
     {
       "parameters": {
+        "path": "ai-news-7k2qx9mfd4",
+        "responseMode": "responseNode",
+        "options": {}
+      },
+      "id": "7d5ea8a0-4338-5dd6-bd22-afd27286951a",
+      "name": "결과 페이지 열기",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [
+        -480,
+        420
+      ],
+      "webhookId": "d72fcd5a-4dcf-53e2-a530-02b3e20fcd21"
+    },
+    {
+      "parameters": {
+        "jsCode": "// [저장본 확인] 결과 페이지 주소를 열었을 때, 저장해 둔 페이지를 바로 보여줄지 새로 모을지 정한다.\n//   주소 그대로        → 마지막으로 모은 결과 (아침 자동 실행분). 저장본이 없으면 새로 모은다.\n//   주소?refresh=1     → 지금 새로 모은다. 단, 5분 안에 모은 것이 있으면 그것을 보여준다(사이트에 부담을 주지 않기 위해).\n//   주소?date=날짜     → 그 날짜 기준으로 다시 모은다.\nconst query = $input.first().json.query || {};\nconst saved = $getWorkflowStaticData('global').page;\nconst today = new Date(Date.now() + 9 * 3600000).toISOString().slice(0, 10);\nlet date = String(query.date || '');\nif (!/^\\d{4}-\\d{2}-\\d{2}$/.test(date) || isNaN(Date.parse(date)) || date >= today) date = '';\n\nconst recent = saved && Date.now() - saved.at < 5 * 60000;\nconst useSaved = Boolean(saved && !date && (!query.refresh || recent));\nreturn [{ json: useSaved ? { use_saved: true, html: saved.html } : { use_saved: false, date } }];\n"
+      },
+      "id": "9ca340ea-115d-51f1-b8d9-b4fa064dff51",
+      "name": "저장본 확인",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        -240,
+        420
+      ]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "combinator": "and",
+          "conditions": [
+            {
+              "id": "d4d90c64-c117-5eed-a0e4-ebd8bd33b503",
+              "leftValue": "={{ $json.use_saved }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "8d36e570-ecf0-5e39-802e-748107ecaafd",
+      "name": "저장본이 있으면",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        0,
+        420
+      ]
+    },
+    {
+      "parameters": {
         "rule": {
           "interval": [
             {
@@ -34,7 +97,7 @@
     },
     {
       "parameters": {
-        "jsCode": "// [수집 대상] 오늘 받아올 주소 목록을 만든다.\n// 사이트를 추가할 때: 아래 목록에 한 줄 추가 + [기사 추출] 노드의 PARSERS 에 같은 id 로 추출 함수 추가.\n\n// 특정 날짜로 다시 돌려 볼 때만 채운다. 예: '2026-12-21'. 비워 두면 오늘(한국 시간).\nconst RUN_DATE = '';\n\nconst DAY = 86400000;\nconst fmt = (ms) => new Date(ms).toISOString().slice(0, 10);\nconst today = RUN_DATE || fmt(Date.now() + 9 * 3600000); // 한국 시간 기준 날짜\nconst base = Date.parse(today + 'T00:00:00Z');\n\n// 평일은 하루치, 월요일은 토·일·월 3일치를 모은다.\nconst days = new Date(base).getUTCDay() === 1 ? 3 : 1;\nconst dates = [];\nfor (let i = 0; i < days; i++) dates.push(fmt(base - i * DAY));\nconst oldest = dates[dates.length - 1];\n\n// AI Lounge 는 발행 날짜 대신 등록 시각이 있어서 시간 범위로 고른다 (전날 08시 ~ 당일 24시, 한국 시간).\nconst from = new Date(Date.parse(oldest + 'T08:00:00+09:00') - DAY).toISOString();\nconst to = new Date(Date.parse(today + 'T00:00:00+09:00') + DAY).toISOString();\n\nconst targets = [\n  { site: 'nextworks', name: 'Nextworks', region: '국내', url: 'https://blog.nextworks.dev/rss.xml' },\n  { site: 'baeksang', name: 'Mrbaeksang', region: '국내', url: 'https://baeksang.dev/rss.xml' },\n  { site: 'dailyaithread', name: 'Daily AI Thread', region: '국내', url: 'https://www.dailyaithread.com/feed.xml' },\n  // TLDR 은 미국 날짜로 발행되어 한국 아침에는 전날 호가 최신이다.\n  ...dates.map((d) => {\n    const issue = fmt(Date.parse(d + 'T00:00:00Z') - DAY);\n    return { site: 'tldr', name: 'TLDR AI', region: '해외', url: 'https://tldr.tech/ai/' + issue, issue };\n  }),\n  // AI Lounge 기사 페이지는 자동 접속을 막아 두어, 공개 사이트맵에서 제목과 시각만 쓴다.\n  { site: 'ailounge', name: 'AI Lounge', region: '해외', url: 'https://ai.lounge.ai/sitemap.xml' },\n];\n\nreturn targets.map((t) => ({ json: { ...t, today, dates, from, to } }));\n"
+        "jsCode": "// [수집 대상] 오늘 받아올 주소 목록을 만든다.\n// 사이트를 추가할 때: 아래 목록에 한 줄 추가 + [기사 추출] 노드의 PARSERS 에 같은 id 로 추출 함수 추가.\n\n// 결과 페이지에서 날짜를 골라 열면 그 날짜, 아니면 오늘(한국 시간) 기준으로 모은다.\nconst asked = $input.first().json.date || '';\n\nconst DAY = 86400000;\nconst fmt = (ms) => new Date(ms).toISOString().slice(0, 10);\nconst today = asked || fmt(Date.now() + 9 * 3600000); // 한국 시간 기준 날짜\nconst base = Date.parse(today + 'T00:00:00Z');\n\n// 평일은 하루치, 월요일은 토·일·월 3일치를 모은다.\nconst days = new Date(base).getUTCDay() === 1 ? 3 : 1;\nconst dates = [];\nfor (let i = 0; i < days; i++) dates.push(fmt(base - i * DAY));\nconst oldest = dates[dates.length - 1];\n\n// AI Lounge 는 발행 날짜 대신 등록 시각이 있어서 시간 범위로 고른다 (전날 08시 ~ 당일 24시, 한국 시간).\nconst from = new Date(Date.parse(oldest + 'T08:00:00+09:00') - DAY).toISOString();\nconst to = new Date(Date.parse(today + 'T00:00:00+09:00') + DAY).toISOString();\n\nconst targets = [\n  { site: 'nextworks', name: 'Nextworks', region: '국내', url: 'https://blog.nextworks.dev/rss.xml' },\n  { site: 'baeksang', name: 'Mrbaeksang', region: '국내', url: 'https://baeksang.dev/rss.xml' },\n  { site: 'dailyaithread', name: 'Daily AI Thread', region: '국내', url: 'https://www.dailyaithread.com/feed.xml' },\n  // TLDR 은 미국 날짜로 발행되어 한국 아침에는 전날 호가 최신이다.\n  ...dates.map((d) => {\n    const issue = fmt(Date.parse(d + 'T00:00:00Z') - DAY);\n    return { site: 'tldr', name: 'TLDR AI', region: '해외', url: 'https://tldr.tech/ai/' + issue, issue };\n  }),\n  // AI Lounge 기사 페이지는 자동 접속을 막아 두어, 공개 사이트맵에서 제목과 시각만 쓴다.\n  { site: 'ailounge', name: 'AI Lounge', region: '해외', url: 'https://ai.lounge.ai/sitemap.xml' },\n];\n\nreturn targets.map((t) => ({ json: { ...t, today, dates, from, to } }));\n"
       },
       "id": "0f35bc6b-9c23-5fee-9836-cae6b3d425b8",
       "name": "수집 대상",
@@ -117,6 +180,48 @@
       "position": [
         960,
         0
+      ],
+      "alwaysOutputData": true
+    },
+    {
+      "parameters": {
+        "jsCode": "// [결과 페이지 만들기] 결과를 브라우저에서 보기 좋은 한 페이지로 만든다.\nconst sites = $('기사 추출').all().map((i) => i.json);\nconst stories = $input.all().map((i) => i.json).filter((s) => s.title);\nconst date = sites[0].date;\n\nconst esc = (s) => String(s == null ? '' : s).replace(/[&<>\"']/g, (c) => `&#${c.charCodeAt(0)};`);\nconst link = (url, label, cls) => (/^https?:\\/\\//i.test(url) ? `<a${cls ? ` class=\"${cls}\"` : ''} href=\"${esc(url)}\">${esc(label)}</a>` : esc(label));\nconst host = (u) => String(u).replace(/^https?:\\/\\/(www\\.)?/, '').split('/')[0];\nconst DAY = 86400000;\nconst shift = (d, n) => new Date(Date.parse(d) + n * DAY).toISOString().slice(0, 10);\nconst weekday = (d) => new Date(Date.parse(d)).getUTCDay();\nconst label = (d) => `${+d.slice(5, 7)}월 ${+d.slice(8)}일 (${'일월화수목금토'[weekday(d)]})`;\nconst kst = new Date(Date.now() + 9 * 3600000).toISOString();\nconst today = kst.slice(0, 10);\n\nconst top = stories.filter((s) => s.selected);\nconst rest = stories.filter((s) => !s.selected && !s.already_covered && !s.title_only);\nconst shared = rest.filter((s) => s.mentions > 1);\nconst single = rest.filter((s) => s.mentions === 1);\nconst covered = stories.filter((s) => s.already_covered);\nconst titleOnly = stories.filter((s) => s.title_only && !s.already_covered);\nconst total = sites.reduce((n, s) => n + s.count, 0);\n\nconst chips = (s) => s.sites.split(', ').map((n) => `<span class=\"chip\">${esc(n)}</span>`).join('');\nconst sources = (s) => `<ul class=\"src\">${s.sources.map((a) => `<li><span>${esc(a.site)}</span>${link(a.url, a.title)}</li>`).join('')}</ul>`;\n\nconst topCard = (s) => {\n  const main = s.official_url || s.original_urls[0] || '';\n  return `<article class=\"top\"><div class=\"no\">${s.rank}</div><div>\n<h3>${esc(s.title)}</h3>\n<div class=\"meta\">${chips(s)}<span class=\"score\">${s.score}점</span></div>\n<p>${esc(s.summary)}</p>\n${s.note ? `<p class=\"note\"><b>한계</b> ${esc(s.note)}</p>` : ''}\n<div class=\"links\">${main ? link(main, `${s.official_url ? '공식 발표' : '원문 기사'} 보기 (${host(main)})`, 'main') : ''}</div>\n${s.sources.length > 1 ? `<details><summary>묶인 기사 ${s.sources.length}건</summary>${sources(s)}</details>` : ''}\n</div></article>`;\n};\nconst row = (s) => `<details class=\"row\"><summary><b>${esc(s.title)}</b><span class=\"by\">${esc(s.sites)}</span></summary>\n<div class=\"body\">${s.already_covered ? `<p class=\"note\">${esc(label(s.already_covered))} 호에서 이미 다룸</p>` : ''}${s.summary ? `<p>${esc(s.summary)}</p>` : ''}${sources(s)}</div></details>`;\nconst section = (title, hint, list) => (list.length ? `<section><h2>${title} <small>${list.length}건</small></h2><p class=\"hint\">${hint}</p>${list.map(row).join('')}</section>` : '');\nconst fold = (title, hint, list) => (list.length ? `<details class=\"fold\"><summary>${title} <small>${list.length}건</small></summary><p class=\"hint\">${hint}</p>${list.map(row).join('')}</details>` : '');\n\nconst prev = shift(date, weekday(date) === 1 ? -3 : -1);\nconst next = shift(date, weekday(date) === 5 ? 3 : 1);\nconst period = weekday(date) === 1 ? ' · 주말 포함 3일치' : '';\n\nconst html = `<!DOCTYPE html>\n<html lang=\"ko\"><head><meta charset=\"utf-8\">\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n<meta name=\"robots\" content=\"noindex\">\n<title>AI 뉴스 후보 ${esc(label(date))}</title>\n<style>\n:root{--ink:#1B2238;--sub:#5B667E;--line:#DDE3EF;--blue:#2F5FE0;--navy:#0E1630;--tint:#EEF2FB}\n*{box-sizing:border-box}\nbody{margin:0;background:#fff;color:var(--ink);font:16px/1.65 'Malgun Gothic','맑은 고딕','Apple SD Gothic Neo','Noto Sans KR',sans-serif;word-break:keep-all;overflow-wrap:anywhere}\na{color:var(--blue)}\n.wrap{max-width:920px;margin:0 auto;padding:0 24px}\nheader{background:var(--navy);color:#fff;padding:28px 0 24px}\nheader .wrap{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:16px}\nh1{font-size:30px;line-height:1.2;margin:0}\nheader p{margin:6px 0 0;color:#C5CDE6;font-size:15px}\nnav{display:flex;flex-wrap:wrap;gap:8px}\nnav a{color:#fff;text-decoration:none;border:1px solid #46527A;border-radius:8px;padding:8px 14px;font-size:14px}\nnav a:hover,nav a:focus-visible{background:#22305E}\n.status{display:flex;flex-wrap:wrap;gap:6px 22px;padding:14px 24px;border-bottom:1px solid var(--line);font-size:14px;color:var(--sub)}\n.status b{color:var(--ink)}\n.status .bad{color:#C0323F}.status .bad b{color:#C0323F}\nh2{font-size:20px;margin:40px 0 0}\nh2 small,.fold>summary small{font-size:14px;font-weight:400;color:var(--sub);margin-left:4px}\n.hint{margin:2px 0 12px;color:var(--sub);font-size:14px}\n.top{display:grid;grid-template-columns:52px minmax(0,1fr);padding:22px 0;border-bottom:1px solid var(--line)}\n.no{font-size:32px;font-weight:700;line-height:1.1;color:var(--blue)}\n.top h3{font-size:20px;line-height:1.4;margin:0 0 8px}\n.top p{margin:10px 0 0}\n.meta{display:flex;flex-wrap:wrap;gap:6px;align-items:center}\n.chip{background:var(--tint);border-radius:6px;padding:2px 9px;font-size:13px}\n.score{color:var(--sub);font-size:13px;margin-left:4px}\n.note{color:var(--sub);font-size:14px}\n.links{margin-top:12px}\n.main{font-weight:700}\n.top details{margin-top:10px}\nsummary{cursor:pointer}\n.top summary{color:var(--sub);font-size:14px}\n.src{list-style:none;margin:8px 0 0;padding:0;font-size:14px}\n.src li{display:grid;grid-template-columns:122px minmax(0,1fr);gap:8px;padding:4px 0}\n.src span{color:var(--sub)}\n.row{border-bottom:1px solid var(--line)}\n.row>summary{display:flex;gap:16px;justify-content:space-between;align-items:baseline;padding:11px 0;list-style:none}\n.row>summary::-webkit-details-marker{display:none}\n.row>summary:hover b,.row[open]>summary b{color:var(--blue)}\n.row b{font-weight:400}\n.row[open]>summary b{font-weight:700}\n.by{flex:none;color:var(--sub);font-size:13px;max-width:45%;text-align:right}\n.body{padding:0 0 16px}\n.body p{margin:0 0 8px}\n.fold{margin-top:28px;border-top:1px solid var(--line);padding-top:16px}\n.fold>summary{font-weight:700}\nfooter{margin:44px 0 48px;color:var(--sub);font-size:13px}\n@media(max-width:600px){.wrap{padding:0 16px}.status{padding:14px 16px}.top{grid-template-columns:36px minmax(0,1fr)}.no{font-size:24px}.row>summary{display:block}.by{display:block;max-width:none;text-align:left}.src li{display:block}.src span{display:block}}\n</style></head><body>\n<header><div class=\"wrap\"><div><h1>AI 뉴스 후보 · ${esc(label(date))}</h1>\n<p>기사 ${total}건을 소식 ${stories.length}개로 정리${period} · ${kst.slice(5, 10).replace('-', '/')} ${kst.slice(11, 16)}에 모음</p></div>\n<nav><a href=\"?date=${prev}\">← ${esc(label(prev))}</a>${next < today ? `<a href=\"?date=${next}\">${esc(label(next))} →</a>` : ''}${date < today ? '<a href=\"?\">최신 결과</a>' : '<a href=\"?refresh=1\">지금 다시 모으기</a>'}</nav></div></header>\n<div class=\"wrap status\">${sites.map((s) => `<span${s.alert ? ' class=\"bad\"' : ''}>${esc(s.name)} <b>${s.status === '정상' ? s.count + '건' : esc(s.status)}</b>${s.alert ? ' ' + esc(s.message) : ''}</span>`).join('')}</div>\n<main class=\"wrap\">\n<section><h2>핵심 ${top.length}건</h2><p class=\"hint\">여러 사이트가 함께 다룬 소식, 위쪽에 실린 소식, 공식 발표가 있는 소식을 우선해 고른 초안입니다.</p>\n${top.map(topCard).join('') || '<p>고를 수 있는 소식이 없습니다.</p>'}</section>\n${section('2곳 이상이 다룬 다른 소식', '핵심 기사 교체 후보입니다. 제목을 누르면 요약과 원문 링크가 펼쳐집니다.', shared)}\n${section('한 곳에서만 다룬 소식', '제목을 누르면 요약과 원문 링크가 펼쳐집니다.', single)}\n${fold('최근에 이미 다룬 소식', '최근 5일 안에 국내 사이트가 다룬 소식이라 핵심 기사에서 뺐습니다.', covered)}\n${fold('AI Lounge에만 있는 제목', '본문을 받을 수 없어 핵심 기사에서 뺐습니다.', titleOnly)}\n<footer>요약은 각 사이트가 작성한 글입니다. 발행할 때는 원문을 확인하고 다시 써 주세요.</footer>\n</main></body></html>`;\n\n// 자동 실행이나 \"지금 다시 모으기\" 결과를 저장해 두고, 결과 페이지 주소를 열면 바로 보여준다. 0건이면 이전 저장본을 지키려고 저장하지 않는다.\nif (date === today && stories.length) $getWorkflowStaticData('global').page = { at: Date.now(), html };\n\nreturn [{\n  json: { date, html },\n  binary: { data: { data: Buffer.from(html, 'utf8').toString('base64'), mimeType: 'text/html', fileExtension: 'html', fileName: `ai-news-${date}.html` } },\n}];\n"
+      },
+      "id": "4cc3eb12-737b-5260-8bd3-425fecf7e4b5",
+      "name": "결과 페이지 만들기",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1200,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "respondWith": "text",
+        "responseBody": "={{ $json.html }}",
+        "options": {
+          "responseHeaders": {
+            "entries": [
+              {
+                "name": "Content-Type",
+                "value": "text/html; charset=utf-8"
+              },
+              {
+                "name": "Cache-Control",
+                "value": "no-cache"
+              }
+            ]
+          }
+        }
+      },
+      "id": "dbdc61c2-8761-54b6-bcf9-22edf1990b20",
+      "name": "페이지 보내기",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.1,
+      "position": [
+        1440,
+        0
       ]
     },
     {
@@ -131,8 +236,8 @@
           "combinator": "and",
           "conditions": [
             {
-              "id": "15629ea3-9604-5383-94e8-f703d1002d56",
-              "leftValue": "={{ $json.selected }}",
+              "id": "a6b8f043-0757-5b87-8118-f978a5642080",
+              "leftValue": "={{ $json.selected === true }}",
               "rightValue": "",
               "operator": {
                 "type": "boolean",
@@ -150,7 +255,7 @@
       "typeVersion": 2.2,
       "position": [
         1200,
-        0
+        180
       ]
     },
     {
@@ -184,7 +289,7 @@
       "typeVersion": 2.2,
       "position": [
         960,
-        240
+        360
       ]
     },
     {
@@ -197,7 +302,7 @@
       "typeVersion": 1,
       "position": [
         1200,
-        240
+        360
       ],
       "executeOnce": true
     }
@@ -267,7 +372,63 @@
       "main": [
         [
           {
+            "node": "결과 페이지 만들기",
+            "type": "main",
+            "index": 0
+          },
+          {
             "node": "핵심 5건",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "결과 페이지 만들기": {
+      "main": [
+        [
+          {
+            "node": "페이지 보내기",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "결과 페이지 열기": {
+      "main": [
+        [
+          {
+            "node": "저장본 확인",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "저장본 확인": {
+      "main": [
+        [
+          {
+            "node": "저장본이 있으면",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "저장본이 있으면": {
+      "main": [
+        [
+          {
+            "node": "페이지 보내기",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "수집 대상",
             "type": "main",
             "index": 0
           }
