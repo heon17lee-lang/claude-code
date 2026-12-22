@@ -2455,7 +2455,7 @@ function vLog(){
   const fu=all.filter(t=>t.fuel),famt=fu.reduce((a,t)=>a+t.fuel.amt,0);
   const tkm=T.reduce((a,t)=>a+(km(t)||0),0),tf=T.filter(t=>t.fuel).reduce((a,t)=>a+t.fuel.amt,0);
   return `<div class="phead"><div><h1>12월 운행일지</h1><p>이 화면의 기록이 차량 운행일지 원본입니다. 반납 접수로 자동 기록되고, 담당자는 확인 필요 건만 처리한 뒤 월말에 마감합니다. 그룹웨어에는 따로 입력하지 않고, 필요하면 파일로 내보냅니다.</p></div>
-  <div class="r"><button class="btn" data-act="expo" data-v="운행일지">${ic('download','s')}운행일지 (Excel)</button><button class="btn" data-act="expo" data-v="주유대장">${ic('download','s')}주유대장</button><button class="btn" data-act="expo" data-v="업무용승용차 운행기록부">${ic('download','s')}운행기록부 양식</button></div></div>
+  <div class="r"><button class="btn" data-act="expo" data-v="운행일지">${ic('download','s')}운행일지 (Excel)</button><button class="btn" data-act="expo" data-v="주유대장">${ic('download','s')}주유대장</button><button class="btn" data-act="expo" data-v="업무용승용차 운행기록부">${ic('download','s')}운행기록부 (업무차량 4대)</button></div></div>
   <div class="g g4">
     ${kpi('checkc','var(--ok-s)','var(--ok)','기록 완료',auto+chk,'건',`자동 ${auto} · 담당자 확인 ${chk} · ${scopeName()}`)}
     ${kpi('alert','var(--warn-s)','var(--warn)','미해결',open,'건','확인 필요 · 미접수 · 보완 요청',open?'var(--warn-t)':'')}
@@ -2466,7 +2466,7 @@ function vLog(){
     <div class="lchips">${C.map(k=>`<button class="${k===car?'on':''}" data-act="logCar" data-v="${k}">${CARS[k].name}</button>`).join('')}</div></div>
     <div class="tw" style="max-height:700px"><table><thead><tr><th>사용일자</th><th>운행 시간</th><th>운행자</th><th>사용목적</th><th>목적지</th><th class="r">출발누계</th><th class="r">도착누계</th><th class="r">거리</th><th>주차</th><th class="r">주유</th><th>상태</th></tr></thead>
     <tbody>${T.map(t=>`<tr class="click" data-act="row" data-v="${t.id}"><td class="num" style="white-space:nowrap">${dl(t.d)}</td><td class="num" style="white-space:nowrap">${tt(t)}</td><td style="white-space:nowrap">${t.user}${unresB(t)}</td><td style="white-space:nowrap">${t.purpose}</td><td>${t.dest}</td><td class="r num">${fmt(t.start)}</td><td class="r num">${fmt(t.end)}</td><td class="r num">${km(t)!=null?km(t)+'km':'—'}</td><td class="muted" style="white-space:nowrap">${t.floor?`${lotOf(t).split(' ')[0]} ${t.floor} ${t.spot||''}`:'—'}</td><td class="r num">${t.fuel?won(t.fuel.amt):'—'}</td><td>${stChip(t)}</td></tr>`).join('')}</tbody></table></div></div>
-  <div class="g g-73 mt16"><div class="note info">${ic('info')}<div><b>내보내기 양식</b> · 운행일지와 주유대장은 기존 그룹웨어 화면과 같은 항목 순서로 내보내, 나중에 본사 총무 앱으로 옮기거나 감사 · 정산 자료로 쓸 수 있게 합니다. 셀토스 · 티볼리 · 스포티지 같은 승용차는 <b>업무용승용차 운행기록부</b>(사용일자 · 사용자 · 주행 전후 계기판 거리 · 업무용 사용거리) 양식으로도 내보냅니다 — 차종별 작성 대상 여부는 재무 · 세무 담당 확인.</div></div>
+  <div class="g g-73 mt16"><div class="note info">${ic('info')}<div><b>내보내기 양식</b> · 운행일지와 주유대장은 기존 그룹웨어 화면과 같은 항목 순서로 내보내, 나중에 본사 총무 앱으로 옮기거나 감사 · 정산 자료로 쓸 수 있게 합니다. 셀토스 · 티볼리 · 스포티지 같은 승용차는 <b>업무용승용차 운행기록부</b>(사용일자 · 사용자 · 주행 전후 계기판 거리 · 업무용 사용거리) 양식으로도 내보냅니다 — 대상은 업무차량 4대(셀토스 · 티볼리 · 스포티지 2)로 확정, 세부 양식은 재무 · 세무 담당 확인.</div></div>
   <div class="note warn">${ic('alert')}<div><b>월 마감</b> · 확인 필요 · 미접수 · 보완 요청이 0건이어야 마감할 수 있고, 마감한 달은 고칠 때 사유를 남깁니다 (BR-29). 마감하면 그달 파일을 한 번 더 내보내 보관합니다.</div></div></div>`;
 }
 
@@ -2477,15 +2477,15 @@ function vSetup(){
   <div class="r"><button class="btn" data-act="expo" data-v="기준 정보 양식">${ic('download','s')}양식 내려받기 (CSV)</button><button class="btn pri" data-act="toast" data-v="목업 화면입니다 · 가져오기 전에 미리보기와 검증(필수값 · 중복 · 참조)을 거칩니다">${ic('upload','s')}가져오기</button></div></div>
   <div class="card stepper s5">${[['기준 정보 채우기','양식(CSV)에 조직 · 위치 · 차량 · 사람'],['가져오기 · 검증','필수값 · 중복 · 참조 오류 미리보기'],['QR 출력 · 부착','차량 QR · 거점 QR(선택)'],['기록 시작','차량별 계기판 사진 1장 = 첫 출발누계'],['안내 · 운영','운행자 · 운전 담당 안내 · 2주 파일럿']].map((x,i)=>`<div class="stp ${i===0?'now':''}"><div class="c">${i+1}</div><div class="t"><b>${x[0]}</b><span>${x[1]}</span></div></div>`).join('')}</div>
   <div class="g g3 mt16">
-    ${card('users','조직','OO본부','테넌트 1개 = 본부 1개',[['사업부',Object.values(DIVS).join(' · ')],['확인 · 마감 담당','GA센터 1팀 정산 담당 (범위: 전체)'],['관리자','2명 이상 (조직 계정)']])}
+    ${card('users','조직','OO본부','테넌트 1개 = 본부 1개',[['사업부',Object.values(DIVS).join(' · ')],['확인 · 마감 담당','GA센터 1팀 정산 담당 1명 (9대 전체)'],['관리자','2명 이상 (조직 계정)']])}
     ${card('pin','사용 위치 · 사업장',`${Object.keys(AREAS).length}곳 · ${Object.values(AREAS).reduce((a,x)=>a+x.sites.length,0)}곳`,'위치 그룹 → 사업장',Object.keys(AREAS).map(a=>[AREAS[a].name,AREAS[a].sites.join(' · ')]))}
     ${card('parking','주차장',`${Object.keys(LOTS).length}곳`,'사업장마다 · 층 · 구역 목록',Object.values(LOTS).map(l=>[l,'B3 ~ 1F · 구역 A~F']))}
     ${card('bus','거점 (사내물류)',`${Object.keys(STOPS).length}곳`,'탑승 위치 안내 문구 포함',Object.values(STOPS).map(x=>[x.name,x.spot]))}
     ${card('car','차량',`${CAR_IDS.length}대`,'사업부 · 구분 · 위치 · 유종 · 운영 방식',GROUPS.map(([dv,kd])=>[`${DIVS[dv]} · ${KINDS[kd]}`,carsOf(dv,kd).map(x=>CARS[x].name).join(', ')]))}
-    ${card('user','운전 담당 (사내물류)',`${Object.keys(LOGI_DRV).length}대`,'차량마다 고정 1명 + 백업 · 연차 때 백업이 운행',Object.keys(LOGI_DRV).map(k=>[CARS[k].name,`${LOGI_DRV[k][0]} · 백업 ${LOGI_DRV[k][1]}`]))}
-    ${card('gauge','기록 시작','병행 없음','지금은 9대 모두 일지가 없음 · 시작일부터 이 시스템에만',[['기록 시작일','파일럿 첫날 (설정값)'],['첫 출발누계','차량별 계기판 사진 1장 · 첫 운행 전'],['기존 기록 · 이관','없음 · 그룹웨어 병행하지 않음'],['자동 기록','첫 2주 끔 → 전수 확인 후 켬'],['거점 도착 1탭','내부 검토(노사 · 법무) 후 켜는 설정값']])}
+    ${card('user','운전 담당 (사내물류)',`${Object.keys(LOGI_DRV).length}대`,'가상 명단 · 정식 진행 때 받은 명단으로 교체 · 연차 때 백업이 운행',Object.keys(LOGI_DRV).map(k=>[CARS[k].name,`${LOGI_DRV[k][0]} · 백업 ${LOGI_DRV[k][1]}`]))}
+    ${card('gauge','기록 시작','병행 없음','지금은 9대 모두 일지가 없음 · 시작일부터 이 시스템에만',[['판독 테스트','구축 직후 실차 촬영 2회 + 파일럿 그림자 판독'],['기록 시작일','파일럿 첫날 (설정값)'],['첫 출발누계','차량별 계기판 사진 1장 · 첫 운행 전'],['기존 기록 · 이관','없음 · 그룹웨어 병행하지 않음'],['자동 기록','첫 2주 끔 → 전수 확인 후 켬'],['거점 도착 1탭','내부 검토(노사 · 법무) 후 켜는 설정값']])}
     ${card('list','사용목적 옵션','5개','운행일지 사용목적 · 예약 텍스트에서 추천',[['업무차량','대외 협의 · 고객사 방문 · 협력사 미팅 · 현장 점검'],['사내물류','물품 운반 (고정 · 자동)'],['기타','직접 입력 · 담당자 확인'],['초기값','기존 그룹웨어 일지 옵션 (기록은 없었음)']])}
-    ${card('shield','운영 정책','정책값','본부마다 다르게 둘 수 있는 값',[['예약 시간 · 단위','08:00~20:00 · 30분'],['예약 대상','업무차량 · 본부 직원'],['리마인드','종료 +30분 · 익일 09:00 · 야간 미발송'],['자동 기록','규칙 통과 건 (파일럿 첫 2주는 전수 확인)'],['사진 · 거점 기록 보관','1년 · 90일 (가정)']])}
+    ${card('shield','운영 정책','정책값','본부마다 다르게 둘 수 있는 값',[['예약 시간 · 단위','08:00~20:00 · 30분'],['예약 대상','업무차량 · 본부 직원'],['운행기록부 대상','업무차량 4대'],['리마인드','종료 +30분 · 익일 09:00 · 야간 미발송'],['자동 기록','규칙 통과 건 (파일럿 첫 2주는 전수 확인)'],['사진 · 거점 기록 보관','1년 · 90일 (가정)']])}
   </div>
   <div class="card mt16"><div class="card-h"><div><h3>역할</h3><p>로그인은 사내 계정(메일) 기준 · 역할은 기준 정보에서 지정</p></div></div><div class="card-b"><div class="opt3 o4">
     <div><b>운행자</b><span>업무차량 예약 · 반납 · 예약 없이 이용 기록 · 탑승 안내 보기</span></div>
