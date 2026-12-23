@@ -71,6 +71,10 @@ function openFont(base64) {
   };
 }
 
+// 칠할 때마다 새 메모리를 잡지 않도록 돌려 쓰는 연습장
+let scratch = new Float32Array(0);
+const blank = (n) => { if (scratch.length < n) scratch = new Float32Array(n); return scratch.fill(0, 0, n); };
+
 // 정사각형 도화지. paint 는 색 하나([r,g,b,투명도]) 또는 (x, y) → 색 함수
 function canvas(size, back) {
   const data = Buffer.alloc(size * size * 4, Uint8Array.from([...rgb(back), 255]));
@@ -84,7 +88,7 @@ function canvas(size, back) {
     for (const r of rings) for (const [x, y] of r) { x0 = Math.min(x0, x); x1 = Math.max(x1, x); y0 = Math.min(y0, y); y1 = Math.max(y1, y); }
     if (!(x1 > x0)) return;
     x0 = Math.floor(x0); y0 = Math.floor(y0);
-    const w = Math.ceil(x1) - x0 + 2, h = Math.ceil(y1) - y0 + 1, sum = new Float32Array(w * h);
+    const w = Math.ceil(x1) - x0 + 2, h = Math.ceil(y1) - y0 + 1, sum = blank(w * h);
     for (const r of rings) r.forEach((p, i) => {
       const q = r[(i + 1) % r.length];
       if (p[1] === q[1]) return;
@@ -115,7 +119,7 @@ function canvas(size, back) {
       if (cover > 0.004 && px >= 0 && py >= 0 && px < size && py < size) dot(px, py, cover, each ? paint(px, py) : paint);
     }
   }
-  return { data, size, fill };
+  return { data, width: size, height: size, step: 4, row: (y) => data.subarray(y * size * 4, (y + 1) * size * 4), fill };
 }
 
 const rect = (x, y, w, h, r = 0) => { // 모서리가 둥근 상자
@@ -130,18 +134,35 @@ const circle = (x, y, r) => Array.from({ length: 40 }, (_, k) => [x + r * Math.c
 const stroke = (a, b, w) => { const dx = b[0] - a[0], dy = b[1] - a[1], n = (w / 2) / Math.hypot(dx, dy); return [[a[0] - dy * n, a[1] + dx * n], [a[0] + dy * n, a[1] - dx * n], [b[0] + dy * n, b[1] - dx * n], [b[0] - dy * n, b[1] + dx * n]]; };
 const mix = (a, b, t) => a.map((v, k) => v + (b[k] - v) * Math.max(0, Math.min(1, t)));
 
-// 사진의 일부를 원하는 크기로 줄이거나 늘린다
+// 사진의 일부를 원하는 크기로 줄이거나 늘린다. 그림을 통째로 펼치지 않고 한 줄씩(row) 읽어 메모리를 아낀다
 function resize(img, sx, sy, sw, sh, w, h) {
   const plan = (from, span, n, max) => Array.from({ length: n }, (_, i) => {
-    const scale = span / n, reach = Math.max(1, scale), c = from + (i + 0.5) * scale - 0.5, out = [];
+    const scale = span / n, reach = Math.max(1, scale), c = from + (i + 0.5) * scale - 0.5, at = [], part = [];
     let total = 0;
-    for (let k = Math.ceil(c - reach); k <= c + reach; k++) { const v = 1 - Math.abs(k - c) / reach; if (v > 0) { out.push([Math.max(0, Math.min(max - 1, k)), v]); total += v; } }
-    return out.map(([k, v]) => [k, v / total]);
+    for (let k = Math.ceil(c - reach); k <= c + reach; k++) { const v = 1 - Math.abs(k - c) / reach; if (v > 0) { at.push(Math.max(0, Math.min(max - 1, k))); part.push(v); total += v; } }
+    return [at, part.map((v) => v / total)];
   });
-  const cols = plan(sx, sw, w, img.width), rows = plan(sy, sh, h, img.height), low = Math.max(0, Math.floor(sy) - 4), high = Math.min(img.height, Math.ceil(sy + sh) + 4);
-  const mid = new Float32Array(w * (high - low) * 3), data = Buffer.alloc(w * h * 4, 255);
-  for (let y = low; y < high; y++) for (let x = 0; x < w; x++) for (const [k, v] of cols[x]) for (let c = 0; c < 3; c++) mid[((y - low) * w + x) * 3 + c] += img.data[(y * img.width + k) * 4 + c] * v;
-  for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) for (let c = 0; c < 3; c++) { let s = 0; for (const [k, v] of rows[y]) if (k >= low && k < high) s += mid[((k - low) * w + x) * 3 + c] * v; data[(y * w + x) * 4 + c] = Math.max(0, Math.min(255, Math.round(s))); }
+  const cols = plan(sx, sw, w, img.width), rows = plan(sy, sh, h, img.height), data = Buffer.alloc(w * h * 4, 255), step = img.step;
+  const kept = new Map(), spare = []; // 가로로 줄여 둔 줄. 다음 줄에서 다시 쓸 것만 남긴다
+  const line = (y) => {
+    if (kept.has(y)) return kept.get(y);
+    const from = img.row(y), out = spare.pop() || new Float32Array(w * 3);
+    for (let x = 0; x < w; x++) {
+      const [at, part] = cols[x]; let a = 0, b = 0, c = 0;
+      for (let k = 0; k < at.length; k++) { const o = at[k] * step, v = part[k]; a += from[o] * v; b += from[o + 1] * v; c += from[o + 2] * v; }
+      out[x * 3] = a; out[x * 3 + 1] = b; out[x * 3 + 2] = c;
+    }
+    kept.set(y, out);
+    return out;
+  };
+  const sum = new Float32Array(w * 3);
+  for (let y = 0; y < h; y++) {
+    const [at, part] = rows[y];
+    for (const [k, buf] of kept) if (k < at[0]) { kept.delete(k); spare.push(buf); }
+    sum.fill(0);
+    for (let k = 0; k < at.length; k++) { const from = line(at[k]), v = part[k]; for (let x = 0; x < sum.length; x++) sum[x] += from[x] * v; }
+    for (let x = 0, o = y * w * 4; x < sum.length; x += 3, o += 4) { data[o] = Math.round(sum[x]); data[o + 1] = Math.round(sum[x + 1]); data[o + 2] = Math.round(sum[x + 2]); }
+  }
   return { width: w, height: h, data };
 }
 
@@ -154,19 +175,15 @@ function readPng(b) {
     if (name === 'IDAT') parts.push(b.subarray(o + 8, o + 8 + n));
     o += n + 12;
   }
-  const step = type === 6 ? 4 : 3, line = width * step, raw = inflate(Buffer.concat(parts), (line + 1) * height), data = Buffer.alloc(width * height * 4, 255), prev = new Uint8Array(line), now = new Uint8Array(line);
-  for (let y = 0; y < height; y++) {
-    const o = y * (line + 1), f = raw[o];
+  const step = type === 6 ? 4 : 3, line = width * step, raw = inflate(Buffer.concat(parts), (line + 1) * height), row = (y) => raw.subarray(y * (line + 1) + 1, (y + 1) * (line + 1));
+  for (let y = 0; y < height; y++) { // 앞 점, 윗 점과의 차이로 적힌 값을 제자리에서 되돌린다
+    const f = raw[y * (line + 1)], now = row(y), prev = y ? row(y - 1) : new Uint8Array(line);
     for (let x = 0; x < line; x++) {
       const a = x >= step ? now[x - step] : 0, up = prev[x], c = x >= step ? prev[x - step] : 0;
-      let add = 0;
-      if (f === 1) add = a; else if (f === 2) add = up; else if (f === 3) add = (a + up) >> 1; else if (f === 4) { const p = a + up - c, pa = Math.abs(p - a), pb = Math.abs(p - up), pc = Math.abs(p - c); add = pa <= pb && pa <= pc ? a : pb <= pc ? up : c; }
-      now[x] = raw[o + 1 + x] + add;
+      if (f === 1) now[x] += a; else if (f === 2) now[x] += up; else if (f === 3) now[x] += (a + up) >> 1; else if (f === 4) { const p = a + up - c, pa = Math.abs(p - a), pb = Math.abs(p - up), pc = Math.abs(p - c); now[x] += pa <= pb && pa <= pc ? a : pb <= pc ? up : c; }
     }
-    for (let x = 0; x < width; x++) for (let c = 0; c < 3; c++) data[(y * width + x) * 4 + c] = now[x * step + c];
-    prev.set(now);
   }
-  return { width, height, data };
+  return { width, height, step, row };
 }
 function inflate(b, size) {
   const out = new Uint8Array(size); let o = 2, bit = 0, n = 0;
