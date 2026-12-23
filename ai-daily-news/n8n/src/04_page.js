@@ -79,7 +79,7 @@ summary{cursor:pointer}
 const html = shell(`AI 뉴스 후보 ${label(date)}`, css, `
 <header><div class="wrap"><div><h1>AI 뉴스 후보 · ${esc(label(date))}</h1>
 <p>기사 ${total}건을 소식 ${stories.length}개로 정리${period} · ${kst.slice(5, 10).replace('-', '/')} ${kst.slice(11, 16)}에 모음</p></div>
-<nav>${date === today ? '<a href="?view=cards">카드 프롬프트</a>' : ''}<a href="?date=${prev}">← ${esc(label(prev))}</a>${next < today ? `<a href="?date=${next}">${esc(label(next))} →</a>` : ''}${date < today ? '<a href="?">최신 결과</a>' : '<a href="?refresh=1">지금 다시 모으기</a>'}</nav></div></header>
+<nav>${date === today ? '<a href="?view=cards">카드뉴스</a>' : ''}<a href="?date=${prev}">← ${esc(label(prev))}</a>${next < today ? `<a href="?date=${next}">${esc(label(next))} →</a>` : ''}${date < today ? '<a href="?">최신 결과</a>' : '<a href="?refresh=1">지금 다시 모으기</a>'}</nav></div></header>
 <div class="wrap status">${sites.map((s) => `<span${s.alert ? ' class="bad"' : ''}>${esc(s.name)} <b>${s.status === '정상' ? s.count + '건' : esc(s.status)}</b>${s.alert ? ' ' + esc(s.message) : ''}</span>`).join('')}</div>
 <main class="wrap">
 <section><h2>핵심 ${top.length}건</h2><p class="hint">여러 사이트가 함께 다룬 소식, 위쪽에 실린 소식, 공식 발표가 있는 소식을 우선해 고른 초안입니다.</p>

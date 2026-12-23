@@ -97,15 +97,45 @@ nodes = [
          webhookId=str(uuid.uuid5(NS, "잠시 기다리기"))),
     node("기본 프롬프트", "set", 3.4, [2880, 40], {
         "assignments": {"assignments": [
-            {"id": str(uuid.uuid5(NS, k)), "name": k, "type": "string", "value": read(f"prompts/{f}.txt")} for k, f in (("표지", "cover"), ("뉴스", "news"))
+            {"id": str(uuid.uuid5(NS, k)), "name": k, "type": "string", "value": read(f"prompts/{f}.txt")} for k, f in (("그림", "picture"),)
         ]},
         "includeOtherFields": True,
         "options": {},
     }),
-    code("카드 프롬프트 6장", "07_cards.js", [3120, 40]),
-    # 완성되면(true) 이미지 생성 단계로, 실패하면(false) 알림으로. 이미지 생성은 true 쪽에 이어 붙인다
-    node("프롬프트가 완성되면", "if", 2.2, [3360, 40], condition("={{ !$json.error }}", "boolean", "true")),
-    node("프롬프트 실패 알림", "stopAndError", 1, [3600, 140], {"errorMessage": "=카드 프롬프트 실패: {{ $json.error }}"}),
+    code("카드 내용 6장", "07_cards.js", [3120, 40]),
+    # 완성되면(true) 이미지 생성으로, 실패하면(false) 알림으로
+    node("문구가 완성되면", "if", 2.2, [3360, 40], condition("={{ !$json.error }}", "boolean", "true")),
+    node("카드 문구 실패 알림", "stopAndError", 1, [3600, 260], {"errorMessage": "=카드 문구 실패: {{ $json.error }}"}),
+    # 이미지 생성: 만들 때마다 요금이 든다 (2K 1장 약 $0.05)
+    node("이미지 설정", "set", 3.4, [3600, 40], {
+        "assignments": {"assignments": [{"id": str(uuid.uuid5(NS, k)), "name": k, "type": "string", "value": v} for k, v in (
+            ("이미지모델", "gemini-nano-banana-2.1"), ("해상도", "2K"), ("그림그릴카드", "2,3,4,5,6"))]},
+        "includeOtherFields": True,
+        "options": {},
+    }),
+    code("글꼴 받기", "08_fonts.js", [3840, 40]),
+    code("이미지 요청", "08_image_request.js", [4080, 40]),
+    node("이미지 만들기", "httpRequest", 4.2, [4320, 40], {
+        "method": "POST",
+        "url": "=https://generativelanguage.googleapis.com/v1beta/models/{{ $json.model }}:generateContent",
+        "authentication": "predefinedCredentialType",
+        "nodeCredentialType": "googlePalmApi",
+        "sendBody": True,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify($json.body) }}",
+        "options": {"timeout": 120000, "batching": {"batch": {"batchSize": 1, "batchInterval": 3000}},
+                    "response": {"response": {"fullResponse": True, "neverError": True}}},
+    }, onError="continueRegularOutput"),
+    code("이미지 확인", "09_image_check.js", [4560, 40]),
+    node("다시 그릴 그림이 있으면", "if", 2.2, [4800, 40], condition("={{ $json.retry }}", "boolean", "true")),
+    node("이미지 잠시 기다리기", "wait", 1.1, [4560, 240], {"amount": "={{ $json.wait }}", "unit": "seconds"},
+         webhookId=str(uuid.uuid5(NS, "이미지 잠시 기다리기"))),
+    code("카드뉴스 완성", "10_draw.js", [5040, 40]),
+    # 모두 나오면(true) 다음 단계(저장·메일)로, 실패한 그림이 있으면(false) 알림으로
+    node("그림이 모두 나왔으면", "if", 2.2, [5280, 40], condition("={{ $json.ok }}", "boolean", "true")),
+    node("그림 실패 알림", "stopAndError", 1, [5520, 160],
+         {"errorMessage": "=AI 그림 실패: {{ $input.all().map(i => i.json.page + '번 카드 - ' + i.json.why).join(' / ') }}. 카드 6장은 기본 그림을 넣어 완성됨"},
+         executeOnce=True),
     # 수집 이상 알림
     node("수집 이상 확인", "filter", 2.2, [1440, 360], condition("={{ $json.alert }}", "boolean", "true")),
     node("이상 알림", "stopAndError", 1, [1680, 360],
@@ -138,17 +168,26 @@ workflow = {
         "AI 답 확인": link("다시 물어야 하면"),
         "다시 물어야 하면": {"main": [[{"node": "잠시 기다리기", "type": "main", "index": 0}], [{"node": "기본 프롬프트", "type": "main", "index": 0}]]},
         "잠시 기다리기": link("AI 카드 문구 작성"),
-        "기본 프롬프트": link("카드 프롬프트 6장"),
-        "카드 프롬프트 6장": link("프롬프트가 완성되면"),
-        "프롬프트가 완성되면": {"main": [[], [{"node": "프롬프트 실패 알림", "type": "main", "index": 0}]]},
+        "기본 프롬프트": link("카드 내용 6장"),
+        "카드 내용 6장": link("문구가 완성되면"),
+        "문구가 완성되면": {"main": [[{"node": "이미지 설정", "type": "main", "index": 0}], [{"node": "카드 문구 실패 알림", "type": "main", "index": 0}]]},
         "결과 페이지 열기": link("저장본 확인"),
         "저장본 확인": link("저장본이 있으면"),
         "저장본이 있으면": {"main": [[{"node": "페이지 보내기", "type": "main", "index": 0}], [{"node": "수집 대상", "type": "main", "index": 0}]]},
+        "이미지 설정": link("글꼴 받기"),
+        "글꼴 받기": link("이미지 요청"),
+        "이미지 요청": link("이미지 만들기"),
+        "이미지 만들기": link("이미지 확인"),
+        "이미지 확인": link("다시 그릴 그림이 있으면"),
+        "다시 그릴 그림이 있으면": {"main": [[{"node": "이미지 잠시 기다리기", "type": "main", "index": 0}], [{"node": "카드뉴스 완성", "type": "main", "index": 0}]]},
+        "이미지 잠시 기다리기": link("이미지 만들기"),
+        "카드뉴스 완성": link("그림이 모두 나왔으면"),
+        "그림이 모두 나왔으면": {"main": [[], [{"node": "그림 실패 알림", "type": "main", "index": 0}]]},
         "수집 이상 확인": link("이상 알림"),
     },
     # 주의: n8n 화면의 Import from File 은 이 설정을 가져오지 않는다. 화면에서 직접 넣어야 한다.
-    # executionTimeout(초): 답이 아주 천천히 흘러오면 노드의 timeout 이 듣지 않으므로, 15분이 넘으면 통째로 끊는다
-    "settings": {"executionOrder": "v1", "timezone": "Asia/Seoul", "executionTimeout": 900},
+    # executionTimeout(초): 답이 아주 천천히 흘러오면 노드의 timeout 이 듣지 않으므로, 20분이 넘으면 통째로 끊는다
+    "settings": {"executionOrder": "v1", "timezone": "Asia/Seoul", "executionTimeout": 1200},
     "active": False,
     "pinData": {},
 }

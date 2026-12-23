@@ -6,6 +6,9 @@ const MODELS = ['gemini-3.8-flash', 'gemini-3.6-flash', 'gemini-3.5-flash-lite',
 const stories = $input.all().map((i) => i.json);
 const today = new Date(Date.now() + 9 * 3600000).toISOString().slice(0, 10);
 if (!stories.length || stories[0].date !== today) return []; // 지난 날짜를 열어 본 것이면 여기서 끝낸다
+// 오늘 카드뉴스가 이미 완성돼 있으면, 결과 페이지에서 뉴스를 다시 모아도 카드는 그대로 둔다
+const saved = $getWorkflowStaticData('global').cards;
+if ($('수집 대상').first().json.by_page && saved && saved.done && saved.date === today) return [];
 
 const GUIDE = `너는 직장인이 보는 AI 뉴스 카드 'DAILY AI BRIEF'의 편집자다. 아래 기사마다 카드 1장에 들어갈 문구와 그림 설명을 쓴다.
 
@@ -21,8 +24,8 @@ const GUIDE = `너는 직장인이 보는 AI 뉴스 카드 'DAILY AI BRIEF'의 �
 - subject: 뉴스의 주인공 회사나 기관을 짧은 한글로 (예: 구글, 앤트로픽, 오픈AI)
 - title: 20~34자. 누가 무엇을 했는지 바로 알 수 있게. 자료에 있는 제목과 같거나 비슷하면 안 된다. 낱말과 순서를 바꿔 새로 짓고, 독자에게 무엇이 달라지는지가 드러나게 쓴다
 - highlight: title 안에서 강조할 구절. title에 있는 글자와 똑같이
-- accent_color: 그림에 조금 쓸 포인트 색 (예: 따뜻한 오렌지, 에메랄드와 시안). 회사나 주제와 어울리고 카드끼리 겹치지 않게
-- scene: 그림 설명 세 문단. 문단마다 1~2문장이고 '~해줘'로 끝낸다. ① 무엇을 보여줄지: 뉴스의 핵심을 한 장면으로 ② 어떻게 놓을지: 중앙과 주변에 놓을 구체적인 사물과 그 연결 ③ 피할 것과 분위기: 흔한 표현 대신 무엇을 중심에 둘지. 뉴스 내용이 그림만 봐도 짐작되게 한다. 로봇, 사람 얼굴, 회사 로고, 읽을 수 있는 글자는 넣지 않는다
+- accent_color: 제목 강조와 그림에 쓸 포인트 색. 회사나 주제와 어울리고 카드끼리 겹치지 않게
+- scene: 카드 가운데 들어갈 가로로 긴 그림의 설명 세 문단. 문단마다 1~2문장이고 '~해줘'로 끝낸다. ① 무엇을 보여줄지: 뉴스의 핵심을 한 장면으로 ② 어떻게 놓을지: 중앙과 주변에 놓을 구체적인 사물과 그 연결 ③ 피할 것과 분위기: 흔한 표현 대신 무엇을 중심에 둘지. 뉴스 내용이 그림만 봐도 짐작되게 한다. 로봇, 사람 얼굴, 회사 로고, 읽을 수 있는 글자는 넣지 않는다
 - info_type: 자료에 뜻있는 숫자가 2개 이상 있으면 '핵심 수치', 아니면 '핵심 키워드'
 - info: 정확히 3개. value는 크게 보일 말 12자 이내(숫자, 제품 이름, 짧은 영문 단어), label은 그 설명 12자 이내. 가장 중요한 것을 첫 번째에 두고, 셋은 서로 다른 내용으로 한다
 - body: 2문장, 90~130자. 첫 문장은 무슨 일인지, 둘째 문장은 무엇이 달라지거나 어디에 쓸 수 있는지
@@ -36,7 +39,8 @@ const text = { type: 'string' };
 const fields = {
   id: { type: 'integer' },
   category: { type: 'string', enum: ['AI PRODUCT', 'AI RESEARCH', 'AI SCIENCE', 'AI BUSINESS', 'AI POLICY', 'AI SECURITY'] },
-  subject: text, title: text, highlight: text, accent_color: text,
+  subject: text, title: text, highlight: text,
+  accent_color: { type: 'string', enum: ['시안', '블루', '그린', '오렌지', '핑크', '바이올렛', '옐로'] },
   scene: { type: 'array', minItems: 3, maxItems: 3, items: text },
   info_type: { type: 'string', enum: ['핵심 수치', '핵심 키워드'] },
   info: { type: 'array', minItems: 3, maxItems: 3, items: { type: 'object', properties: { value: text, label: text }, required: ['value', 'label'] } },
