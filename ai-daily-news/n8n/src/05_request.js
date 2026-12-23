@@ -1,6 +1,7 @@
 // [카드 문구 요청] 핵심 기사를 AI(Gemini)에 보낼 요청으로 만든다. 하루 한 번, 5건을 한꺼번에 묻는다.
-// 앞의 모델을 먼저 쓰고, 혼잡하면 번갈아 쓴다 (이미지 모델이 아니라 글 모델).
-const MODELS = ['gemini-3.8-flash', 'gemini-3.7-flash'];
+// 앞의 모델부터 쓰고, 혼잡하거나 쓸 수 없으면 다음 모델로 넘어간다 (이미지 모델이 아니라 글 모델).
+// gemini-3.7-flash 는 넣지 않는다. 2026-10-08 부터 Google 이 3.8 로 자동으로 넘기므로 대신할 수 없다.
+const MODELS = ['gemini-3.8-flash', 'gemini-3.6-flash', 'gemini-3.5-flash-lite', 'gemini-3.1-flash-lite'];
 
 const stories = $input.all().map((i) => i.json);
 const today = new Date(Date.now() + 9 * 3600000).toISOString().slice(0, 10);

@@ -84,8 +84,8 @@ nodes = [
         "sendBody": True,
         "specifyBody": "json",
         "jsonBody": "={{ JSON.stringify($json.body) }}",
-        # timeout: 답 한 번을 기다리는 최대 시간(밀리초), 90초. 넘으면 [AI 답 확인]이 다시 묻게 한다
-        "options": {"timeout": 90000, "response": {"response": {"fullResponse": True, "neverError": True}}},
+        # timeout: 답 한 번을 기다리는 최대 시간(밀리초), 60초. 넘으면 [AI 답 확인]이 다시 묻게 한다
+        "options": {"timeout": 60000, "response": {"response": {"fullResponse": True, "neverError": True}}},
     }, onError="continueRegularOutput"),
     code("AI 답 확인", "06_answer.js", [1920, 120]),
     node("다시 물어야 하면", "if", 2.2, [2160, 120], condition("={{ $json.retry }}", "boolean", "true")),

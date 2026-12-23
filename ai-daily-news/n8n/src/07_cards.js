@@ -88,7 +88,7 @@ ${c.check ? `<p class="warn"><b>확인 필요</b> ${esc(c.check)}</p>` : ''}${c.
 const kst = nowKst();
 const html = shell(`카드 프롬프트 ${label(date)}`, css, `
 <header><div class="wrap"><div><h1>카드 프롬프트 · ${esc(label(date))}</h1>
-<p>표지 1장과 뉴스 ${stories.length}장 · ${kst.slice(5, 10).replace('-', '/')} ${kst.slice(11, 16)}에 만듦</p></div><nav><a href="?">뉴스 결과</a></nav></div></header>
+<p>표지 1장과 뉴스 ${stories.length}장 · ${kst.slice(5, 10).replace('-', '/')} ${kst.slice(11, 16)}에 만듦${base.model ? ` · 문구 ${esc(base.model)}` : ''}</p></div><nav><a href="?">뉴스 결과</a></nav></div></header>
 <main class="wrap"><!--notice-->
 ${cards.map(section).join('\n')}
 <footer>카드 문구는 AI가 썼습니다. 이미지를 만들기 전에 원문과 맞는지 확인해 주세요.</footer></main>
