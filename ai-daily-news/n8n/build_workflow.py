@@ -276,3 +276,35 @@ workflow = {
 out = ROOT / "ai-news-collector.json"
 out.write_text(json.dumps(workflow, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
 print("wrote", out)
+
+# ───────── 메일 시험용 워크플로우 ─────────
+# 저장된 글로 메일만 보낸다. 직접 실행만 있고 tester 에게만 가므로, 켜 둔 본 워크플로우와 따로 써도 서로 영향이 없다
+base = "={{ $('시험 설정').first().json['Supabase주소'] }}/rest/v1"
+answer = {"response": {"response": {"fullResponse": True}}}
+send = gmail("메일 보내기", [960, 0])
+del send["onError"]  # 시험이므로 실패하면 그 자리에서 멈춰 이유를 보여준다
+test = {
+    "name": "데일리 AI 뉴스 큐레이션 - 메일 시험 PoC",
+    "nodes": [
+        node("직접 실행", "manualTrigger", 1, [0, 0], {}),
+        # 날짜: 2026-12-23 처럼 적으면 그날 글로, 비워 두면 가장 최근 글로 보낸다
+        node("시험 설정", "set", 3.4, [192, 0], {
+            "assignments": {"assignments": [{"id": str(uuid.uuid5(NS, "시험" + k)), "name": k, "type": "string", "value": v}
+                                            for k, v in (("날짜", ""), ("Supabase주소", SUPABASE_URL), ("사이트주소", SITE_URL))]},
+            "options": {},
+        }),
+        supabase("저장된 글 읽기", [384, 0], base + "/cards?select=*&published=is.true&order=date.desc,page.asc&limit=20{{ $json['날짜'] ? '&date=eq.' + $json['날짜'].trim() : '' }}",
+                 {}, {}, answer, method="GET"),
+        supabase("받는 사람", [576, 0], base + "/subscribers?select=email&tester=is.true&order=email&limit=20", {}, {}, answer, method="GET"),
+        code("메일 쓰기", "20_mail_test.js", [768, 0]),
+        send,
+    ],
+    "connections": {"직접 실행": link("시험 설정"), "시험 설정": link("저장된 글 읽기"), "저장된 글 읽기": link("받는 사람"),
+                    "받는 사람": link("메일 쓰기"), "메일 쓰기": link("메일 보내기")},
+    "settings": {"executionOrder": "v1", "timezone": "Asia/Seoul"},
+    "active": False,
+    "pinData": {},
+}
+out = ROOT / "mail-test.json"
+out.write_text(json.dumps(test, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+print("wrote", out)
