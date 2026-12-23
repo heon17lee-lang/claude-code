@@ -12,8 +12,6 @@ ROOT = Path(__file__).resolve().parent
 NS = uuid.UUID("6f0d7c1e-3a52-4f0a-9c55-2b7f1d1a9e10")
 # 결과 페이지 주소의 끝부분. 주소를 아는 사람만 열 수 있도록 짐작하기 어려운 값을 붙여 둔다.
 PAGE_PATH = "ai-news-7k2qx9mfd4"
-# 카드 문구를 쓰는 모델 (이미지 모델이 아니라 글 모델)
-TEXT_MODEL = "gemini-3.8-flash"
 
 
 def node(name, type_, version, pos, params, **extra):
@@ -80,24 +78,30 @@ nodes = [
     code("카드 문구 요청", "05_request.js", [1440, 120]),
     node("AI 카드 문구 작성", "httpRequest", 4.2, [1680, 120], {
         "method": "POST",
-        "url": f"https://generativelanguage.googleapis.com/v1beta/models/{TEXT_MODEL}:generateContent",
+        "url": "=https://generativelanguage.googleapis.com/v1beta/models/{{ $json.model }}:generateContent",
         "authentication": "predefinedCredentialType",
         "nodeCredentialType": "googlePalmApi",
         "sendBody": True,
         "specifyBody": "json",
         "jsonBody": "={{ JSON.stringify($json.body) }}",
-        "options": {"timeout": 180000},
-    }, retryOnFail=True, maxTries=3, waitBetweenTries=5000, onError="continueRegularOutput"),
-    node("기본 프롬프트", "set", 3.4, [1920, 120], {
+        # timeout: 답 한 번을 기다리는 최대 시간(밀리초), 3분. 실패하면 [AI 답 확인]이 다시 묻게 한다
+        "options": {"timeout": 180000, "response": {"response": {"fullResponse": True, "neverError": True}}},
+    }, onError="continueRegularOutput"),
+    code("AI 답 확인", "06_answer.js", [1920, 120]),
+    node("다시 물어야 하면", "if", 2.2, [2160, 120], condition("={{ $json.retry }}", "boolean", "true")),
+    node("잠시 기다리기", "wait", 1.1, [1920, 300], {"amount": "={{ $json.wait }}", "unit": "seconds"},
+         webhookId=str(uuid.uuid5(NS, "잠시 기다리기"))),
+    node("기본 프롬프트", "set", 3.4, [2400, 40], {
         "assignments": {"assignments": [
             {"id": str(uuid.uuid5(NS, k)), "name": k, "type": "string", "value": read(f"prompts/{f}.txt")} for k, f in (("표지", "cover"), ("뉴스", "news"))
         ]},
+        "includeOtherFields": True,
         "options": {},
     }),
-    code("카드 프롬프트 6장", "06_cards.js", [2160, 120]),
+    code("카드 프롬프트 6장", "07_cards.js", [2640, 40]),
     # 완성되면(true) 이미지 생성 단계로, 실패하면(false) 알림으로. 이미지 생성은 true 쪽에 이어 붙인다
-    node("프롬프트가 완성되면", "if", 2.2, [2400, 120], condition("={{ !$json.error }}", "boolean", "true")),
-    node("프롬프트 실패 알림", "stopAndError", 1, [2640, 220], {"errorMessage": "=카드 프롬프트 실패: {{ $json.error }}"}),
+    node("프롬프트가 완성되면", "if", 2.2, [2880, 40], condition("={{ !$json.error }}", "boolean", "true")),
+    node("프롬프트 실패 알림", "stopAndError", 1, [3120, 140], {"errorMessage": "=카드 프롬프트 실패: {{ $json.error }}"}),
     # 수집 이상 알림
     node("수집 이상 확인", "filter", 2.2, [960, 360], condition("={{ $json.alert }}", "boolean", "true")),
     node("이상 알림", "stopAndError", 1, [1200, 360],
@@ -123,7 +127,10 @@ workflow = {
         "결과 페이지 만들기": link("페이지 보내기"),
         "핵심 5건": link("카드 문구 요청"),
         "카드 문구 요청": link("AI 카드 문구 작성"),
-        "AI 카드 문구 작성": link("기본 프롬프트"),
+        "AI 카드 문구 작성": link("AI 답 확인"),
+        "AI 답 확인": link("다시 물어야 하면"),
+        "다시 물어야 하면": {"main": [[{"node": "잠시 기다리기", "type": "main", "index": 0}], [{"node": "기본 프롬프트", "type": "main", "index": 0}]]},
+        "잠시 기다리기": link("AI 카드 문구 작성"),
         "기본 프롬프트": link("카드 프롬프트 6장"),
         "카드 프롬프트 6장": link("프롬프트가 완성되면"),
         "프롬프트가 완성되면": {"main": [[], [{"node": "프롬프트 실패 알림", "type": "main", "index": 0}]]},

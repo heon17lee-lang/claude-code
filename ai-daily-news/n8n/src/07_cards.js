@@ -2,7 +2,6 @@
 // 출력: 카드 1장당 1줄. 다음 단계(이미지 생성)는 이 줄의 prompt 를 그대로 보내면 된다.
 //#include _page.js
 const base = $input.first().json;
-const reply = $('AI 카드 문구 작성').first().json;
 const stories = $('핵심 5건').all().map((i) => i.json);
 const store = $getWorkflowStaticData('global');
 const date = stories[0].date;
@@ -10,18 +9,8 @@ const date = stories[0].date;
 const fail = (message) => { throw new Error(message); };
 
 function build() {
-// ───────── AI 답 읽기 ─────────
-if (reply.error) {
-  const why = String(reply.error.description || reply.error.message || reply.error).replace(/key=[^&\s"]+/g, 'key=***');
-  if (/credentials not found|does not have any credentials/i.test(why)) fail('"AI 카드 문구 작성" 노드에 Gemini API 키가 연결되지 않음');
-  fail(`Gemini 호출 오류 (${((why.match(/"message\W+([^"\\]+)/) || [])[1] || why).slice(0, 200)})`);
-}
-const answer = (reply.candidates || [])[0] || {};
-const raw = ((answer.content || {}).parts || []).filter((p) => !p.thought).map((p) => p.text || '').join('');
-let written = [];
-try { written = JSON.parse(raw).cards || []; } catch (e) { fail(`AI 답을 읽지 못함 (${answer.finishReason || (reply.promptFeedback || {}).blockReason || '빈 답'})`); }
-const byId = Object.fromEntries(written.map((c) => [c.id, c]));
-if (stories.some((s, i) => !byId[i + 1] || !Array.isArray(byId[i + 1].info) || byId[i + 1].info.length !== 3)) fail('AI 답에 빠진 카드가 있음');
+if (base.error) fail(base.error);
+const byId = Object.fromEntries(base.cards.map((c) => [c.id, c]));
 
 // ───────── 확인이 필요한 곳 찾기 ─────────
 // AI가 쓴 숫자가 자료에 있는지 맞춰 본다. 단위를 바꿔 쓴 경우(1억 5,000만 → 1.5억)도 걸리므로, 막지는 않고 표시만 한다.

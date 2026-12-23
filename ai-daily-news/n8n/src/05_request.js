@@ -1,4 +1,7 @@
 // [카드 문구 요청] 핵심 기사를 AI(Gemini)에 보낼 요청으로 만든다. 하루 한 번, 5건을 한꺼번에 묻는다.
+// 앞의 모델을 먼저 쓰고, 혼잡하면 번갈아 쓴다 (이미지 모델이 아니라 글 모델).
+const MODELS = ['gemini-3.8-flash', 'gemini-3.7-flash'];
+
 const stories = $input.all().map((i) => i.json);
 const today = new Date(Date.now() + 9 * 3600000).toISOString().slice(0, 10);
 if (!stories.length || stories[0].date !== today) return []; // 지난 날짜를 열어 본 것이면 여기서 끝낸다
@@ -51,7 +54,7 @@ const material = stories.map((s, i) => ({
   articles: s.sources.map((a) => ({ title: a.title, summary: a.summary })),
 }));
 
-return [{ json: { body: {
+return [{ json: { model: MODELS[0], models: MODELS, body: {
   systemInstruction: { parts: [{ text: GUIDE }] },
   contents: [{ role: 'user', parts: [{ text: `기사 ${stories.length}건:\n${JSON.stringify(material, null, 1)}` }] }],
   generationConfig: { responseFormat: { text: { mimeType: 'APPLICATION_JSON', schema } } },
