@@ -18,7 +18,7 @@ SITE_URL = "https://heon17lee-lang.github.io/daily-ai-brief/"  # 메일의 링�
 TEXT_KEY = {"googlePalmApi": "Google Gemini 90일 무료(9/20~)"}
 IMAGE_KEY = {"googlePalmApi": "Gemini 이미지용"}
 MAIL_KEY = {"gmailOAuth2": "Gmail(7/14)"}
-SUPABASE_KEY = {"supabaseApi": "Supabase account"}
+SUPABASE_KEY = {"supabaseApi": "Daily AI Supabase"}
 SUPABASE_URL = "https://ndtqpsvxltlhwoliaosw.supabase.co"
 
 
@@ -215,7 +215,7 @@ def link(*targets):
 
 
 workflow = {
-    "name": "AI 뉴스 수집·선정",
+    "name": "데일리 AI 뉴스 큐레이션 - 뉴스 수집·선정 PoC",
     "nodes": nodes,
     "connections": {
         "평일 09:00": link("쉬는 날 확인"),
