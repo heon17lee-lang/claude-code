@@ -12,6 +12,8 @@ ROOT = Path(__file__).resolve().parent
 NS = uuid.UUID("6f0d7c1e-3a52-4f0a-9c55-2b7f1d1a9e10")
 # 결과 페이지 주소의 끝부분. 주소를 아는 사람만 열 수 있도록 짐작하기 어려운 값을 붙여 둔다.
 PAGE_PATH = "ai-news-7k2qx9mfd4"
+# 사이트의 글과 이미지를 넣을 Supabase 프로젝트 주소. 비워 두면 올리지 않는다. 비밀 키는 여기 적지 않고 n8n 자격증명(Supabase API)에 넣는다
+SUPABASE_URL = ""
 
 
 def node(name, type_, version, pos, params, **extra):
@@ -27,6 +29,15 @@ def code(name, file, pos, **extra):
     js = re.sub(r"^//#include (\S+)\n", lambda m: read(f"src/{m[1]}"), read(f"src/{file}"), flags=re.M)
     # n8n 의 코드 실행기가 제때 응답하지 않으면(Task request timed out) 실행 전체가 멈춘다. 그때 스스로 다시 해 본다
     return node(name, "code", 2, pos, {"jsCode": js}, retryOnFail=True, maxTries=3, waitBetweenTries=2000, **extra)
+
+
+def supabase(name, pos, url, headers, body, options):
+    return node(name, "httpRequest", 4.2, pos, {
+        "method": "POST", "url": "=" + url.removeprefix("="),
+        "authentication": "predefinedCredentialType", "nodeCredentialType": "supabaseApi",
+        "sendHeaders": True, "headerParameters": {"parameters": [{"name": k, "value": v} for k, v in headers.items()]},
+        "sendBody": True, **body, "options": {"timeout": 60000, **options},
+    }, retryOnFail=True, maxTries=3, waitBetweenTries=5000)
 
 
 def condition(left, type_, operation, right=None):
@@ -89,8 +100,8 @@ nodes = [
         "sendBody": True,
         "specifyBody": "json",
         "jsonBody": "={{ JSON.stringify($json.body) }}",
-        # timeout: 답 한 번을 기다리는 최대 시간(밀리초), 60초. 넘으면 [AI 답 확인]이 다시 묻게 한다
-        "options": {"timeout": 60000, "response": {"response": {"fullResponse": True, "neverError": True}}},
+        # timeout: 답 한 번을 기다리는 최대 시간(밀리초), 90초. 넘으면 [AI 답 확인]이 다시 묻게 한다
+        "options": {"timeout": 90000, "response": {"response": {"fullResponse": True, "neverError": True}}},
     }, onError="continueRegularOutput"),
     code("AI 답 확인", "06_answer.js", [2400, 120]),
     node("다시 물어야 하면", "if", 2.2, [2640, 120], condition("={{ $json.retry }}", "boolean", "true")),
@@ -140,7 +151,21 @@ nodes = [
          webhookId=str(uuid.uuid5(NS, "이미지 잠시 기다리기"))),
     code("카드 모으기", "10_collect.js", [5280, 40]),
     code("카드뉴스 완성", "11_finish.js", [5520, 40]),
-    # 모두 나오면(true) 다음 단계(저장·메일)로, 실패한 그림이 있으면(false) 알림으로
+    # 사이트에 올리기: 이미지는 Supabase 보관함에, 글은 cards 표에 넣는다. 올리지 못하면 3번까지 다시 해 보고, 그래도 안 되면 그 노드에서 멈춰 이유를 보여준다
+    # 아래쪽 분기(그림 실패 알림)가 실행을 멈출 수 있으므로, 먼저 실행되도록 더 위에 둔다
+    node("Supabase 설정", "set", 3.4, [5760, -160], {
+        "assignments": {"assignments": [{"id": str(uuid.uuid5(NS, "Supabase주소")), "name": "Supabase주소", "type": "string", "value": SUPABASE_URL}]},
+        "options": {},
+    }, executeOnce=True),
+    code("올릴 이미지", "12_upload.js", [6000, -160]),
+    supabase("이미지 올리기", [6240, -160], "={{ $json.base }}/storage/v1/object/cards/{{ $json.path }}",
+             {"x-upsert": "true", "cache-control": "max-age=31536000"},
+             {"contentType": "binaryData", "inputDataFieldName": "file"}, {"batching": {"batch": {"batchSize": 4, "batchInterval": 300}}}),
+    code("올릴 글", "13_rows.js", [6480, -160]),
+    supabase("글 올리기", [6720, -160], "={{ $json.base }}/rest/v1/cards?on_conflict=date,page&select=date,page,title,published",
+             {"Prefer": "resolution=merge-duplicates,return=representation"},
+             {"specifyBody": "json", "jsonBody": "={{ JSON.stringify($json.rows) }}"}, {}),
+    # 모두 나오면(true) 다음 단계(메일)로, 실패한 그림이 있으면(false) 알림으로
     node("그림이 모두 나왔으면", "if", 2.2, [5760, 40], condition("={{ $json.ok }}", "boolean", "true")),
     node("그림 실패 알림", "stopAndError", 1, [6000, 160],
          {"errorMessage": "=AI 그림 실패: {{ $input.all().map(i => i.json.page + '번 카드 - ' + i.json.why).join(' / ') }}. 카드 6장은 기본 그림을 넣어 완성됨"},
@@ -192,7 +217,11 @@ workflow = {
         "더 그릴 그림이 있으면": {"main": [[{"node": "다음 그림까지 기다리기", "type": "main", "index": 0}], [{"node": "카드 모으기", "type": "main", "index": 0}]]},
         "카드 모으기": link("카드뉴스 완성"),
         "다음 그림까지 기다리기": link("이미지 만들기"),
-        "카드뉴스 완성": link("그림이 모두 나왔으면"),
+        "카드뉴스 완성": link("Supabase 설정", "그림이 모두 나왔으면"),
+        "Supabase 설정": link("올릴 이미지"),
+        "올릴 이미지": link("이미지 올리기"),
+        "이미지 올리기": link("올릴 글"),
+        "올릴 글": link("글 올리기"),
         "그림이 모두 나왔으면": {"main": [[], [{"node": "그림 실패 알림", "type": "main", "index": 0}]]},
         "수집 이상 확인": link("이상 알림"),
     },

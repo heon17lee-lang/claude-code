@@ -9,6 +9,10 @@ function cardsPage(date, cards, { info, hint, picture = () => '' }) {
 .facts{display:flex;flex-wrap:wrap;gap:4px 22px;margin-top:10px;font-size:14px;color:var(--sub)}
 .facts b{color:var(--ink)}
 .foot{color:var(--sub);font-size:14px}
+.back{margin:14px 0 0;padding:14px 18px;border-radius:8px;background:var(--tint);font-size:15px}
+.back dt{font-weight:700}
+.back dd{margin:0 0 8px}
+.back dd:last-child{margin:0}
 details{margin-top:14px}
 summary{cursor:pointer;color:var(--sub);font-size:14px}
 textarea{display:block;width:100%;height:220px;margin:10px 0;padding:12px 14px;border:1px solid var(--line);border-radius:8px;background:var(--tint);color:var(--ink);font-family:inherit;font-size:14px;line-height:1.6;resize:vertical}
@@ -22,6 +26,7 @@ textarea{display:block;width:100%;height:220px;margin:10px 0;padding:12px 14px;b
     return `<section class="card${src ? ' done' : ''}">${src ? `<div><img src="${src}" alt="${c.page}번 카드. ${esc(c.title)}"></div>` : ''}
 <div><h2><span>${c.page}</span>${esc(c.title)}</h2>${c.why ? `<p class="warn"><b>AI 그림 없음</b> ${esc(c.why)}. 기본 그림을 넣었습니다.</p>` : ''}${c.skipped ? '<p class="foot">이미지 설정의 그림그릴카드에 없어, AI 그림 대신 기본 그림을 넣었습니다.</p>' : ''}${c.check ? `<p class="warn"><b>확인 필요</b> ${esc(c.check)}</p>` : ''}
 ${text ? `<div class="facts">${text.info.map((x) => `<span><b>${esc(x.value)}</b> ${esc(x.label)}</span>`).join('')}</div><p>${esc(text.body)}</p><p class="foot">※ ${esc(text.footnote)}</p>` : ''}
+${c.detail ? `<dl class="back">${[['무슨 일인가요', c.detail.what], ['왜 눈여겨볼까요', c.detail.why], ['업무에 참고할 점', c.detail.tip], ...c.detail.terms.map((t) => [t.term, t.meaning])].filter((x) => x[1]).map(([k, v]) => `<dt>${esc(k)}</dt><dd>${esc(v)}</dd>`).join('')}</dl>` : ''}
 ${/^https?:/.test(c.link || '') ? `<p><a href="${esc(c.link)}" target="_blank" rel="noopener">원문 보기</a></p>` : ''}${c.cost ? `<p class="foot">${c.look ? `표현 방식 ${esc(c.look)} · ` : ''}그림 비용 약 $${c.cost.toFixed(3)}</p>` : ''}
 ${c.prompt ? `<details><summary>그림 프롬프트</summary><textarea id="p${c.page}" readonly aria-label="${c.page}번 그림 프롬프트">${esc(c.prompt)}</textarea><button class="do" type="button" data-for="p${c.page}">프롬프트 복사</button></details>` : ''}</div></section>`;
   };

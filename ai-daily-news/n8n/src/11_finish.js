@@ -1,13 +1,13 @@
 // [카드뉴스 완성] 오늘의 사이트와 담당자 확인용 페이지를 만든다. Binary 탭의 첫 줄에 들어 있다.
 //   site  : 구독자가 볼 사이트 (홈, 메일 본문, 카드 뷰어, 지난 브리프)
 //   check : 담당자만 볼 페이지 (확인할 곳, 표현 방식, 비용, 그림 프롬프트)
-//   image : 카드 이미지 2048 원본 (줄마다 1장)
+//   image : 카드 이미지 2048 원본 (줄마다 1장). web, thumb 는 사이트에 올릴 크기
 const KEEP = 21; // 지난 브리프에 남길 호 수 (평일 약 한 달). 표지와 제목, 요약만 남기고 카드 이미지는 오늘 것만 넣는다
 //#include _page.js
 //#include _cards_page.js
 //#include _site.js
 const items = $input.all(), written = $('카드 내용 6장').all().map((i) => i.json), store = $getWorkflowStaticData('global');
-const made = items.map(({ json }, k) => ({ ...json, prompt: written[k].prompt, card: written[k].card })), { date } = made[0];
+const made = items.map(({ json }, k) => ({ ...json, prompt: written[k].prompt, card: written[k].card, detail: written[k].detail })), { date } = made[0];
 const shots = {};
 for (let run = 0; run <= $('진행 상황만 넘기기').last().json.run; run++) for (const m of $('카드 그리기').all(0, run)[0].json.made) shots[m.page] = m;
 
@@ -29,4 +29,4 @@ const check = cardsPage(date, made, {
 store.issues = issues;
 store.cards = { date, html, check, done: true };
 const file = (text, fileName) => ({ data: Buffer.from(text, 'utf8').toString('base64'), mimeType: 'text/html', fileExtension: 'html', fileName });
-return items.map((item, k) => ({ json: item.json, binary: { ...(k === 0 ? { site: file(html, `daily-ai-brief-${date}.html`), check: file(check, `check-${date}.html`) } : {}), image: item.binary.image } }));
+return items.map((item, k) => ({ json: item.json, binary: { ...(k === 0 ? { site: file(html, `daily-ai-brief-${date}.html`), check: file(check, `check-${date}.html`) } : {}), ...item.binary } }));

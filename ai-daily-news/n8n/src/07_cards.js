@@ -17,17 +17,20 @@ const byId = Object.fromEntries(base.cards.map((c) => [c.id, c]));
 // ───────── 확인이 필요한 곳 찾기 ─────────
 // AI가 쓴 숫자가 자료에 있는지 맞춰 본다. 단위를 바꿔 쓴 경우(1억 5,000만 → 1.5억)도 걸리므로, 막지는 않고 표시만 한다.
 const digits = (s) => (String(s).replace(/(\d),(?=\d{3})/g, '$1').replace(/분의 ?1(?!\d)/g, '분의').match(/\d+(?:\.\d+)?/g) || []);
-function check(card, story) {
-  const known = new Set(digits([story.title, story.summary, story.note, ...story.sources.flatMap((a) => [a.title, a.summary])].join(' ')));
-  const used = digits([card.title, card.body, card.footnote, ...(card.uses || []), ...card.info.flatMap((x) => [x.value, x.label])].join(' '));
+function check(card, story, source) {
+  const known = new Set(digits(source));
+  const used = digits([card.title, card.body, card.footnote, ...(card.uses || []), card.what, card.why, card.tip, ...card.info.flatMap((x) => [x.value, x.label])].join(' '));
   const out = [...new Set(used.filter((n) => !known.has(n)))].map((n) => `자료에 없는 숫자 ${n}`);
   const plain = (s) => String(s).replace(/\([^)]*\)/g, '').replace(/[^0-9A-Za-z가-힣]/g, '').toLowerCase();
   const pairs = (s) => new Set([...plain(s)].slice(1).map((c, i) => plain(s)[i] + c));
   const mine = pairs(card.title);
   const alike = (t) => { const o = pairs(t); return (2 * [...mine].filter((x) => o.has(x)).length) / (mine.size + o.size || 1); };
   if (story.sources.some((a) => alike(a.title) >= 0.75)) out.push('제목이 원문 제목과 거의 같음');
+  for (const line of card.copied || []) out.push(`자료와 같은 문장 "${line}"`);
+  if (!card.what || !card.why || !card.tip) out.push('뒷면 해설에 빈 곳이 있음');
   if (card.title.length > 38) out.push(`제목이 김 (${card.title.length}자)`);
   if (card.body.length > 150) out.push(`본문이 김 (${card.body.length}자)`);
+  for (const [k, name, most] of [['what', '무슨 일인가요', 240], ['why', '왜 눈여겨볼까요', 180], ['tip', '업무에 참고할 점', 150]]) if (String(card[k] || '').length > most) out.push(`해설 '${name}'가 김 (${card[k].length}자)`);
   return out;
 }
 
@@ -47,12 +50,12 @@ function facts(card) {
 }
 
 // ───────── 카드에 들어갈 내용과 그림 프롬프트 ─────────
-const looks = $('카드 문구 요청').first().json.looks;
+const { looks, sources } = $('카드 문구 요청').first().json;
 const look = (k) => ({ 표현이름: looks[k].name, 표현: looks[k].how, 구도: looks[k].view });
 // 그림 자리는 보통 가로로 길어 위아래가 잘린다. 정보 칸이 없는 카드는 자리가 높아 거의 잘리지 않는다
 const ROOM = { low: '위와 아래는 잘려 나가므로 각각 화면 높이의 15%는 배경만 남겨줘.', high: '양쪽 끝은 조금 잘려 나가므로 각각 화면 너비의 6%는 배경만 남겨줘.' };
 const fill = (template, values) => String(template).replace(/\{([가-힣]+)\}/g, (all, k) => (k in values ? values[k] : all)).trim();
-const two = (n) => String(n).padStart(2, '0');
+const two = (n) => String(n).padStart(2, '0'), line = (s) => String(s || '').replace(/\s+/g, ' ').trim();
 const day = new Date(Date.parse(date)).getUTCDay();
 const dots = date.replace(/-/g, '.');
 const total = stories.length + 1;
@@ -74,11 +77,13 @@ const cards = [{
   const c = byId[k + 1], color = accent(c.accent_color), note = c.footnote.replace(/^※\s*/, ''), info = facts(c);
   return {
     title: c.title,
-    check: check({ ...c, info: info.list }, s),
+    check: check({ ...c, info: info.list }, s, sources[k]),
     look: looks[k + 1].name,
     prompt: fill(base.그림, { ...look(k + 1), 여백: info.list.length ? ROOM.low : ROOM.high, 장면: [].concat(c.scene).join('\n'), 스타일: c.category === 'AI SCIENCE' ? '과학 전문 저널' : '비즈니스·테크 매거진', 포인트색: color, 색상값: ACCENT[color] }),
     draw: { ...frame(k + 2), kind: 'news', accent: ACCENT[color], pill: `${two(k + 1)} / ${c.category}`, title: c.title, highlight: c.title.includes(c.highlight) ? c.highlight : c.title.split(',')[0], info_type: info.type, info: info.list, body: c.body, note, source: upper([...curators(s), c.source]) },
     card: { info: info.list, body: c.body, footnote: note },
+    // 카드 뒷면에 넣을 해설
+    detail: { what: line(c.what), why: line(c.why), tip: line(c.tip), terms: (Array.isArray(c.terms) ? c.terms : []).filter((t) => t && t.term && t.meaning).map((t) => ({ term: line(t.term), meaning: line(t.meaning) })) },
     category: c.category,
     uses: (Array.isArray(c.uses) ? c.uses : []).filter((x) => String(x).trim()),
     source: c.source,
