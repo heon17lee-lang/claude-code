@@ -1,5 +1,5 @@
 // [저장본 확인] 결과 페이지 주소를 열었을 때, 저장해 둔 페이지를 바로 보여줄지 새로 모을지 정한다.
-//   주소 그대로        → 마지막으로 모은 결과 (아침 자동 실행분). 저장본이 없으면 새로 모은다.
+//   주소 그대로        → 마지막으로 모은 결과 (아침 자동 실행분). 저장본이 없거나, 평일 9시 20분이 지났는데 오늘 것이 없으면 새로 모은다.
 //   주소?refresh=1     → 지금 새로 모으고 카드 프롬프트도 다시 만든다. 단, 5분 안에 모은 것이 있으면 그것을 보여준다.
 //   주소?date=날짜     → 그 날짜 기준으로 다시 모은다. 카드 프롬프트는 만들지 않는다.
 //   주소?view=cards    → 마지막으로 만든 카드 프롬프트
@@ -21,5 +21,8 @@ let date = String(query.date || '');
 if (!/^\d{4}-\d{2}-\d{2}$/.test(date) || isNaN(Date.parse(date)) || date >= today) date = '';
 
 const recent = page && Date.now() - page.at < 5 * 60000;
-const useSaved = Boolean(page && !date && (!query.refresh || recent));
+const now = nowKst();
+const weekend = [0, 6].includes(new Date(Date.parse(today)).getUTCDay());
+const missed = page && !weekend && now.slice(11, 16) >= '09:20' && new Date(page.at + 9 * 3600000).toISOString().slice(0, 10) < today;
+const useSaved = Boolean(page && !date && !missed && (!query.refresh || recent));
 return [{ json: useSaved ? { use_saved: true, html: page.html } : { use_saved: false, date } }];

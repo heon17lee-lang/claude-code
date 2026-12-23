@@ -54,8 +54,8 @@ const material = stories.map((s, i) => ({
   articles: s.sources.map((a) => ({ title: a.title, summary: a.summary })),
 }));
 
-return [{ json: { model: MODELS[0], models: MODELS, body: {
+return [{ json: { model: MODELS[0], models: MODELS, started: Date.now(), body: {
   systemInstruction: { parts: [{ text: GUIDE }] },
   contents: [{ role: 'user', parts: [{ text: `기사 ${stories.length}건:\n${JSON.stringify(material, null, 1)}` }] }],
-  generationConfig: { responseFormat: { text: { mimeType: 'APPLICATION_JSON', schema } } },
+  generationConfig: { thinkingConfig: { thinkingLevel: 'LOW' }, responseFormat: { text: { mimeType: 'APPLICATION_JSON', schema } } },
 } } }];

@@ -4,6 +4,10 @@
 // 결과 페이지에서 날짜를 골라 열면 그 날짜, 아니면 오늘(한국 시간) 기준으로 모은다.
 const asked = $input.first().json.date || '';
 
+// 자동 실행인데 시간대가 한국이 아니면 9시가 엉뚱한 시각이 된다. n8n 화면에서 파일을 가져오면 시간대 설정이 빠지므로 여기서 확인한다.
+const zone = String($input.first().json.Timezone || '');
+if (zone && !zone.includes('Asia/Seoul')) throw new Error(`시간대가 한국이 아닙니다(${zone.split(' ')[0]}). 워크플로우 오른쪽 위 ⋯ > Settings > Timezone 을 Asia/Seoul 로 바꾸고 저장하세요.`);
+
 const DAY = 86400000;
 const fmt = (ms) => new Date(ms).toISOString().slice(0, 10);
 const today = asked || fmt(Date.now() + 9 * 3600000); // 한국 시간 기준 날짜

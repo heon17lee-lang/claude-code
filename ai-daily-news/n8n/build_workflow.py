@@ -84,8 +84,8 @@ nodes = [
         "sendBody": True,
         "specifyBody": "json",
         "jsonBody": "={{ JSON.stringify($json.body) }}",
-        # timeout: 답 한 번을 기다리는 최대 시간(밀리초), 3분. 실패하면 [AI 답 확인]이 다시 묻게 한다
-        "options": {"timeout": 180000, "response": {"response": {"fullResponse": True, "neverError": True}}},
+        # timeout: 답 한 번을 기다리는 최대 시간(밀리초), 90초. 넘으면 [AI 답 확인]이 다시 묻게 한다
+        "options": {"timeout": 90000, "response": {"response": {"fullResponse": True, "neverError": True}}},
     }, onError="continueRegularOutput"),
     code("AI 답 확인", "06_answer.js", [1920, 120]),
     node("다시 물어야 하면", "if", 2.2, [2160, 120], condition("={{ $json.retry }}", "boolean", "true")),
@@ -139,7 +139,9 @@ workflow = {
         "저장본이 있으면": {"main": [[{"node": "페이지 보내기", "type": "main", "index": 0}], [{"node": "수집 대상", "type": "main", "index": 0}]]},
         "수집 이상 확인": link("이상 알림"),
     },
-    "settings": {"executionOrder": "v1", "timezone": "Asia/Seoul"},
+    # 주의: n8n 화면의 Import from File 은 이 설정을 가져오지 않는다. 화면에서 직접 넣어야 한다.
+    # executionTimeout(초): 답이 아주 천천히 흘러오면 노드의 timeout 이 듣지 않으므로, 15분이 넘으면 통째로 끊는다
+    "settings": {"executionOrder": "v1", "timezone": "Asia/Seoul", "executionTimeout": 900},
     "active": False,
     "pinData": {},
 }
