@@ -1,9 +1,10 @@
-"""src/*.js 를 묶어 n8n 에 가져올 워크플로우 파일을 만든다.
+"""src/*.js 와 prompts/*.txt 를 묶어 n8n 에 가져올 워크플로우 파일을 만든다.
 
 사용법: python3 build_workflow.py  →  ai-news-collector.json
-코드를 고칠 때는 src/ 를 고치고 다시 실행한 뒤 n8n 에 다시 가져온다.
+코드는 src/, 카드 기본 프롬프트는 prompts/ 를 고치고 다시 실행한 뒤 n8n 에 다시 가져온다.
 """
 import json
+import re
 import uuid
 from pathlib import Path
 
@@ -11,6 +12,8 @@ ROOT = Path(__file__).resolve().parent
 NS = uuid.UUID("6f0d7c1e-3a52-4f0a-9c55-2b7f1d1a9e10")
 # 결과 페이지 주소의 끝부분. 주소를 아는 사람만 열 수 있도록 짐작하기 어려운 값을 붙여 둔다.
 PAGE_PATH = "ai-news-7k2qx9mfd4"
+# 카드 문구를 쓰는 모델 (이미지 모델이 아니라 글 모델)
+TEXT_MODEL = "gemini-3.8-flash"
 
 
 def node(name, type_, version, pos, params, **extra):
@@ -18,8 +21,13 @@ def node(name, type_, version, pos, params, **extra):
             "typeVersion": version, "position": pos, **extra}
 
 
+def read(path):
+    return (ROOT / path).read_text(encoding="utf-8")
+
+
 def code(name, file, pos, **extra):
-    return node(name, "code", 2, pos, {"jsCode": (ROOT / "src" / file).read_text(encoding="utf-8")}, **extra)
+    js = re.sub(r"^//#include (\S+)\n", lambda m: read(f"src/{m[1]}"), read(f"src/{file}"), flags=re.M)
+    return node(name, "code", 2, pos, {"jsCode": js}, **extra)
 
 
 def condition(left, type_, operation, right=None):
@@ -39,8 +47,8 @@ nodes = [
     code("저장본 확인", "00_open.js", [-240, 420]),
     node("저장본이 있으면", "if", 2.2, [0, 420], condition("={{ $json.use_saved }}", "boolean", "true")),
     # 수집
-    node("평일 08:10", "scheduleTrigger", 1.2, [0, 0],
-         {"rule": {"interval": [{"field": "cronExpression", "expression": "10 8 * * 1-5"}]}}),
+    node("평일 09:00", "scheduleTrigger", 1.2, [0, 0],
+         {"rule": {"interval": [{"field": "cronExpression", "expression": "0 9 * * 1-5"}]}}),
     node("직접 실행", "manualTrigger", 1, [0, 200], {}),
     code("수집 대상", "01_targets.js", [240, 100]),
     node("페이지 받기", "httpRequest", 4.2, [480, 100], {
@@ -57,8 +65,9 @@ nodes = [
     code("기사 추출", "02_extract.js", [720, 100]),
     # 결과가 0건이어도 페이지는 만들어지도록 항상 다음 노드로 넘긴다
     code("중복 통합·점수", "03_merge.js", [960, 0], alwaysOutputData=True),
-    code("결과 페이지 만들기", "04_page.js", [1200, 0]),
-    node("페이지 보내기", "respondToWebhook", 1.1, [1440, 0], {
+    # 분기 1: 웹페이지
+    code("결과 페이지 만들기", "04_page.js", [1200, -100]),
+    node("페이지 보내기", "respondToWebhook", 1.1, [1440, -100], {
         "respondWith": "text",
         "responseBody": "={{ $json.html }}",
         "options": {"responseHeaders": {"entries": [
@@ -66,7 +75,30 @@ nodes = [
             {"name": "Cache-Control", "value": "no-cache"},
         ]}},
     }),
-    node("핵심 5건", "filter", 2.2, [1200, 180], condition("={{ $json.selected === true }}", "boolean", "true")),
+    # 분기 2: 이미지 (지금은 프롬프트까지)
+    node("핵심 5건", "filter", 2.2, [1200, 120], condition("={{ $json.selected === true }}", "boolean", "true")),
+    code("카드 문구 요청", "05_request.js", [1440, 120]),
+    node("AI 카드 문구 작성", "httpRequest", 4.2, [1680, 120], {
+        "method": "POST",
+        "url": f"https://generativelanguage.googleapis.com/v1beta/models/{TEXT_MODEL}:generateContent",
+        "authentication": "predefinedCredentialType",
+        "nodeCredentialType": "googlePalmApi",
+        "sendBody": True,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify($json.body) }}",
+        "options": {"timeout": 180000},
+    }, retryOnFail=True, maxTries=3, waitBetweenTries=5000, onError="continueRegularOutput"),
+    node("기본 프롬프트", "set", 3.4, [1920, 120], {
+        "assignments": {"assignments": [
+            {"id": str(uuid.uuid5(NS, k)), "name": k, "type": "string", "value": read(f"prompts/{f}.txt")} for k, f in (("표지", "cover"), ("뉴스", "news"))
+        ]},
+        "options": {},
+    }),
+    code("카드 프롬프트 6장", "06_cards.js", [2160, 120]),
+    # 완성되면(true) 이미지 생성 단계로, 실패하면(false) 알림으로. 이미지 생성은 true 쪽에 이어 붙인다
+    node("프롬프트가 완성되면", "if", 2.2, [2400, 120], condition("={{ !$json.error }}", "boolean", "true")),
+    node("프롬프트 실패 알림", "stopAndError", 1, [2640, 220], {"errorMessage": "=카드 프롬프트 실패: {{ $json.error }}"}),
+    # 수집 이상 알림
     node("수집 이상 확인", "filter", 2.2, [960, 360], condition("={{ $json.alert }}", "boolean", "true")),
     node("이상 알림", "stopAndError", 1, [1200, 360],
          {"errorMessage": "=수집 이상: {{ $input.all().map(i => i.json.name + ' - ' + i.json.status + ' (' + i.json.message + ')').join(' / ') }}"},
@@ -82,13 +114,19 @@ workflow = {
     "name": "AI 뉴스 수집·선정",
     "nodes": nodes,
     "connections": {
-        "평일 08:10": link("수집 대상"),
+        "평일 09:00": link("수집 대상"),
         "직접 실행": link("수집 대상"),
         "수집 대상": link("페이지 받기"),
         "페이지 받기": link("기사 추출"),
         "기사 추출": link("중복 통합·점수", "수집 이상 확인"),
         "중복 통합·점수": link("결과 페이지 만들기", "핵심 5건"),
         "결과 페이지 만들기": link("페이지 보내기"),
+        "핵심 5건": link("카드 문구 요청"),
+        "카드 문구 요청": link("AI 카드 문구 작성"),
+        "AI 카드 문구 작성": link("기본 프롬프트"),
+        "기본 프롬프트": link("카드 프롬프트 6장"),
+        "카드 프롬프트 6장": link("프롬프트가 완성되면"),
+        "프롬프트가 완성되면": {"main": [[], [{"node": "프롬프트 실패 알림", "type": "main", "index": 0}]]},
         "결과 페이지 열기": link("저장본 확인"),
         "저장본 확인": link("저장본이 있으면"),
         "저장본이 있으면": {"main": [[{"node": "페이지 보내기", "type": "main", "index": 0}], [{"node": "수집 대상", "type": "main", "index": 0}]]},

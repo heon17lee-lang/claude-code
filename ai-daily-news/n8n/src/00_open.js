@@ -1,13 +1,25 @@
 // [저장본 확인] 결과 페이지 주소를 열었을 때, 저장해 둔 페이지를 바로 보여줄지 새로 모을지 정한다.
 //   주소 그대로        → 마지막으로 모은 결과 (아침 자동 실행분). 저장본이 없으면 새로 모은다.
-//   주소?refresh=1     → 지금 새로 모은다. 단, 5분 안에 모은 것이 있으면 그것을 보여준다(사이트에 부담을 주지 않기 위해).
-//   주소?date=날짜     → 그 날짜 기준으로 다시 모은다.
+//   주소?refresh=1     → 지금 새로 모으고 카드 프롬프트도 다시 만든다. 단, 5분 안에 모은 것이 있으면 그것을 보여준다.
+//   주소?date=날짜     → 그 날짜 기준으로 다시 모은다. 카드 프롬프트는 만들지 않는다.
+//   주소?view=cards    → 마지막으로 만든 카드 프롬프트
+//#include _page.js
 const query = $input.first().json.query || {};
-const saved = $getWorkflowStaticData('global').page;
-const today = new Date(Date.now() + 9 * 3600000).toISOString().slice(0, 10);
+const { page, cards, cards_error: failed } = $getWorkflowStaticData('global');
+
+if (query.view === 'cards') {
+  const notice = failed ? `<p class="warn"><b>${esc(label(failed.date))} 프롬프트를 만들지 못했습니다.</b> ${esc(failed.message)}</p>` : '';
+  const html = cards ? cards.html.replace('<!--notice-->', () => notice) : shell('카드 프롬프트', '', `
+<header><div class="wrap"><div><h1>카드 프롬프트</h1></div><nav><a href="?">뉴스 결과</a></nav></div></header>
+<main class="wrap"><h2>아직 만든 프롬프트가 없습니다</h2>${notice}
+<p>평일 아침 9시에 자동으로 만들어집니다. 지금 만들려면 뉴스 결과 페이지에서 "지금 다시 모으기"를 누르고 1분 뒤 이 페이지를 새로고침하세요.</p></main>`);
+  return [{ json: { use_saved: true, html } }];
+}
+
+const today = nowKst().slice(0, 10);
 let date = String(query.date || '');
 if (!/^\d{4}-\d{2}-\d{2}$/.test(date) || isNaN(Date.parse(date)) || date >= today) date = '';
 
-const recent = saved && Date.now() - saved.at < 5 * 60000;
-const useSaved = Boolean(saved && !date && (!query.refresh || recent));
-return [{ json: useSaved ? { use_saved: true, html: saved.html } : { use_saved: false, date } }];
+const recent = page && Date.now() - page.at < 5 * 60000;
+const useSaved = Boolean(page && !date && (!query.refresh || recent));
+return [{ json: useSaved ? { use_saved: true, html: page.html } : { use_saved: false, date } }];
