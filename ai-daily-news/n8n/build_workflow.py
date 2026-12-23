@@ -25,7 +25,8 @@ def read(path):
 
 def code(name, file, pos, **extra):
     js = re.sub(r"^//#include (\S+)\n", lambda m: read(f"src/{m[1]}"), read(f"src/{file}"), flags=re.M)
-    return node(name, "code", 2, pos, {"jsCode": js}, **extra)
+    # n8n 의 코드 실행기가 제때 응답하지 않으면(Task request timed out) 실행 전체가 멈춘다. 그때 스스로 다시 해 본다
+    return node(name, "code", 2, pos, {"jsCode": js}, retryOnFail=True, maxTries=3, waitBetweenTries=2000, **extra)
 
 
 def condition(left, type_, operation, right=None):
@@ -97,7 +98,7 @@ nodes = [
          webhookId=str(uuid.uuid5(NS, "잠시 기다리기"))),
     node("기본 프롬프트", "set", 3.4, [2880, 40], {
         "assignments": {"assignments": [
-            {"id": str(uuid.uuid5(NS, k)), "name": k, "type": "string", "value": read(f"prompts/{f}.txt")} for k, f in (("그림", "picture"),)
+            {"id": str(uuid.uuid5(NS, k)), "name": k, "type": "string", "value": read(f"prompts/{f}.txt")} for k, f in (("그림", "picture"), ("표지", "cover"))
         ]},
         "includeOtherFields": True,
         "options": {},
@@ -106,10 +107,10 @@ nodes = [
     # 완성되면(true) 이미지 생성으로, 실패하면(false) 알림으로
     node("문구가 완성되면", "if", 2.2, [3360, 40], condition("={{ !$json.error }}", "boolean", "true")),
     node("카드 문구 실패 알림", "stopAndError", 1, [3600, 260], {"errorMessage": "=카드 문구 실패: {{ $json.error }}"}),
-    # 이미지 생성: 만들 때마다 요금이 든다 (2K 1장 약 $0.05)
+    # 이미지 생성: 만들 때마다 요금이 든다. 2K 1장에 그림값 약 $0.05 + 모델이 생각한 만큼(생각수준: MINIMAL, MEDIUM, HIGH)
     node("이미지 설정", "set", 3.4, [3600, 40], {
         "assignments": {"assignments": [{"id": str(uuid.uuid5(NS, k)), "name": k, "type": "string", "value": v} for k, v in (
-            ("이미지모델", "gemini-nano-banana-2.1"), ("해상도", "2K"), ("그림그릴카드", "2,3,4,5,6"))]},
+            ("이미지모델", "gemini-nano-banana-2.1"), ("해상도", "2K"), ("생각수준", "MINIMAL"), ("그림그릴카드", "1,2,3,4,5,6"))]},
         "includeOtherFields": True,
         "options": {},
     }),

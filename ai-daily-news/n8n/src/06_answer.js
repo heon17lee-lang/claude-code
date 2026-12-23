@@ -52,7 +52,7 @@ const raw = ((answer.content || {}).parts || []).filter((p) => !p.thought).map((
 let cards;
 try { cards = JSON.parse(raw).cards; } catch (e) { return next(`답을 읽지 못함: ${answer.finishReason || (body.promptFeedback || {}).blockReason || '빈 답'}`, { bad: 1 }); }
 const need = $('핵심 5건').all().map((s, i) => i + 1);
-const good = (c) => c && Array.isArray(c.info) && c.info.length === 3 && ['title', 'body', 'footnote', 'source', 'subject'].every((k) => c[k]);
+const good = (c) => c && Array.isArray(c.info) && c.info.length <= 3 && ['title', 'object', 'body', 'footnote', 'source', 'subject'].every((k) => c[k]);
 if (!Array.isArray(cards) || !need.every((id) => good(cards.find((c) => c.id === id)))) return next('답에 빠진 카드가 있음', { bad: 1 });
 
 return [{ json: { retry: false, tried, log: logged('성공'), model: body.modelVersion || sent.model, cards } }];

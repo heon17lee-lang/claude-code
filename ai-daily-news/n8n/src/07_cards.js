@@ -28,11 +28,29 @@ function check(card, story) {
   if (story.sources.some((a) => alike(a.title) >= 0.75)) out.push('제목이 원문 제목과 거의 같음');
   if (card.title.length > 38) out.push(`제목이 김 (${card.title.length}자)`);
   if (card.body.length > 150) out.push(`본문이 김 (${card.body.length}자)`);
-  card.info.forEach((x) => { if (x.value.length > 14) out.push(`${card.info_type}가 김 (${x.value})`); });
   return out;
 }
 
+// ───────── 그림 아래 정보 칸 ─────────
+// 자리를 채우려고 넣은 말을 걸러 낸다. 쓸 만한 것이 없으면 칸을 없애고 그림을 키운다
+function facts(card) {
+  const plain = (s) => String(s).replace(/[^0-9A-Za-z가-힣]/g, '').toLowerCase();
+  const list = card.info.filter((x) => x.value.trim() && x.label.trim());
+  if (card.info_type === '수치') {
+    // 숫자가 없거나, 제목에 이미 있거나, GPT-6.2 같은 이름이면 뺀다
+    const good = list.filter((x) => /\d/.test(x.value) && !/^[A-Za-z]+[ -]?\d/.test(x.value.trim()) && !plain(card.title).includes(plain(x.value)));
+    if (good.length) return { type: '수치', list: good };
+  }
+  if (card.info_type === '변화' && list.length === 2) return { type: '변화', list };
+  if (card.info_type === '순서' && list.length >= 2) return { type: '순서', list };
+  return { type: '없음', list: [] };
+}
+
 // ───────── 카드에 들어갈 내용과 그림 프롬프트 ─────────
+const looks = $('카드 문구 요청').first().json.looks;
+const look = (k) => ({ 표현이름: looks[k].name, 표현: looks[k].how, 구도: looks[k].view });
+// 그림 자리는 보통 가로로 길어 위아래가 잘린다. 정보 칸이 없는 카드는 자리가 높아 거의 잘리지 않는다
+const ROOM = { low: '위와 아래는 잘려 나가므로 각각 화면 높이의 15%는 배경만 남겨줘.', high: '양쪽 끝은 조금 잘려 나가므로 각각 화면 너비의 6%는 배경만 남겨줘.' };
 const fill = (template, values) => String(template).replace(/\{([가-힣]+)\}/g, (all, k) => (k in values ? values[k] : all)).trim();
 const two = (n) => String(n).padStart(2, '0');
 const day = new Date(Date.parse(date)).getUTCDay();
@@ -49,16 +67,18 @@ const frame = (k) => ({ date: `${dots} ${'SUN MON TUE WED THU FRI SAT'.split(' '
 const cards = [{
   title: `오늘의 주요 AI 뉴스 TOP ${stories.length}`,
   check: [],
-  prompt: '', // 표지는 정해진 양식이라 AI 그림을 쓰지 않는다
+  look: looks[0].name,
+  prompt: fill(base.표지, { ...look(0), 여백: ROOM.low, 사물목록: stories.map((s, k) => `- ${byId[k + 1].object}`).join('\n') }),
   draw: { ...frame(1), kind: 'cover', day: `${dots} (${'일월화수목금토'[day]})`, count: stories.length, subjects: [...new Set(stories.map((s, k) => byId[k + 1].subject.trim()))], source: upper(stories.flatMap(curators)) },
 }, ...stories.map((s, k) => {
-  const c = byId[k + 1], color = accent(c.accent_color), note = c.footnote.replace(/^※\s*/, '');
+  const c = byId[k + 1], color = accent(c.accent_color), note = c.footnote.replace(/^※\s*/, ''), info = facts(c);
   return {
     title: c.title,
-    check: check(c, s),
-    prompt: fill(base.그림, { 장면: [].concat(c.scene).join('\n'), 스타일: c.category === 'AI SCIENCE' ? '과학 전문 저널' : '비즈니스·테크 매거진', 포인트색: color, 색상값: ACCENT[color] }),
-    draw: { ...frame(k + 2), kind: 'news', accent: ACCENT[color], pill: `${two(k + 1)} / ${c.category}`, title: c.title, highlight: c.title.includes(c.highlight) ? c.highlight : c.title.split(',')[0], info: c.info, body: c.body, note, source: upper([...curators(s), c.source]) },
-    card: { info: c.info, body: c.body, footnote: note },
+    check: check({ ...c, info: info.list }, s),
+    look: looks[k + 1].name,
+    prompt: fill(base.그림, { ...look(k + 1), 여백: info.list.length ? ROOM.low : ROOM.high, 장면: [].concat(c.scene).join('\n'), 스타일: c.category === 'AI SCIENCE' ? '과학 전문 저널' : '비즈니스·테크 매거진', 포인트색: color, 색상값: ACCENT[color] }),
+    draw: { ...frame(k + 2), kind: 'news', accent: ACCENT[color], pill: `${two(k + 1)} / ${c.category}`, title: c.title, highlight: c.title.includes(c.highlight) ? c.highlight : c.title.split(',')[0], info_type: info.type, info: info.list, body: c.body, note, source: upper([...curators(s), c.source]) },
+    card: { info: info.list, body: c.body, footnote: note },
     link: s.official_url || s.original_urls[0] || '',
   };
 })].map((c, k) => ({ date, page: k + 1, file_name: `${date}-card-${two(k + 1)}.jpg`, ...c, check: c.check.join(', ') }));

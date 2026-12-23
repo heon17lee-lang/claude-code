@@ -24,9 +24,9 @@ dialog img{display:block;max-width:96vw;max-height:96vh;cursor:zoom-out}
   const section = (c) => {
     const src = picture(c), text = c.card;
     return `<section class="card${src ? ' done' : ''}">${src ? `<div><img src="${src}" alt="${c.page}번 카드. ${esc(c.title)}"></div>` : ''}
-<div><h2><span>${c.page}</span>${esc(c.title)}</h2>${c.why ? `<p class="warn"><b>AI 그림 없음</b> ${esc(c.why)}. 기본 그림을 넣었습니다.</p>` : ''}${c.check ? `<p class="warn"><b>확인 필요</b> ${esc(c.check)}</p>` : ''}
+<div><h2><span>${c.page}</span>${esc(c.title)}</h2>${c.why ? `<p class="warn"><b>AI 그림 없음</b> ${esc(c.why)}. 기본 그림을 넣었습니다.</p>` : ''}${c.skipped ? '<p class="foot">이미지 설정의 그림그릴카드에 없어, AI 그림 대신 기본 그림을 넣었습니다.</p>' : ''}${c.check ? `<p class="warn"><b>확인 필요</b> ${esc(c.check)}</p>` : ''}
 ${text && !src ? `<div class="facts">${text.info.map((x) => `<span><b>${esc(x.value)}</b> ${esc(x.label)}</span>`).join('')}</div><p>${esc(text.body)}</p><p class="foot">※ ${esc(text.footnote)}</p>` : ''}
-${/^https?:/.test(c.link || '') ? `<p><a href="${esc(c.link)}" target="_blank" rel="noopener">원문 보기</a></p>` : ''}${src ? `<p><a class="do" download="${esc(c.file_name)}">이미지 저장</a></p>` : ''}
+${/^https?:/.test(c.link || '') ? `<p><a href="${esc(c.link)}" target="_blank" rel="noopener">원문 보기</a></p>` : ''}${src ? `<p><a class="do" download="${esc(c.file_name)}">이미지 저장</a></p>` : ''}${c.cost ? `<p class="foot">${c.look ? `표현 방식 ${esc(c.look)} · ` : ''}그림 비용 약 $${c.cost.toFixed(3)}</p>` : ''}
 ${c.prompt ? `<details><summary>그림 프롬프트</summary><textarea id="p${c.page}" readonly aria-label="${c.page}번 그림 프롬프트">${esc(c.prompt)}</textarea><button class="do" type="button" data-for="p${c.page}">프롬프트 복사</button></details>` : ''}</div></section>`;
   };
   const wide = cards.some(picture) ? ' wide' : '';

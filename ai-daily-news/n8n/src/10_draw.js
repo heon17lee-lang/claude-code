@@ -25,7 +25,7 @@ for (const c of cards) {
     try { picture = file[0] === 0x89 ? readPng(file) : JPEG.decode(file, { useTArray: true, maxMemoryUsageInMB: 1024 }); } catch (e) { why = `받은 그림을 읽지 못함(${e.message})`; }
   }
   const { cv, cut } = drawCard(c.draw, picture, fonts), full = { width: SIZE, height: SIZE, data: cv.data };
-  made.push({ ...c, why, tries: p.tries || 0, cost: p.cost || 0, check: [c.check, ...cut].filter(Boolean).join(', '), image: jpeg(full, 95), small: jpeg(resize(full, 0, 0, SIZE, SIZE, 1080, 1080), 82) });
+  made.push({ ...c, why, skipped: !pictures[c.page], tries: p.tries || 0, cost: p.cost || 0, check: [c.check, ...cut].filter(Boolean).join(', '), image: jpeg(full, 95), small: jpeg(resize(full, 0, 0, SIZE, SIZE, 1080, 1080), 82) });
 }
 
 const cost = made.reduce((n, c) => n + c.cost, 0), kst = nowKst();
@@ -38,7 +38,7 @@ const page = (key) => cardsPage(date, made, {
 $getWorkflowStaticData('global').cards = { date, html: page('small'), done: true };
 
 return made.map((c, k) => ({
-  json: { date, page: c.page, title: c.title, ok: !c.why, why: c.why, check: c.check, tries: c.tries, cost: Number(c.cost.toFixed(4)), file_name: c.file_name, link: c.link || '' },
+  json: { date, page: c.page, title: c.title, ok: !c.why, why: c.why, check: c.check, look: c.look, tries: c.tries, cost: Number(c.cost.toFixed(4)), thinking: (pictures[c.page] || {}).thinking || 0, file_name: c.file_name, link: c.link || '' },
   binary: {
     image: { data: c.image, mimeType: 'image/jpeg', fileExtension: 'jpg', fileName: c.file_name },
     ...(k === 0 ? { page: { data: Buffer.from(page('image'), 'utf8').toString('base64'), mimeType: 'text/html', fileExtension: 'html', fileName: `cardnews-${date}.html` } } : {}),

@@ -2,7 +2,7 @@
 const cards = $('이미지 설정').all().map((i) => i.json);
 const pick = String(cards[0].그림그릴카드).split(/\D+/).filter(Boolean).map(Number);
 const jobs = cards.filter((c) => c.prompt && pick.includes(c.page));
-if (!jobs.length) throw new Error('"이미지 설정" 노드의 그림그릴카드에 2~6 가운데 하나 이상을 적어 주세요');
+if (!jobs.length) throw new Error('"이미지 설정" 노드의 그림그릴카드에 1~6 가운데 하나 이상을 적어 주세요');
 return jobs.map((c, n) => ({ json: {
   n,
   page: c.page,
@@ -10,6 +10,6 @@ return jobs.map((c, n) => ({ json: {
   started: Date.now(),
   body: {
     contents: [{ role: 'user', parts: [{ text: c.prompt }] }],
-    generationConfig: { responseModalities: ['IMAGE'], imageConfig: { aspectRatio: '21:9', imageSize: c.해상도 } },
+    generationConfig: { responseModalities: ['IMAGE'], thinkingConfig: { thinkingLevel: c.생각수준 }, imageConfig: { aspectRatio: '21:9', imageSize: c.해상도 } },
   },
 } }));
