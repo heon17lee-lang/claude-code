@@ -19,6 +19,11 @@ function check(card, story) {
   const known = new Set(digits([story.title, story.summary, story.note, ...story.sources.flatMap((a) => [a.title, a.summary])].join(' ')));
   const used = digits([card.title, card.body, card.footnote, ...card.info.flatMap((x) => [x.value, x.label])].join(' '));
   const out = [...new Set(used.filter((n) => !known.has(n)))].map((n) => `자료에 없는 숫자 ${n}`);
+  const plain = (s) => String(s).replace(/\([^)]*\)/g, '').replace(/[^0-9A-Za-z가-힣]/g, '').toLowerCase();
+  const pairs = (s) => new Set([...plain(s)].slice(1).map((c, i) => plain(s)[i] + c));
+  const mine = pairs(card.title);
+  const alike = (t) => { const o = pairs(t); return (2 * [...mine].filter((x) => o.has(x)).length) / (mine.size + o.size || 1); };
+  if (story.sources.some((a) => alike(a.title) >= 0.75)) out.push('제목이 원문 제목과 거의 같음');
   if (card.title.length > 38) out.push(`제목이 김 (${card.title.length}자)`);
   if (card.body.length > 150) out.push(`본문이 김 (${card.body.length}자)`);
   card.info.forEach((x) => { if (x.value.length > 14) out.push(`${card.info_type}가 김 (${x.value})`); });

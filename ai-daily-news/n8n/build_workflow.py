@@ -57,15 +57,19 @@ nodes = [
             "batching": {"batch": {"batchSize": 1, "batchInterval": 1000}},
             "redirect": {"redirect": {"followRedirects": False}},
             "response": {"response": {"fullResponse": True, "neverError": True, "responseFormat": "text", "outputPropertyName": "data"}},
-            "timeout": 30000,
+            "timeout": 20000,
         },
-    }, retryOnFail=True, maxTries=3, waitBetweenTries=5000, onError="continueRegularOutput"),
-    code("기사 추출", "02_extract.js", [720, 100]),
+    }, onError="continueRegularOutput"),
+    code("받은 결과 확인", "02_received.js", [720, 100]),
+    node("다시 받을 곳이 있으면", "if", 2.2, [960, 100], condition("={{ $json.retry }}", "boolean", "true")),
+    node("사이트 잠시 기다리기", "wait", 1.1, [720, 300], {"amount": "={{ $json.wait }}", "unit": "seconds"},
+         webhookId=str(uuid.uuid5(NS, "사이트 잠시 기다리기"))),
+    code("기사 추출", "02_extract.js", [1200, 100]),
     # 결과가 0건이어도 페이지는 만들어지도록 항상 다음 노드로 넘긴다
-    code("중복 통합·점수", "03_merge.js", [960, 0], alwaysOutputData=True),
+    code("중복 통합·점수", "03_merge.js", [1440, 0], alwaysOutputData=True),
     # 분기 1: 웹페이지
-    code("결과 페이지 만들기", "04_page.js", [1200, -100]),
-    node("페이지 보내기", "respondToWebhook", 1.1, [1440, -100], {
+    code("결과 페이지 만들기", "04_page.js", [1680, -100]),
+    node("페이지 보내기", "respondToWebhook", 1.1, [1920, -100], {
         "respondWith": "text",
         "responseBody": "={{ $json.html }}",
         "options": {"responseHeaders": {"entries": [
@@ -74,9 +78,9 @@ nodes = [
         ]}},
     }),
     # 분기 2: 이미지 (지금은 프롬프트까지)
-    node("핵심 5건", "filter", 2.2, [1200, 120], condition("={{ $json.selected === true }}", "boolean", "true")),
-    code("카드 문구 요청", "05_request.js", [1440, 120]),
-    node("AI 카드 문구 작성", "httpRequest", 4.2, [1680, 120], {
+    node("핵심 5건", "filter", 2.2, [1680, 120], condition("={{ $json.selected === true }}", "boolean", "true")),
+    code("카드 문구 요청", "05_request.js", [1920, 120]),
+    node("AI 카드 문구 작성", "httpRequest", 4.2, [2160, 120], {
         "method": "POST",
         "url": "=https://generativelanguage.googleapis.com/v1beta/models/{{ $json.model }}:generateContent",
         "authentication": "predefinedCredentialType",
@@ -87,25 +91,25 @@ nodes = [
         # timeout: 답 한 번을 기다리는 최대 시간(밀리초), 60초. 넘으면 [AI 답 확인]이 다시 묻게 한다
         "options": {"timeout": 60000, "response": {"response": {"fullResponse": True, "neverError": True}}},
     }, onError="continueRegularOutput"),
-    code("AI 답 확인", "06_answer.js", [1920, 120]),
-    node("다시 물어야 하면", "if", 2.2, [2160, 120], condition("={{ $json.retry }}", "boolean", "true")),
-    node("잠시 기다리기", "wait", 1.1, [1920, 300], {"amount": "={{ $json.wait }}", "unit": "seconds"},
+    code("AI 답 확인", "06_answer.js", [2400, 120]),
+    node("다시 물어야 하면", "if", 2.2, [2640, 120], condition("={{ $json.retry }}", "boolean", "true")),
+    node("잠시 기다리기", "wait", 1.1, [2400, 300], {"amount": "={{ $json.wait }}", "unit": "seconds"},
          webhookId=str(uuid.uuid5(NS, "잠시 기다리기"))),
-    node("기본 프롬프트", "set", 3.4, [2400, 40], {
+    node("기본 프롬프트", "set", 3.4, [2880, 40], {
         "assignments": {"assignments": [
             {"id": str(uuid.uuid5(NS, k)), "name": k, "type": "string", "value": read(f"prompts/{f}.txt")} for k, f in (("표지", "cover"), ("뉴스", "news"))
         ]},
         "includeOtherFields": True,
         "options": {},
     }),
-    code("카드 프롬프트 6장", "07_cards.js", [2640, 40]),
+    code("카드 프롬프트 6장", "07_cards.js", [3120, 40]),
     # 완성되면(true) 이미지 생성 단계로, 실패하면(false) 알림으로. 이미지 생성은 true 쪽에 이어 붙인다
-    node("프롬프트가 완성되면", "if", 2.2, [2880, 40], condition("={{ !$json.error }}", "boolean", "true")),
-    node("프롬프트 실패 알림", "stopAndError", 1, [3120, 140], {"errorMessage": "=카드 프롬프트 실패: {{ $json.error }}"}),
+    node("프롬프트가 완성되면", "if", 2.2, [3360, 40], condition("={{ !$json.error }}", "boolean", "true")),
+    node("프롬프트 실패 알림", "stopAndError", 1, [3600, 140], {"errorMessage": "=카드 프롬프트 실패: {{ $json.error }}"}),
     # 수집 이상 알림
-    node("수집 이상 확인", "filter", 2.2, [960, 360], condition("={{ $json.alert }}", "boolean", "true")),
-    node("이상 알림", "stopAndError", 1, [1200, 360],
-         {"errorMessage": "=수집 이상: {{ $input.all().map(i => i.json.name + ' - ' + i.json.status + ' (' + i.json.message + ')').join(' / ') }}"},
+    node("수집 이상 확인", "filter", 2.2, [1440, 360], condition("={{ $json.alert }}", "boolean", "true")),
+    node("이상 알림", "stopAndError", 1, [1680, 360],
+         {"errorMessage": "=수집 이상: {{ $input.all().map(i => i.json.name + ' - ' + i.json.status + ' (' + i.json.message + ')').join(' / ') }}. 나머지 사이트 결과는 정상 반영됨"},
          executeOnce=True),
 ]
 
@@ -121,7 +125,10 @@ workflow = {
         "평일 09:00": link("수집 대상"),
         "직접 실행": link("수집 대상"),
         "수집 대상": link("페이지 받기"),
-        "페이지 받기": link("기사 추출"),
+        "페이지 받기": link("받은 결과 확인"),
+        "받은 결과 확인": link("다시 받을 곳이 있으면"),
+        "다시 받을 곳이 있으면": {"main": [[{"node": "사이트 잠시 기다리기", "type": "main", "index": 0}], [{"node": "기사 추출", "type": "main", "index": 0}]]},
+        "사이트 잠시 기다리기": link("페이지 받기"),
         "기사 추출": link("중복 통합·점수", "수집 이상 확인"),
         "중복 통합·점수": link("결과 페이지 만들기", "핵심 5건"),
         "결과 페이지 만들기": link("페이지 보내기"),

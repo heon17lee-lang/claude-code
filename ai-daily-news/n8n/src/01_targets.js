@@ -36,4 +36,5 @@ const targets = [
   { site: 'ailounge', name: 'AI Lounge', region: '해외', url: 'https://ai.lounge.ai/sitemap.xml' },
 ];
 
-return targets.map((t) => ({ json: { ...t, today, dates, from, to } }));
+const by_page = $input.first().json.use_saved === false; // 누군가 결과 페이지를 열어 기다리는 중인지
+return targets.map((t) => ({ json: { ...t, today, dates, from, to, by_page } }));
