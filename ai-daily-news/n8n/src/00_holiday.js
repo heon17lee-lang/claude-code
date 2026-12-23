@@ -38,4 +38,6 @@ if (input.Timezone && holidays.includes(today)) { // Timezone 은 "평일 09:00"
   $getWorkflowStaticData('global').day_off = today; // 결과 페이지를 열었을 때, 오늘 것이 없다고 새로 모으지 않게 한다
   return [];
 }
-return [{ json: { ...input, holidays, calendar } }];
+// auto: 아침 자동 실행이면 true. 메일을 모두에게 보낼지 정한다. 편집 화면에서 "평일 09:00" 을 눌러 시험할 때는 false 다
+const auto = Boolean(input.Timezone) && $execution.mode === 'production';
+return [{ json: { ...input, auto, holidays, calendar } }];

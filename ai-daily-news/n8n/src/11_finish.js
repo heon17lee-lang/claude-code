@@ -5,6 +5,7 @@
 const KEEP = 21; // 지난 브리프에 남길 호 수 (평일 약 한 달). 표지와 제목, 요약만 남기고 카드 이미지는 오늘 것만 넣는다
 //#include _page.js
 //#include _cards_page.js
+//#include _mail.js
 //#include _site.js
 const items = $input.all(), written = $('카드 내용 6장').all().map((i) => i.json), store = $getWorkflowStaticData('global');
 const made = items.map(({ json }, k) => ({ ...json, prompt: written[k].prompt, card: written[k].card, detail: written[k].detail })), { date } = made[0];
@@ -18,7 +19,7 @@ const issues = [today, ...(store.issues || []).filter((d) => d.date !== date)].s
 const html = sitePage({
   date, issues, hero: jpg(shots[2].hero),
   // 1440 크기를 넣는다. 2048 원본 6장을 한 파일에 합치면 그 순간 메모리가 치솟아 n8n 이 꺼질 수 있다
-  cards: written.map((c) => ({ page: c.page, title: c.title, file_name: c.file_name, src: jpg(shots[c.page].small), thumb: jpg(shots[c.page].thumb), ...(c.card ? { highlight: c.draw.highlight, accent: c.draw.accent, category: c.category, info_type: c.draw.info_type, info: c.card.info, body: c.card.body, note: c.card.footnote, uses: c.uses, source: c.source, link: c.link } : {}) })),
+  cards: written.map((c) => ({ page: c.page, title: c.title, file_name: c.file_name, src: jpg(shots[c.page].small), thumb: jpg(shots[c.page].thumb), ...(c.card ? { highlight: c.draw.highlight, accent: c.draw.accent, category: c.category, info_type: c.draw.info_type, info: c.card.info, body: c.card.body, note: c.card.footnote, uses: c.uses, tip: c.detail.tip, source: c.source, link: c.link } : {}) })),
 });
 const cost = made.reduce((n, c) => n + c.cost, 0), kst = nowKst();
 const check = cardsPage(date, made, {

@@ -3,30 +3,7 @@
 //   cards  : [표지, 뉴스...] { page, src(카드 이미지), thumb, file_name, title, highlight, accent, category, info_type, info, body, note, uses, source, link }
 //   issues : 지난 브리프 목록에 넣을 호 { date, thumb, stories: [{ title, body, link }] }
 const jpg = (data) => `data:image/jpeg;base64,${data}`;
-const web = (url) => (/^https?:\/\//i.test(url || '') ? url : '');
 const hash = (page) => `#card-${String(page).padStart(2, '0')}`;
-const lit = (title, highlight, color) => esc(title).replace(esc(highlight || '') || /$^/, (m) => `<span style="color:${color}">${m}</span>`);
-
-// 메일 본문. 사내 웹메일에서도 모양이 유지되도록 표와 인라인 스타일만 쓴다. base 는 카드 뷰어의 주소(사이트 안에서는 비워 둔다)
-function mailBody({ date, cards, hero }, base = '') {
-  const [, top, ...rest] = cards, BLUE = '#2F5FE0', NAVY = '#0E1630', FAINT = '#667089', TINT = '#EEF2FB';
-  const link = (to, text, color, more = '') => `<a href="${esc(to)}"${base || web(to) ? ' target="_blank" rel="noopener"' : ''} style="color:${color};text-decoration:none;font-weight:bold;${more}">${text}</a>`;
-  const table = (inner, more = 'width="100%"') => `<table role="presentation" ${more} cellpadding="0" cellspacing="0" border="0">${inner}</table>`;
-  const arrow = top.info_type !== '수치', gap = arrow ? 28 : 8, cell = Math.floor((688 - gap * (top.info.length - 1)) / (top.info.length || 1));
-  const facts = top.info.map((x, k) => `${k ? `<td width="${gap}" align="center" style="font-size:22px;color:${BLUE};">${arrow ? '›' : ''}</td>` : ''}<td width="${cell}" align="center" style="background:${TINT};padding:14px 8px;border-radius:8px;"><div style="font-size:${arrow ? 21 : 28}px;line-height:1.35;font-weight:bold;color:${NAVY};">${esc(x.value)}</div><div style="font-size:13px;color:#5B667E;padding-top:2px;">${esc(x.label)}</div></td>`).join('');
-  const uses = top.uses.length ? `<td width="28"></td><td width="220" valign="top" style="background:#F4F1FF;padding:16px 18px;border-radius:8px;font-size:14px;line-height:1.7;"><b style="color:#6B48E5;">업무 활용</b><br>${top.uses.map((u) => `· ${esc(u)}`).join('<br>')}</td>` : '';
-  const more = rest.map((c, k) => { const line = k < rest.length - 1 ? `border-bottom:1px solid ${TINT};` : ''; return `<tr><td width="36" style="color:${BLUE};font-weight:bold;padding:12px 0;${line}">${String(k + 2).padStart(2, '0')}</td><td style="padding:12px 0;${line}">${link(base + hash(c.page), esc(c.title), NAVY, 'font-size:16px;')}</td><td align="right" style="padding:12px 0 12px 12px;${line}font-size:12px;color:${FAINT};white-space:nowrap;">${esc(c.category)}</td></tr>`; }).join('');
-  return table(`
-<tr><td style="background:${NAVY};padding:28px 36px 24px;">${table(`<tr><td style="font-size:22px;font-weight:bold;letter-spacing:2px;color:#FFFFFF;">DAILY AI BRIEF</td><td align="right" style="font-size:14px;color:#B9C3D9;">${esc(label(date))}</td></tr>`)}<div style="font-size:15px;color:#C9D3EA;padding-top:12px;">오늘의 핵심 AI 뉴스 <b style="color:#FFFFFF;">${cards.length - 1}건</b></div></td></tr>
-<tr><td style="padding:30px 36px 0;">${table(`<tr><td style="background:${BLUE};color:#FFFFFF;font-size:12px;font-weight:bold;padding:5px 12px;border-radius:12px;">TOP STORY · ${esc(top.category)}</td></tr>`, '')}<div style="font-size:26px;font-weight:bold;line-height:1.4;padding:12px 0 16px;color:${NAVY};">${lit(top.title, top.highlight, BLUE)}</div>${hero ? link(base + hash(top.page), `<img src="${hero}" width="688" alt="${esc(top.title)} 그림 (AI 생성)" style="display:block;width:100%;max-width:688px;height:auto;border:0;border-radius:12px;">`, BLUE) : ''}</td></tr>
-${facts ? `<tr><td style="padding:16px 36px 0;">${table(`<tr>${facts}</tr>`)}</td></tr>` : ''}
-<tr><td style="padding:18px 36px 0;">${table(`<tr><td valign="top" style="font-size:15px;line-height:1.75;">${esc(top.body)}<div style="font-size:13px;color:${FAINT};padding-top:8px;">※ ${esc(top.note)}</div></td>${uses}</tr>`)}</td></tr>
-<tr><td style="padding:16px 36px 26px;font-size:14px;color:${FAINT};">${link(base + hash(top.page), '카드로 자세히 보기 →', BLUE)}${web(top.link) ? `&nbsp;&nbsp;&nbsp;${link(top.link, '원문 →', BLUE)}` : ''}&nbsp;&nbsp;&nbsp;출처: ${esc(top.source)}</td></tr>
-<tr><td style="padding:0 36px 8px;"><div style="font-size:13px;font-weight:bold;color:${BLUE};letter-spacing:1px;border-top:1px solid #E1E6F0;padding:22px 0 4px;">MORE NEWS</div>${table(more)}</td></tr>
-<tr><td align="center" style="padding:22px 36px 32px;">${table(`<tr><td align="center" style="background:${NAVY};border-radius:8px;">${link(`${base}${hash(1)}`, `오늘의 카드뉴스 ${cards.length}장 넘겨보기`, '#FFFFFF', 'display:inline-block;padding:14px 32px;font-size:15px;')}</td></tr>`, '')}<div style="font-size:14px;padding-top:14px;">${link(`${base}#archive`, '지난 브리프 모아보기 →', '#5B667E')}</div></td></tr>
-<tr><td style="background:#F4F6FA;padding:20px 36px;font-size:12px;line-height:1.7;color:${FAINT};">국내외 AI 큐레이션 사이트를 바탕으로 AI가 요약하고 담당자가 확인해 보내는 메일입니다. 자세한 내용과 수치는 원문을 확인해 주세요.<br>카드뉴스 이미지는 AI로 만들었습니다. 받고 싶지 않으면 이 메일에 회신해 주세요.</td></tr>`,
-  `width="760" style="width:100%;max-width:760px;background:#FFFFFF;font-family:'Malgun Gothic','맑은 고딕','Apple SD Gothic Neo',Arial,sans-serif;color:#1B2238;"`);
-}
 
 function sitePage({ date, cards, hero, issues }) {
   const [cover, ...news] = cards, total = cards.length, two = (n) => String(n).padStart(2, '0');
@@ -134,7 +111,7 @@ dialog img{width:min(100%,1440px);height:auto;margin:0 auto}
 <div><h1>${day}</h1><p>오늘의 핵심 AI 뉴스 ${news.length}건</p>
 <ol>${news.map((c) => `<li><a href="${hash(c.page)}"><i>${c.page - 1}</i><b>${lit(c.title, c.highlight, c.accent)}</b></a></li>`).join('')}</ol>
 <div class="go"><a href="${hash(1)}">카드 ${total}장 넘겨보기</a><a href="#mail">메일 본문</a><a href="#archive">지난 브리프</a></div></div></div></section>
-<section data-screen="mail" hidden><div class="mail">${mailBody({ date, cards, hero })}</div></section>
+<section data-screen="mail" hidden><div class="mail">${mailBody({ date, cards, hero, to: hash, past: '#archive' })}</div></section>
 <section data-screen="cards" hidden><div class="stage"><a class="arrow" id="prev" href="#" aria-label="이전 카드">‹</a><div class="slides">${slides}</div><a class="arrow" id="next" href="#" aria-label="다음 카드">›</a></div>
 <div class="about">${about}</div><div class="strip">${cards.map((c) => `<a href="${hash(c.page)}" data-page="${c.page}" aria-label="${c.page}번 카드. ${esc(c.title)}"><img src="${c.thumb}" alt=""></a>`).join('')}</div></section>
 <section data-screen="archive" hidden><div class="past"><h1>지난 브리프</h1><p class="note">${past ? '지난 날짜는 제목을 누르면 요약과 원문 링크가 펼쳐집니다.' : '발행한 날짜가 여기에 차례로 쌓입니다.'}</p>${issues.map(issue).join('')}</div></section>

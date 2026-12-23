@@ -63,7 +63,9 @@ const finish = async (page, { image, why = '', ...rest }) => {
   const small = shot(0, 0, SIZE, SIZE, 1440, 85), thumb = shot(0, 0, SIZE, SIZE, 400, 80);
   binary[`web${page}`] = await this.helpers.prepareBinaryData(small, `${String(page).padStart(2, '0')}.jpg`, 'image/jpeg');
   binary[`thumb${page}`] = await this.helpers.prepareBinaryData(thumb, `${String(page).padStart(2, '0')}-s.jpg`, 'image/jpeg');
-  return { page, why, cut, ...rest, small: small.toString('base64'), thumb: thumb.toString('base64'), ...(page === 2 ? { hero: shot(at.x + 4, at.y + 4, at.w - 8, at.h - 8, 1376, 86).toString('base64') } : {}) };
+  const hero = page === 2 && shot(at.x + 4, at.y + 4, at.w - 8, at.h - 8, 1376, 86);
+  if (hero) binary[`hero${page}`] = await this.helpers.prepareBinaryData(hero, 'hero.jpg', 'image/jpeg');
+  return { page, why, cut, ...rest, small: small.toString('base64'), thumb: thumb.toString('base64'), ...(hero ? { hero: hero.toString('base64') } : {}) };
 };
 
 const rest = got.stop ? [] : wanted.slice(wanted.indexOf(job.page) + 1);
