@@ -6,7 +6,7 @@
 //   주소?view=check    → 그 카드뉴스의 담당자용 확인 페이지
 //#include _page.js
 const query = $input.first().json.query || {};
-const { page, cards, cards_error: failed } = $getWorkflowStaticData('global');
+const { page, cards, cards_error: failed, day_off } = $getWorkflowStaticData('global');
 
 if (['cards', 'check'].includes(query.view)) {
   const notice = failed ? `<p class="warn"><b>${esc(label(failed.date))} 카드뉴스를 만들지 못했습니다.</b> ${esc(failed.message)}</p>` : '';
@@ -24,6 +24,6 @@ if (!/^\d{4}-\d{2}-\d{2}$/.test(date) || isNaN(Date.parse(date)) || date >= toda
 const recent = page && Date.now() - page.at < 5 * 60000;
 const now = nowKst();
 const weekend = [0, 6].includes(new Date(Date.parse(today)).getUTCDay());
-const missed = page && !weekend && now.slice(11, 16) >= '09:20' && new Date(page.at + 9 * 3600000).toISOString().slice(0, 10) < today;
+const missed = page && !weekend && day_off !== today && now.slice(11, 16) >= '09:20' && new Date(page.at + 9 * 3600000).toISOString().slice(0, 10) < today;
 const useSaved = Boolean(page && !date && !missed && (!query.refresh || recent));
 return [{ json: useSaved ? { use_saved: true, html: page.html } : { use_saved: false, date } }];

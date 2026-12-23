@@ -19,7 +19,7 @@
     },
     {
       "parameters": {
-        "jsCode": "// [저장본 확인] 결과 페이지 주소를 열었을 때, 저장해 둔 페이지를 바로 보여줄지 새로 모을지 정한다.\n//   주소 그대로        → 마지막으로 모은 결과 (아침 자동 실행분). 저장본이 없거나, 평일 9시 20분이 지났는데 오늘 것이 없으면 새로 모은다.\n//   주소?refresh=1     → 지금 새로 모으고 카드 문구도 다시 쓴다(오늘 카드뉴스가 완성돼 있으면 카드는 그대로). 단, 5분 안에 모은 것이 있으면 그것을 보여준다.\n//   주소?date=날짜     → 그 날짜 기준으로 다시 모은다. 카드는 만들지 않는다.\n//   주소?view=cards    → 마지막으로 만든 카드뉴스 사이트\n//   주소?view=check    → 그 카드뉴스의 담당자용 확인 페이지\n// ── 두 페이지가 함께 쓰는 도구와 모양 ──\nconst esc = (s) => String(s == null ? '' : s).replace(/[&<>\"']/g, (c) => `&#${c.charCodeAt(0)};`);\nconst label = (d) => `${+d.slice(5, 7)}월 ${+d.slice(8)}일 (${'일월화수목금토'[new Date(Date.parse(d)).getUTCDay()]})`;\nconst nowKst = () => new Date(Date.now() + 9 * 3600000).toISOString();\nconst shell = (title, css, body) => `<!DOCTYPE html>\n<html lang=\"ko\"><head><meta charset=\"utf-8\">\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n<meta name=\"robots\" content=\"noindex\">\n<title>${esc(title)}</title>\n<style>\n:root{--ink:#1B2238;--sub:#5B667E;--line:#DDE3EF;--blue:#2F5FE0;--navy:#0E1630;--tint:#EEF2FB;--bad:#C0323F}\n*{box-sizing:border-box}\nbody{margin:0;background:#fff;color:var(--ink);font:16px/1.65 'Malgun Gothic','맑은 고딕','Apple SD Gothic Neo','Noto Sans KR',sans-serif;word-break:keep-all;overflow-wrap:anywhere}\na{color:var(--blue)}\n.wrap{max-width:920px;margin:0 auto;padding:0 24px}\nheader{background:var(--navy);color:#fff;padding:28px 0 24px}\nheader .wrap{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:16px}\nh1{font-size:30px;line-height:1.2;margin:0}\nheader p{margin:6px 0 0;color:#C5CDE6;font-size:15px}\nnav{display:flex;flex-wrap:wrap;gap:8px}\nnav a{color:#fff;text-decoration:none;border:1px solid #46527A;border-radius:8px;padding:8px 14px;font-size:14px}\nnav a:hover,nav a:focus-visible{background:#22305E}\nh2{font-size:20px;margin:40px 0 0}\n.hint{margin:2px 0 12px;color:var(--sub);font-size:14px}\n.warn{color:var(--bad);font-size:14px}\nfooter{margin:44px 0 48px;color:var(--sub);font-size:13px}\n@media(max-width:600px){.wrap{padding:0 16px}}\n${css}</style></head><body>${body}</body></html>`;\nconst query = $input.first().json.query || {};\nconst { page, cards, cards_error: failed } = $getWorkflowStaticData('global');\n\nif (['cards', 'check'].includes(query.view)) {\n  const notice = failed ? `<p class=\"warn\"><b>${esc(label(failed.date))} 카드뉴스를 만들지 못했습니다.</b> ${esc(failed.message)}</p>` : '';\n  const html = cards ? ((query.view === 'check' && cards.check) || cards.html).replace('<!--notice-->', () => notice) : shell('카드뉴스', '', `\n<header><div class=\"wrap\"><div><h1>카드뉴스</h1></div><nav><a href=\"?\">뉴스 결과</a></nav></div></header>\n<main class=\"wrap\"><h2>아직 만든 카드가 없습니다</h2>${notice}\n<p>평일 아침 9시에 자동으로 만들어집니다.</p></main>`);\n  return [{ json: { use_saved: true, html } }];\n}\n\nconst today = nowKst().slice(0, 10);\nlet date = String(query.date || '');\nif (!/^\\d{4}-\\d{2}-\\d{2}$/.test(date) || isNaN(Date.parse(date)) || date >= today) date = '';\n\nconst recent = page && Date.now() - page.at < 5 * 60000;\nconst now = nowKst();\nconst weekend = [0, 6].includes(new Date(Date.parse(today)).getUTCDay());\nconst missed = page && !weekend && now.slice(11, 16) >= '09:20' && new Date(page.at + 9 * 3600000).toISOString().slice(0, 10) < today;\nconst useSaved = Boolean(page && !date && !missed && (!query.refresh || recent));\nreturn [{ json: useSaved ? { use_saved: true, html: page.html } : { use_saved: false, date } }];\n"
+        "jsCode": "// [저장본 확인] 결과 페이지 주소를 열었을 때, 저장해 둔 페이지를 바로 보여줄지 새로 모을지 정한다.\n//   주소 그대로        → 마지막으로 모은 결과 (아침 자동 실행분). 저장본이 없거나, 평일 9시 20분이 지났는데 오늘 것이 없으면 새로 모은다.\n//   주소?refresh=1     → 지금 새로 모으고 카드 문구도 다시 쓴다(오늘 카드뉴스가 완성돼 있으면 카드는 그대로). 단, 5분 안에 모은 것이 있으면 그것을 보여준다.\n//   주소?date=날짜     → 그 날짜 기준으로 다시 모은다. 카드는 만들지 않는다.\n//   주소?view=cards    → 마지막으로 만든 카드뉴스 사이트\n//   주소?view=check    → 그 카드뉴스의 담당자용 확인 페이지\n// ── 두 페이지가 함께 쓰는 도구와 모양 ──\nconst esc = (s) => String(s == null ? '' : s).replace(/[&<>\"']/g, (c) => `&#${c.charCodeAt(0)};`);\nconst label = (d) => `${+d.slice(5, 7)}월 ${+d.slice(8)}일 (${'일월화수목금토'[new Date(Date.parse(d)).getUTCDay()]})`;\nconst nowKst = () => new Date(Date.now() + 9 * 3600000).toISOString();\nconst shell = (title, css, body) => `<!DOCTYPE html>\n<html lang=\"ko\"><head><meta charset=\"utf-8\">\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n<meta name=\"robots\" content=\"noindex\">\n<title>${esc(title)}</title>\n<style>\n:root{--ink:#1B2238;--sub:#5B667E;--line:#DDE3EF;--blue:#2F5FE0;--navy:#0E1630;--tint:#EEF2FB;--bad:#C0323F}\n*{box-sizing:border-box}\nbody{margin:0;background:#fff;color:var(--ink);font:16px/1.65 'Malgun Gothic','맑은 고딕','Apple SD Gothic Neo','Noto Sans KR',sans-serif;word-break:keep-all;overflow-wrap:anywhere}\na{color:var(--blue)}\n.wrap{max-width:920px;margin:0 auto;padding:0 24px}\nheader{background:var(--navy);color:#fff;padding:28px 0 24px}\nheader .wrap{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:16px}\nh1{font-size:30px;line-height:1.2;margin:0}\nheader p{margin:6px 0 0;color:#C5CDE6;font-size:15px}\nnav{display:flex;flex-wrap:wrap;gap:8px}\nnav a{color:#fff;text-decoration:none;border:1px solid #46527A;border-radius:8px;padding:8px 14px;font-size:14px}\nnav a:hover,nav a:focus-visible{background:#22305E}\nh2{font-size:20px;margin:40px 0 0}\n.hint{margin:2px 0 12px;color:var(--sub);font-size:14px}\n.warn{color:var(--bad);font-size:14px}\nfooter{margin:44px 0 48px;color:var(--sub);font-size:13px}\n@media(max-width:600px){.wrap{padding:0 16px}}\n${css}</style></head><body>${body}</body></html>`;\nconst query = $input.first().json.query || {};\nconst { page, cards, cards_error: failed, day_off } = $getWorkflowStaticData('global');\n\nif (['cards', 'check'].includes(query.view)) {\n  const notice = failed ? `<p class=\"warn\"><b>${esc(label(failed.date))} 카드뉴스를 만들지 못했습니다.</b> ${esc(failed.message)}</p>` : '';\n  const html = cards ? ((query.view === 'check' && cards.check) || cards.html).replace('<!--notice-->', () => notice) : shell('카드뉴스', '', `\n<header><div class=\"wrap\"><div><h1>카드뉴스</h1></div><nav><a href=\"?\">뉴스 결과</a></nav></div></header>\n<main class=\"wrap\"><h2>아직 만든 카드가 없습니다</h2>${notice}\n<p>평일 아침 9시에 자동으로 만들어집니다.</p></main>`);\n  return [{ json: { use_saved: true, html } }];\n}\n\nconst today = nowKst().slice(0, 10);\nlet date = String(query.date || '');\nif (!/^\\d{4}-\\d{2}-\\d{2}$/.test(date) || isNaN(Date.parse(date)) || date >= today) date = '';\n\nconst recent = page && Date.now() - page.at < 5 * 60000;\nconst now = nowKst();\nconst weekend = [0, 6].includes(new Date(Date.parse(today)).getUTCDay());\nconst missed = page && !weekend && day_off !== today && now.slice(11, 16) >= '09:20' && new Date(page.at + 9 * 3600000).toISOString().slice(0, 10) < today;\nconst useSaved = Boolean(page && !date && !missed && (!query.refresh || recent));\nreturn [{ json: useSaved ? { use_saved: true, html: page.html } : { use_saved: false, date } }];\n"
       },
       "id": "9ca340ea-115d-51f1-b8d9-b4fa064dff51",
       "name": "저장본 확인",
@@ -83,7 +83,7 @@
       "type": "n8n-nodes-base.scheduleTrigger",
       "typeVersion": 1.2,
       "position": [
-        0,
+        -60,
         0
       ]
     },
@@ -94,20 +94,36 @@
       "type": "n8n-nodes-base.manualTrigger",
       "typeVersion": 1,
       "position": [
-        0,
+        -60,
         200
       ]
     },
     {
       "parameters": {
-        "jsCode": "// [수집 대상] 오늘 받아올 주소 목록을 만든다.\n// 사이트를 추가할 때: 아래 목록에 한 줄 추가 + [기사 추출] 노드의 PARSERS 에 같은 id 로 추출 함수 추가.\n\n// 결과 페이지에서 날짜를 골라 열면 그 날짜, 아니면 오늘(한국 시간) 기준으로 모은다.\nconst asked = $input.first().json.date || '';\n\n// 자동 실행인데 시간대가 한국이 아니면 9시가 엉뚱한 시각이 된다. n8n 화면에서 파일을 가져오면 시간대 설정이 빠지므로 여기서 확인한다.\nconst zone = String($input.first().json.Timezone || '');\nif (zone && !zone.includes('Asia/Seoul')) throw new Error(`시간대가 한국이 아닙니다(${zone.split(' ')[0]}). 워크플로우 오른쪽 위 ⋯ > Settings > Timezone 을 Asia/Seoul 로 바꾸고 저장하세요.`);\n\nconst DAY = 86400000;\nconst fmt = (ms) => new Date(ms).toISOString().slice(0, 10);\nconst today = asked || fmt(Date.now() + 9 * 3600000); // 한국 시간 기준 날짜\nconst base = Date.parse(today + 'T00:00:00Z');\n\n// 평일은 하루치, 월요일은 토·일·월 3일치를 모은다.\nconst days = new Date(base).getUTCDay() === 1 ? 3 : 1;\nconst dates = [];\nfor (let i = 0; i < days; i++) dates.push(fmt(base - i * DAY));\nconst oldest = dates[dates.length - 1];\n\n// AI Lounge 는 발행 날짜 대신 등록 시각이 있어서 시간 범위로 고른다 (전날 08시 ~ 당일 24시, 한국 시간).\nconst from = new Date(Date.parse(oldest + 'T08:00:00+09:00') - DAY).toISOString();\nconst to = new Date(Date.parse(today + 'T00:00:00+09:00') + DAY).toISOString();\n\nconst targets = [\n  { site: 'nextworks', name: 'Nextworks', region: '국내', url: 'https://blog.nextworks.dev/rss.xml' },\n  { site: 'baeksang', name: 'Mrbaeksang', region: '국내', url: 'https://baeksang.dev/rss.xml' },\n  { site: 'dailyaithread', name: 'Daily AI Thread', region: '국내', url: 'https://www.dailyaithread.com/feed.xml' },\n  // TLDR 은 미국 날짜로 발행되어 한국 아침에는 전날 호가 최신이다.\n  ...dates.map((d) => {\n    const issue = fmt(Date.parse(d + 'T00:00:00Z') - DAY);\n    return { site: 'tldr', name: 'TLDR AI', region: '해외', url: 'https://tldr.tech/ai/' + issue, issue };\n  }),\n  // AI Lounge 기사 페이지는 자동 접속을 막아 두어, 공개 사이트맵에서 제목과 시각만 쓴다.\n  { site: 'ailounge', name: 'AI Lounge', region: '해외', url: 'https://ai.lounge.ai/sitemap.xml' },\n];\n\nconst by_page = $input.first().json.use_saved === false; // 누군가 결과 페이지를 열어 기다리는 중인지\nreturn targets.map((t) => ({ json: { ...t, today, dates, from, to, by_page } }));\n"
+        "jsCode": "// [쉬는 날 확인] 공휴일이면 아침 자동 실행을 여기서 끝낸다. \"직접 실행\"은 공휴일에도 그대로 진행한다.\n// 연휴가 끝난 날에는 [수집 대상]이 쉬는 동안 나온 뉴스까지 한꺼번에 모은다.\nconst SKIP = []; // 공휴일은 아니지만 쉴 날. 예: ['2027-06-04']\nconst WORK = []; // 공휴일이지만 보낼 날. 예: ['2027-05-03']\n\n// 정부 월력요항 기준 공휴일 (대체공휴일 포함, 주말과 겹치는 날은 뺌)\nconst HOLIDAYS = [\n  '2026-12-25',\n  '2027-01-01', '2027-02-08', '2027-02-09', '2027-03-01', '2027-05-03', '2027-05-05', '2027-05-13', '2027-07-19', '2027-08-16',\n  '2027-09-14', '2027-09-15', '2027-09-16', '2027-10-04', '2027-10-11', '2027-12-27',\n];\n\n// 임시공휴일처럼 나중에 정해진 날과 다음 해 공휴일은 구글의 '대한민국의 휴일' 캘린더에서 더한다. 받지 못하면 위 목록만 쓴다\nconst CALENDAR = 'https://calendar.google.com/calendar/ical/ko.south_korea%23holiday%40group.v.calendar.google.com/public/basic.ics';\nfunction readCalendar(ics) {\n  const out = [];\n  for (const event of String(ics).replace(/\\r?\\n[ \\t]/g, '').split('BEGIN:VEVENT').slice(1)) {\n    const field = (name) => ((new RegExp(`^${name}[^:\\\\r\\\\n]*:(.*)$`, 'm').exec(event) || [])[1] || '').trim();\n    if (!/^(공휴일|public holiday)/i.test(field('DESCRIPTION'))) continue; // 식목일, 어버이날처럼 쉬지 않는 기념일은 뺀다\n    const day = (s) => Date.UTC(+s.slice(0, 4), +s.slice(4, 6) - 1, +s.slice(6, 8));\n    const from = field('DTSTART'), to = field('DTEND');\n    if (!/^\\d{8}/.test(from)) continue;\n    const end = /^\\d{8}/.test(to) ? Math.min(day(to), day(from) + 10 * 86400000) : day(from) + 86400000;\n    for (let t = day(from); t < end; t += 86400000) out.push(new Date(t).toISOString().slice(0, 10));\n  }\n  return out;\n}\nlet extra = [], calendar = '받지 못함';\ntry {\n  extra = readCalendar(await this.helpers.httpRequest({ url: CALENDAR, timeout: 10000, encoding: 'text', headers: { 'User-Agent': 'DailyAIBrief/1.0 (n8n)' } }));\n  calendar = `공휴일 ${extra.length}일 받음`;\n} catch (e) { /* 위 목록만으로 이어 간다 */ }\n\nconst holidays = [...new Set([...HOLIDAYS, ...extra, ...SKIP])].filter((d) => !WORK.includes(d)).sort();\nconst today = new Date(Date.now() + 9 * 3600000).toISOString().slice(0, 10); // 한국 시간 기준 날짜\nconst input = $input.first().json;\nif (input.Timezone && holidays.includes(today)) { // Timezone 은 \"평일 09:00\" 으로 시작했을 때만 들어 있다\n  $getWorkflowStaticData('global').day_off = today; // 결과 페이지를 열었을 때, 오늘 것이 없다고 새로 모으지 않게 한다\n  return [];\n}\nreturn [{ json: { ...input, holidays, calendar } }];\n"
+      },
+      "id": "43207edf-e4f8-5824-864a-5910192ad0b3",
+      "name": "쉬는 날 확인",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        120,
+        100
+      ],
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 2000
+    },
+    {
+      "parameters": {
+        "jsCode": "// [수집 대상] 오늘 받아올 주소 목록을 만든다.\n// 사이트를 추가할 때: 아래 목록에 한 줄 추가 + [기사 추출] 노드의 PARSERS 에 같은 id 로 추출 함수 추가.\n\n// 결과 페이지에서 날짜를 골라 열면 그 날짜, 아니면 오늘(한국 시간) 기준으로 모은다.\nconst asked = $input.first().json.date || '';\n\n// 자동 실행인데 시간대가 한국이 아니면 9시가 엉뚱한 시각이 된다. n8n 화면에서 파일을 가져오면 시간대 설정이 빠지므로 여기서 확인한다.\nconst zone = String($input.first().json.Timezone || '');\nif (zone && !zone.includes('Asia/Seoul')) throw new Error(`시간대가 한국이 아닙니다(${zone.split(' ')[0]}). 워크플로우 오른쪽 위 ⋯ > Settings > Timezone 을 Asia/Seoul 로 바꾸고 저장하세요.`);\n\nconst DAY = 86400000;\nconst fmt = (ms) => new Date(ms).toISOString().slice(0, 10);\nconst today = asked || fmt(Date.now() + 9 * 3600000); // 한국 시간 기준 날짜\nconst base = Date.parse(today + 'T00:00:00Z');\n\n// 보통은 하루치, 월요일이나 공휴일 다음 날은 쉬는 동안 밀린 날까지 모은다 (월요일이면 토·일·월 3일치).\nconst holidays = $input.first().json.holidays || [];\nconst resting = (ms) => [0, 6].includes(new Date(ms).getUTCDay()) || holidays.includes(fmt(ms));\nlet days = 1;\nif (!resting(base)) while (days < 10 && resting(base - days * DAY)) days++;\nconst dates = [];\nfor (let i = 0; i < days; i++) dates.push(fmt(base - i * DAY));\nconst oldest = dates[dates.length - 1];\n\n// AI Lounge 는 발행 날짜 대신 등록 시각이 있어서 시간 범위로 고른다 (전날 08시 ~ 당일 24시, 한국 시간).\nconst from = new Date(Date.parse(oldest + 'T08:00:00+09:00') - DAY).toISOString();\nconst to = new Date(Date.parse(today + 'T00:00:00+09:00') + DAY).toISOString();\n\nconst targets = [\n  { site: 'nextworks', name: 'Nextworks', region: '국내', url: 'https://blog.nextworks.dev/rss.xml' },\n  { site: 'baeksang', name: 'Mrbaeksang', region: '국내', url: 'https://baeksang.dev/rss.xml' },\n  { site: 'dailyaithread', name: 'Daily AI Thread', region: '국내', url: 'https://www.dailyaithread.com/feed.xml' },\n  // TLDR 은 미국 날짜로 발행되어 한국 아침에는 전날 호가 최신이다.\n  ...dates.map((d) => {\n    const issue = fmt(Date.parse(d + 'T00:00:00Z') - DAY);\n    return { site: 'tldr', name: 'TLDR AI', region: '해외', url: 'https://tldr.tech/ai/' + issue, issue };\n  }),\n  // AI Lounge 기사 페이지는 자동 접속을 막아 두어, 공개 사이트맵에서 제목과 시각만 쓴다.\n  { site: 'ailounge', name: 'AI Lounge', region: '해외', url: 'https://ai.lounge.ai/sitemap.xml' },\n];\n\nconst by_page = $input.first().json.use_saved === false; // 누군가 결과 페이지를 열어 기다리는 중인지\nreturn targets.map((t) => ({ json: { ...t, today, dates, from, to, by_page } }));\n"
       },
       "id": "0f35bc6b-9c23-5fee-9836-cae6b3d425b8",
       "name": "수집 대상",
       "type": "n8n-nodes-base.code",
       "typeVersion": 2,
       "position": [
-        240,
+        300,
         100
       ],
       "retryOnFail": true,
@@ -1029,7 +1045,7 @@
       "main": [
         [
           {
-            "node": "수집 대상",
+            "node": "쉬는 날 확인",
             "type": "main",
             "index": 0
           }
@@ -1037,6 +1053,17 @@
       ]
     },
     "직접 실행": {
+      "main": [
+        [
+          {
+            "node": "쉬는 날 확인",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "쉬는 날 확인": {
       "main": [
         [
           {
@@ -1298,7 +1325,7 @@
         ],
         [
           {
-            "node": "수집 대상",
+            "node": "쉬는 날 확인",
             "type": "main",
             "index": 0
           }

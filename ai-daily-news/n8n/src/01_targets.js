@@ -13,8 +13,11 @@ const fmt = (ms) => new Date(ms).toISOString().slice(0, 10);
 const today = asked || fmt(Date.now() + 9 * 3600000); // 한국 시간 기준 날짜
 const base = Date.parse(today + 'T00:00:00Z');
 
-// 평일은 하루치, 월요일은 토·일·월 3일치를 모은다.
-const days = new Date(base).getUTCDay() === 1 ? 3 : 1;
+// 보통은 하루치, 월요일이나 공휴일 다음 날은 쉬는 동안 밀린 날까지 모은다 (월요일이면 토·일·월 3일치).
+const holidays = $input.first().json.holidays || [];
+const resting = (ms) => [0, 6].includes(new Date(ms).getUTCDay()) || holidays.includes(fmt(ms));
+let days = 1;
+if (!resting(base)) while (days < 10 && resting(base - days * DAY)) days++;
 const dates = [];
 for (let i = 0; i < days; i++) dates.push(fmt(base - i * DAY));
 const oldest = dates[dates.length - 1];
