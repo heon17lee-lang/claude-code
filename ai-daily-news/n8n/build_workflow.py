@@ -13,7 +13,7 @@ NS = uuid.UUID("6f0d7c1e-3a52-4f0a-9c55-2b7f1d1a9e10")
 # 결과 페이지 주소의 끝부분. 주소를 아는 사람만 열 수 있도록 짐작하기 어려운 값을 붙여 둔다.
 PAGE_PATH = "ai-news-7k2qx9mfd4"
 # 사이트의 글과 이미지를 넣을 Supabase 프로젝트 주소. 비워 두면 올리지 않는다. 비밀 키는 여기 적지 않고 n8n 자격증명(Supabase API)에 넣는다
-SUPABASE_URL = ""
+SUPABASE_URL = "https://ndtqpsvxltlhwoliaosw.supabase.co"
 
 
 def node(name, type_, version, pos, params, **extra):
