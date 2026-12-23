@@ -16,10 +16,10 @@ const byId = Object.fromEntries(base.cards.map((c) => [c.id, c]));
 
 // ───────── 확인이 필요한 곳 찾기 ─────────
 // AI가 쓴 숫자가 자료에 있는지 맞춰 본다. 단위를 바꿔 쓴 경우(1억 5,000만 → 1.5억)도 걸리므로, 막지는 않고 표시만 한다.
-const digits = (s) => (String(s).replace(/(\d),(?=\d{3})/g, '$1').match(/\d+(?:\.\d+)?/g) || []);
+const digits = (s) => (String(s).replace(/(\d),(?=\d{3})/g, '$1').replace(/분의 ?1(?!\d)/g, '분의').match(/\d+(?:\.\d+)?/g) || []);
 function check(card, story) {
   const known = new Set(digits([story.title, story.summary, story.note, ...story.sources.flatMap((a) => [a.title, a.summary])].join(' ')));
-  const used = digits([card.title, card.body, card.footnote, ...card.info.flatMap((x) => [x.value, x.label])].join(' '));
+  const used = digits([card.title, card.body, card.footnote, ...(card.uses || []), ...card.info.flatMap((x) => [x.value, x.label])].join(' '));
   const out = [...new Set(used.filter((n) => !known.has(n)))].map((n) => `자료에 없는 숫자 ${n}`);
   const plain = (s) => String(s).replace(/\([^)]*\)/g, '').replace(/[^0-9A-Za-z가-힣]/g, '').toLowerCase();
   const pairs = (s) => new Set([...plain(s)].slice(1).map((c, i) => plain(s)[i] + c));
@@ -79,6 +79,9 @@ const cards = [{
     prompt: fill(base.그림, { ...look(k + 1), 여백: info.list.length ? ROOM.low : ROOM.high, 장면: [].concat(c.scene).join('\n'), 스타일: c.category === 'AI SCIENCE' ? '과학 전문 저널' : '비즈니스·테크 매거진', 포인트색: color, 색상값: ACCENT[color] }),
     draw: { ...frame(k + 2), kind: 'news', accent: ACCENT[color], pill: `${two(k + 1)} / ${c.category}`, title: c.title, highlight: c.title.includes(c.highlight) ? c.highlight : c.title.split(',')[0], info_type: info.type, info: info.list, body: c.body, note, source: upper([...curators(s), c.source]) },
     card: { info: info.list, body: c.body, footnote: note },
+    category: c.category,
+    uses: (Array.isArray(c.uses) ? c.uses : []).filter((x) => String(x).trim()),
+    source: c.source,
     link: s.official_url || s.original_urls[0] || '',
   };
 })].map((c, k) => ({ date, page: k + 1, file_name: `${date}-card-${two(k + 1)}.jpg`, ...c, check: c.check.join(', ') }));

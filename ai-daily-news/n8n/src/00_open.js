@@ -2,14 +2,15 @@
 //   주소 그대로        → 마지막으로 모은 결과 (아침 자동 실행분). 저장본이 없거나, 평일 9시 20분이 지났는데 오늘 것이 없으면 새로 모은다.
 //   주소?refresh=1     → 지금 새로 모으고 카드 문구도 다시 쓴다(오늘 카드뉴스가 완성돼 있으면 카드는 그대로). 단, 5분 안에 모은 것이 있으면 그것을 보여준다.
 //   주소?date=날짜     → 그 날짜 기준으로 다시 모은다. 카드는 만들지 않는다.
-//   주소?view=cards    → 마지막으로 만든 카드뉴스
+//   주소?view=cards    → 마지막으로 만든 카드뉴스 사이트
+//   주소?view=check    → 그 카드뉴스의 담당자용 확인 페이지
 //#include _page.js
 const query = $input.first().json.query || {};
 const { page, cards, cards_error: failed } = $getWorkflowStaticData('global');
 
-if (query.view === 'cards') {
+if (['cards', 'check'].includes(query.view)) {
   const notice = failed ? `<p class="warn"><b>${esc(label(failed.date))} 카드뉴스를 만들지 못했습니다.</b> ${esc(failed.message)}</p>` : '';
-  const html = cards ? cards.html.replace('<!--notice-->', () => notice) : shell('카드뉴스', '', `
+  const html = cards ? ((query.view === 'check' && cards.check) || cards.html).replace('<!--notice-->', () => notice) : shell('카드뉴스', '', `
 <header><div class="wrap"><div><h1>카드뉴스</h1></div><nav><a href="?">뉴스 결과</a></nav></div></header>
 <main class="wrap"><h2>아직 만든 카드가 없습니다</h2>${notice}
 <p>평일 아침 9시에 자동으로 만들어집니다.</p></main>`);

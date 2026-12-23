@@ -57,7 +57,10 @@ const finish = async (page, { image, why = '', ...rest }) => {
   const c = cards.find((x) => x.page === page), { cv, cut } = drawCard(c.draw, picture, fonts);
   picture = null;
   binary[`card${page}`] = await this.helpers.prepareBinaryData(Buffer.from(JPEG.encode(cv, 95).data), c.file_name, 'image/jpeg');
-  return { page, why, cut, ...rest, small: Buffer.from(JPEG.encode(resize(cv, 0, 0, SIZE, SIZE, 1440, 1440), 85).data).toString('base64') };
+  // 사이트에 넣을 이미지: 카드(1440), 목록용 작은 카드(400), 메일에 넣을 TOP STORY 그림(카드에서 그림 자리만 잘라 낸 것)
+  const shot = (x, y, w, h, toW, quality) => Buffer.from(JPEG.encode(resize(cv, x, y, w, h, toW, Math.round((toW * h) / w)), quality).data).toString('base64');
+  const at = c.draw.info && c.draw.info.length ? PANEL : TALL;
+  return { page, why, cut, ...rest, small: shot(0, 0, SIZE, SIZE, 1440, 85), thumb: shot(0, 0, SIZE, SIZE, 400, 80), ...(page === 2 ? { hero: shot(at.x + 4, at.y + 4, at.w - 8, at.h - 8, 1376, 86) } : {}) };
 };
 
 const rest = got.stop ? [] : wanted.slice(wanted.indexOf(job.page) + 1);
